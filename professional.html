@@ -1823,7 +1823,7 @@ body .ic-topbar-title small{overflow-wrap:anywhere!important}
 'use strict';
 const local=location.protocol==='file:';
 const baseRender=render,baseNavigate=navigate;
-const routeGroups=[['Workspace', [['home','Home','./workspace.html#home'],['overview','Overview','./workspace.html#overview'],['candidates','Candidates','./workspace.html#candidates'],['assessments','Assessments','./workspace.html#assessments'],['reports','Talent reports','./workspace.html#reports'],['self','Self-service','./workspace.html#self'],['settings','Settings','./workspace.html#settings']]],['Professional',[['ic7_coach','Coaching'],['ic7_candidate','VORSE assessments'],['ic7_reports','Professional reports'],['ic7_hr','Local assessment records'],['ic7_system','System administration']]]];
+const routeGroups=[['Workspace', [['home','Home','./workspace.html?v=integration-r1#home'],['overview','Overview','./workspace.html?v=integration-r1#overview'],['candidates','Candidates','./workspace.html?v=integration-r1#candidates'],['assessments','Assessments','./workspace.html?v=integration-r1#assessments'],['reports','Talent reports','./workspace.html?v=integration-r1#reports'],['self','Self-service','./workspace.html?v=integration-r1#self'],['settings','Settings','./workspace.html?v=integration-r1#settings']]],['Professional',[['ic7_coach','Coaching'],['ic7_candidate','VORSE assessments'],['ic7_reports','Professional reports'],['ic7_hr','VORSE records'],['ic7_system','System administration']]]];
 const coachRoutes=new Set(['coach','dashboard','record','profile','soap','notes','audit','expression','strengths','polar','polarity']);
 const activeGroup=()=>['ic7_candidate','questionnaire'].includes(STATE.page)?'ic7_candidate':['ic7_reports','report','client','briefing','printcenter'].includes(STATE.page)?'ic7_reports':['ic7_hr','admin'].includes(STATE.page)?'ic7_hr':['ic7_system','toolkit','release','delivery','qb','uat'].includes(STATE.page)?'ic7_system':coachRoutes.has(STATE.page)?'ic7_coach':STATE.page;
 function chrome(){
@@ -1836,7 +1836,37 @@ function chrome(){
  const context=document.getElementById('ic517-context');const back=context?.querySelector('.ic7-route span');if(back)back.textContent='Professional tools / '+(document.getElementById('title')?.textContent||'Workspace');
 }
 render=function(){baseRender();chrome()};
-navigate=function(page){if(page==='home'&&!local){location.assign('./workspace.html#home');return}return baseNavigate(page)};
+navigate=function(page){if(page==='home'&&!local){location.assign('./workspace.html?v=integration-r1#home');return}return baseNavigate(page)};
 const allowed=new Set(['ic7_coach','ic7_candidate','ic7_reports','ic7_hr','ic7_system','coach','dashboard','record','profile','soap','notes','audit','expression','strengths','polarity','questionnaire','report','client','briefing','admin','toolkit','release','survey','printcenter','delivery','qb','uat','polar']);
 const hash=location.hash.slice(1);if(allowed.has(hash))navigate(hash);else if(!local)navigate('ic7_coach');else render();
-})();</script></body></html>
+})();</script><script id="ic-poc-client">
+window.ICPOC=(()=>{const endpoint='https://eqjhqcculoejgsfkosyo.supabase.co/functions/v1/ic-sandbox-poc',key='ic_poc_session_v1';
+function token(){let t=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(t||'')){t=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(key,t)}return t}
+async function call(op,assignment_id,payload){const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json','x-ic-demo-session':token()},body:JSON.stringify({op,assignment_id,payload}),cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||'Connection unavailable');return j}
+async function read(professional=false){const d=await call(professional?'professional':'read');const people=d.snapshot?.people;if(!Array.isArray(people))throw Error('Invalid snapshot');const runs=new Map(d.runs.map(r=>[r.assignment_id,r]));const sessions=new Map(d.coaching.map(c=>[c.assignment_id,c]));for(const p of people)for(const a of p.assignments){const r=runs.get(a.id);if(r){a.status='completed';a.scores={synthetic:true,scale_max:12,wins:r.wins,questionnaire:'Q30-636e2935974f'};a.completed_at=r.completed_at;a.session_result=true}if(sessions.has(a.id))a.coaching=sessions.get(a.id)}return {...d,people}}
+return {call,read};})();
+</script><script id="ic-poc-professional">
+(async function(){
+if(location.protocol==='file:')return;
+const label='Database-backed fictional session';let ready=false, problem='',busy=false;
+const oldRender=render, oldSaveSoap=ic519SaveSoap, oldSubmit=window.iciSubmit;
+const pendingKey=x=>x.centralAssignment&&x.pocPending===true;
+function tag(){const sub=document.querySelector('.ic-unified-store');if(sub)sub.textContent=ready?(busy?'Saving to database…':problem?'Database sync needs attention':label):'Connecting to sandbox database…';const view=document.querySelector('#view');if(!view||!ready)return;const x=current();if(!x?.centralAssignment)return;const pending=x.pocPending||x.soapSessions?.some(s=>s.pocPending);if(pending&&!view.querySelector('#poc-retry')){const b=document.createElement('button');b.id='poc-retry';b.className='btn secondary';b.textContent='Retry pending database sync';b.onclick=()=>sync(x);view.prepend(b)}}
+render=function(){oldRender();tag()};
+async function sync(x){if(!x?.centralAssignment||busy)return;busy=true;problem='';tag();try{if(x.pocPending){const r=await ICPOC.call('submit',x.centralAssignment,{answers:x.answers});if(Object.keys(r.wins).some(k=>r.wins[k]!==x.result?.wins?.[k]))throw Error('Server score does not match VORSE engine');x.pocPending=false}for(const s of x.soapSessions||[]){if(!s.pocPending)continue;await ICPOC.call('coach_save',x.centralAssignment,s);s.pocPending=false}save();notify('Saved to the sandbox database.')}catch(err){problem=err.message;notify('Database sync not confirmed. Retry from this screen.');save()}finally{busy=false;tag()}}
+window.iciSubmit=function(){const x=current(),was=!!x?.result;oldSubmit.apply(this,arguments);if(x?.centralAssignment&&!was&&x.result){x.pocPending=true;save();sync(x)}};
+ic519SaveSoap=function(){const x=current();if(!x?.centralAssignment){return oldSaveSoap.apply(this,arguments)}if(!ready){alert('Database is not connected. Please reload.');return}const prior=new Set((x.soapSessions||[]).map(s=>s.id));oldSaveSoap.apply(this,arguments);const added=(x.soapSessions||[]).filter(s=>!prior.has(s.id));if(added.length){added.forEach(s=>s.pocPending=true);save();sync(x)}};
+try{
+const d=await ICPOC.read(true);const central=[];const old=STATE.cases.slice();const oldMap=new Map(old.filter(x=>x.centralAssignment).map(x=>[x.centralAssignment,x]));
+if(!localStorage.getItem('ic_poc_legacy_archive_v1'))localStorage.setItem('ic_poc_legacy_archive_v1',JSON.stringify(old.filter(x=>!x.centralAssignment)));
+const answerMap=new Map([...d.seed,...d.runs].map(r=>[r.assignment_id,r.answers]));const sessions=new Map();for(const s of d.private_sessions){if(!sessions.has(s.assignment_id))sessions.set(s.assignment_id,[]);sessions.get(s.assignment_id).push(s.record)}
+for(const person of d.people)for(const a of person.assignments.filter(a=>a.product==='VORSE')){
+const existing=oldMap.get(a.id);const remote=answerMap.get(a.id);const answers=remote||existing?.answers||Array(30).fill('');const x={...(existing||{}),id:person.employee_ref,personId:person.id,name:person.name,org:'Transport Group',profile:{...(person.career||{})},centralAssignment:a.id,synthetic:true,archived:false,created:existing?.created||'2026-10-31T02:00:00.000Z',answers:answers.slice(),questionnaire_version:CONFIG.questionnaire_version,history:existing?.history||[],governance:existing?.governance||{function:person.career?.department||'',purpose:'Fictional sandbox assessment'},soapSessions:[...(sessions.get(a.id)||[]),...(existing?.soapSessions||[]).filter(s=>s.pocPending&&!(sessions.get(a.id)||[]).some(r=>r.id===s.id))]};
+if(remote){x.result=score(answers);x.submitted_at=a.completed_at||existing?.submitted_at||'2026-10-31T02:00:00.000Z';x.status='submitted';x.pocPending=false;x.submission_source='database-backed-sandbox';x.result.engine_version=CONFIG.engine_version;x.result.computedAt=x.submitted_at;if(a.scores?.wins&&Object.keys(a.scores.wins).some(k=>a.scores.wins[k]!==x.result.wins[k]))throw Error('VORSE score parity mismatch');}
+else if(!existing?.pocPending){delete x.result;delete x.submitted_at;x.status='assigned';}
+central.push(x);
+}
+if(!central.length)throw Error('No central VORSE assignments');STATE.cases=central;const requested=new URLSearchParams(location.search).get('candidate');const selected=central.find(x=>x.centralAssignment===requested)||central.find(x=>x.id===STATE.selected)||central[0];STATE.selected=selected.id;ready=true;save();render();if(selected.pocPending||selected.soapSessions?.some(s=>s.pocPending))sync(selected);
+}catch(err){problem=err.message;const sub=document.querySelector('.ic-unified-store');if(sub)sub.textContent='Database unavailable · local preview';notify('Central connection unavailable. Reload before entering fictional coaching records.');}
+})();
+</script></body></html>
