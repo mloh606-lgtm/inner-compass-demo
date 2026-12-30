@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const scope={window:{}};vm.createContext(scope);vm.runInContext(fs.readFileSync('ic-assessment-bank.js','utf8'),scope);
+const validate=scope.window.ICAssessmentBank.validate;
+const product='x_custom_sixth';
+const bank={organisation:{id:'org-a'},products:[{id:product,adapter_kind:'json',readiness:'json_ready',organisation_owned:true,validated_versions:['v1']}],assignments:[{assignment_id:'a1',person_id:'p1',product_id:product,status:'assigned'}]};
+const record={assignment_id:'a1',person_id:'p1',product_id:product,version:'v1',completed_at:'2025-01-01T00:00:00Z',native_scores:{original:42},dimensions:{axis:1}};
+const payload={schema:'ic.assessment.exchange.v1',org_id:'org-a',source:'Provider',records:[record]};
+assert.equal(validate(payload,bank),payload);
+assert.throws(()=>validate({...payload,records:[{...record,version:'v2'}]},bank));
+assert.throws(()=>validate(payload,{...bank,products:[{...bank.products[0],readiness:'draft'}]}));
+assert.throws(()=>validate({...payload,org_id:'org-b'},bank));
+assert.throws(()=>validate(payload,{...bank,products:[]}));
+assert.deepEqual(record.native_scores,{original:42});
+const schema=JSON.parse(fs.readFileSync('r01x/assessment-exchange-v1.schema.json'));assert.equal(schema.properties.schema.const,payload.schema);assert.equal(schema.properties.records.items.properties.native_scores.minProperties,1);
+console.log('PASS: dynamic sixth instrument, draft/version/tenant/catalogue denial, native scores and versioned schema.');
