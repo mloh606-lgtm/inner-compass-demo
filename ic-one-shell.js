@@ -8,7 +8,7 @@ window.ICOne=(()=>{
  function professional(route){
  const people=['ic2_people'], assessments=['ic2_bank','ic2_records','ic2_exchange'], system=['ic7_system','toolkit','release','delivery','qb','uat','survey'];
  if(people.includes(route))return ['candidates',route,[['central','Candidate register',main('candidates')],['ic2_people','Career records',pro('ic2_people')]]];
- if(assessments.includes(route))return ['assessments',route,[['bank','Assessment Bank',main('assessments')],['ic2_bank','Manual catalogue',pro('ic2_bank')],['ic2_records','Manual records',pro('ic2_records')],['ic2_exchange','Result exchange',pro('ic2_exchange')]]];
+ if(assessments.includes(route))return ['settings',route,[['bank','Organisation Bank',main('assessments/organisation/catalogue')],['ic2_bank','Legacy catalogue',pro('ic2_bank')],['ic2_records','Legacy records',pro('ic2_records')],['ic2_exchange','Legacy exchange',pro('ic2_exchange')]]];
  if(system.includes(route))return ['settings','ic7_system',[['settings','Connections & accounts',main('settings')],['ic7_system','Professional tools',pro('ic7_system')]]];
  const active=['ic7_candidate','questionnaire'].includes(route)?'ic7_candidate':['ic7_reports','report','client','briefing','printcenter'].includes(route)?'ic7_reports':['ic7_hr','admin'].includes(route)?'ic7_hr':'ic7_coach';
  return ['professional',active,[['ic7_coach','Coaching',pro('ic7_coach')],['ic7_candidate','VORSE assessments',pro('ic7_candidate')],['ic7_reports','Professional reports',pro('ic7_reports')],['ic7_hr','VORSE records',pro('ic7_hr')]]];
