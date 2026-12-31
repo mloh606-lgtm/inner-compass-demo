@@ -1,0 +1,34 @@
+/* R09: scoped to Campaigns; reuse shared canvas and avoid card/print overrides. */
+.r09{max-width:1122px;margin:0 auto;min-width:0;font-size:12px}
+.r09 .pagehead{margin-bottom:8px}.r09 .pagehead h1{font-size:21px}.r09 .pagehead p{margin:3px 0}
+.r09 .r09-tools,.r09-dialog .r09-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0 8px}
+.r09 .r09-tools label{display:flex;gap:6px;align-items:center;max-width:100%}.r09 #r09-campaign{max-width:420px}.r09 #r09-status{font-size:11px;color:var(--muted)}
+.r09 a{color:var(--accent);font-weight:650}.r09 [hidden],.r09-dialog [hidden]{display:none!important}
+.r09 .r09-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.r09 .r09-metrics>div{background:white;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
+.r09 .r09-metrics small{display:block;color:var(--muted);font-size:11px}.r09 .r09-metrics strong{display:block;font-size:20px;margin-top:2px}
+.r09 .r09-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+.r09 section{padding:10px 12px;margin:0 0 8px;min-width:0}.r09 section h2{font-size:14px;margin:0 0 6px}
+.r09 .r09-cycle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 0 9px}
+.r09 .r09-cycle b{font-size:15px}.r09 .r09-cycle span{font-size:11px;color:var(--muted);text-align:right}
+.r09 .r09-table{border:1px solid var(--line);border-radius:6px;max-height:230px;overflow:auto;overscroll-behavior:contain;min-width:0}
+.r09 table{width:100%;margin:0;font-size:11px}.r09 th,.r09 td{padding:6px 7px!important;white-space:normal;overflow-wrap:anywhere}.r09 th{position:sticky;top:0;background:#f4f1fc;z-index:1;overflow-wrap:normal;word-break:normal}
+.r09 .r09-grid .r09-table{max-height:205px}.r09 .r09-name{background:transparent;border:0;padding:0;color:var(--accent);font-weight:650;text-align:left;white-space:normal}
+.r09 .r09-pager{display:flex;gap:5px;justify-content:flex-end;align-items:center;margin:5px 0 0;font-size:11px}
+.r09 .r09-pager span{margin-right:auto;color:var(--muted)}
+.r09 .r09-note,.r09 .r09-criteria{font-size:11px;color:var(--muted);margin:5px 0 8px}
+.r09 .r09-criteria summary,.r09 details summary{cursor:pointer;color:var(--accent);font-weight:650}
+.r09 button,.r09 select,.r09 input,.r09 textarea,.r09-dialog button,.r09-dialog select,.r09-dialog input,.r09-dialog textarea{font:inherit;max-width:100%;min-width:0;padding:5px 7px}
+.r09 .r09-form,.r09-dialog .r09-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:5px 0 8px;align-items:end}
+.r09 .r09-form label,.r09-dialog .r09-form label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:650;min-width:0}
+.r09 .r09-wide,.r09-dialog .r09-wide{grid-column:1/-1}
+.r09 .r09-form textarea,.r09-dialog textarea{resize:vertical;width:100%;min-height:50px}
+.r09 .r09-checks,.r09-dialog .r09-checks{display:grid;gap:3px;border:1px solid var(--line);border-radius:6px;padding:6px;overflow:auto;max-height:205px;overscroll-behavior:contain}
+.r09 .r09-source-list{max-height:170px}.r09 .r09-checks label,.r09-dialog .r09-checks label{display:flex;flex-direction:row;gap:7px;align-items:flex-start;padding:3px;font-size:11px}
+.r09 .r09-checks input,.r09-dialog .r09-checks input{flex:none;width:auto;min-width:0;margin:3px 0}
+.r09 .r09-checks small,.r09-dialog .r09-checks small{display:block;color:var(--muted);font-weight:400}
+.r09 .r09-result{background:#f5f1fc;border-radius:6px;padding:8px;margin-top:7px}
+.r09-dialog .r09-modal-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.r09-dialog .r09-modal-head h2{margin:0;font-size:18px}
+.r09-dialog [data-dialog-status]{color:#9b3030;font-size:12px}
+@media(max-width:760px){.r09 .r09-grid{grid-template-columns:1fr}.r09 .r09-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.r09 .r09-table table{min-width:560px}.r09 #r09-campaign{max-width:100%}.r09 .r09-cycle{display:block}}
+@media print{.r09 .r09-tools,.r09 nav,.r09 button,.r09 form,.r09-dialog{display:none!important}.r09 .r09-table{max-height:none;overflow:visible}.r09 section{break-inside:avoid}.r09 .r09-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

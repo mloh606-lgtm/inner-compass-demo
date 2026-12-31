@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),read=n=>fs.readFileSync(path.join(root,n),'utf8');
+const ctx={window:{}};vm.createContext(ctx);const js=read('ic-campaigns.js');vm.runInContext(js,ctx);const c=ctx.window.ICCampaigns;let checks=0;
+const eq=(x,y)=>{assert.equal(x,y);checks++},ok=x=>{assert.ok(x);checks++};
+let s=c.summary([{stage:'open',assignments:5,completed:3,actions_open:2},{stage:'closed',assignments:2,completed:2,actions_open:0},{stage:null,assignments:1,completed:0,actions_open:0}]);
+eq(s.campaigns,3);eq(s.open,1);eq(s.assignments,8);eq(s.completed,5);eq(s.actions,2);eq(c.summary([]).campaigns,0);
+const rows=Array.from({length:17},(_,i)=>i);eq(c.pageRows(rows,0).caption,'1–7 of 17');eq(c.pageRows(rows,1).caption,'8–14 of 17');eq(c.pageRows(rows,9).caption,'15–17 of 17');eq(c.pageRows(rows,-1).page,0);eq(c.pageRows([],1).caption,'0 records');eq(c.pageRows(rows,2).rows.length,3);
+eq(Object.keys(c.types).length,4);eq(Object.keys(c.decisions).length,4);
+const sql=read('database/r09-campaign-reviews.sql'),w=read('workspace.html'),styles=read('ic-campaigns.css'),ctxsrc=read('ic-workspace-context.js');
+for(const k of ['create','adopt','read','detail','evidence','add_people','link_assignments','open','close','allocate','remove_person','calibrate','decide','complete_action'])ok(sql.includes("'"+k+"'"));
+for(const k of ['campaign_reviews','campaign_review_members','r09_assignment_guard','r09_role_requirements','role_requirements_snapshot','inner_compass.authorised_memberships()','public.ic_r01_bank','revision=revision+1','r09_sources'])ok(sql.includes(k));
+ok(w.includes('ICCampaigns.render(view)'));ok(w.includes('ic-campaigns.js?v=r09'));ok(w.includes('ic-campaigns.css?v=r09'));ok(ctxsrc.includes("sb.rpc('ic_r09_campaigns'"));ok(ctxsrc.includes("org.roles.includes('hr_admin')"));
+ok(!/update\s+inner_compass\.(?:results|people|succession_nominations|competency_observations|user_memberships)\b/i.test(sql));
+ok(!/insert\s+into\s+inner_compass\.(?:results|succession_nominations|user_memberships)\b/i.test(sql));
+ok(styles.includes('@media(max-width:760px)'));ok(styles.includes('@media print'));
+ok(js.includes('does not promote employees'));ok(js.includes('Transport uses existing operational records only'));
+ok(js.includes("if(!org||!ICWorkspace.has('hr_admin'))"));ok(js.includes("d.org_id!==org"));
+console.log('PASS '+checks+' campaign UI/contract assertions');
