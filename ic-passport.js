@@ -5,15 +5,16 @@ window.ICPassport=(()=>{
  const grades={A:'Current triangulated evidence',B:'Core evidence; review outstanding',C:'Partial evidence',D:'Limited visibility','—':'Not configured / conflicting'};
  const badge=(g)=>'<span class="ps-stage ps-'+e(g.state)+'" title="'+e(g.name+': '+stateLabel(g.state))+'" aria-label="'+e(g.name+': '+stateLabel(g.state))+'">'+e(g.gate)+(g.state==='verified'?'✓':'')+'</span>';
  const overdue=(a,now)=>['open','in_progress'].includes(a.status)&&a.due_date<now.slice(0,10);
- async function render(host,scope='hr',intelligence=false){
+ async function render(host,scope='hr',intelligence=false,embedded=null){
   const hr=scope==='hr',org=ICWorkspace.org?.id;
-  const title=intelligence?'Discovery Intelligence':scope==='employee'?'My Talent Passport':scope==='reviewer'?'Assigned Talent Passports':'Talent Passport';
-  host.innerHTML='<div class="ic-passport"><div class="pagehead"><div><h1>'+title+'</h1><p>Know your people. Grow your people.</p></div>'+(hr?'<a href="'+(intelligence?'#candidates/passport':'#reports/discovery')+'">'+(intelligence?'Talent Passport':'Discovery Intelligence')+' →</a> <a href="#settings/talent-standards">Talent Standards</a>':'<a href="'+(scope==='employee'?'#self':'#professional')+'">Back to workspace</a>')+'</div><p class="ps-legend">Visibility measures the organisation’s knowledge, not employee quality. Missing evidence is not missing capability.</p><div role="status" id="ps-status">Loading authorised records…</div><div id="ps-body"></div></div>';
+  const title=intelligence?'Discovery Intelligence':scope==='employee'?'My IDEAS Passport':scope==='reviewer'?'Assigned IDEAS Passports':'IDEAS Passport';
+  host.innerHTML='<div class="ic-passport"><div class="pagehead"><div><h1>'+title+'</h1><p>Know your people. Grow your people.</p></div>'+(hr?'<a href="'+(intelligence?'#candidates/passport':'#reports/discovery')+'">'+(intelligence?'IDEAS Passport':'Discovery Intelligence')+' →</a> <a href="#settings/talent-standards">Talent Standards</a>':'<a href="'+(scope==='employee'?'#self':'#professional')+'">Back to workspace</a>')+'</div><p class="ps-legend">Visibility measures the organisation’s knowledge, not employee quality. Missing evidence is not missing capability.</p><div role="status" id="ps-status">Loading authorised records…</div><div id="ps-body"></div></div>';
   const root=host.querySelector('.ic-passport'),body=root.querySelector('#ps-body'),status=root.querySelector('#ps-status'),live=()=>root.isConnected&&ICWorkspace.org?.id===org;
-  let data,rows,selected=hr&&!intelligence?window.ICMyPeople?.takeFocus(org)?.id||null:null,reqid='',filter='',team='',grade='',sort='asc',busy=false;
+  if(embedded)root.querySelector('.pagehead').remove();
+  let data,rows,selected=embedded?.personId||(hr&&!intelligence?window.ICMyPeople?.takeFocus(org)?.id||null:null),reqid='',filter='',team='',grade='',sort='asc',busy=false;
   const rpc=(action,payload={})=>ICWorkspace.passport(action,{...payload,scope});
   function showError(err){if(live())status.textContent=err.message||String(err)}
-  async function reload(){const d=await rpc('read');if(!live())return;data=d;rows=ICDiscovery.rows(d);status.textContent='';if(selected&&rows.some(r=>r.p.id===selected))detail(rows.find(r=>r.p.id===selected));else list()}
+  async function reload(){const d=await rpc('read');if(!live())return;data=d;rows=ICDiscovery.rows(d);status.textContent='';if(selected&&rows.some(r=>r.p.id===selected))detail(rows.find(r=>r.p.id===selected));else if(embedded)body.textContent='No authorised Passport record is available for this person.';else list()}
   async function run(action,payload,control){if(busy)return;busy=true;if(control)control.disabled=true;status.textContent='Saving…';try{await rpc(action,payload);await reload()}catch(err){showError(err)}finally{busy=false;if(control?.isConnected)control.disabled=false}}
   function metrics(rs){const counts=Object.fromEntries(Object.keys(grades).map(k=>[k,rs.filter(r=>(r.evaluation.visibility||'—')===k).length]));return '<div class="ps-summary">'+Object.entries(counts).map(([k,v])=>'<div><small>'+e(k==='—'?'Unconfigured':k+' · '+grades[k])+'</small><strong>'+v+'</strong></div>').join('')+'<div><small>Overdue actions</small><strong>'+rs.flatMap(r=>r.actions).filter(a=>overdue(a,data.asOf)).length+'</strong></div></div>'}
   function list(){
@@ -34,7 +35,7 @@ window.ICPassport=(()=>{
    const reqs=path?data.requirements.filter(r=>r.pathway_id===path.id&&r.version===path.version&&(hr||r.evidence_type!=='management_review')):[];
    if(!reqs.some(r=>r.id===reqid))reqid=reqs[0]?.id||'';
    body.innerHTML='<div class="ps-tools"><button id="ps-back">← Back to register</button><strong>'+e(p.name)+'</strong><span>'+e(p.employee_ref)+'</span><span>Visibility: '+e(ev.visibility||'—')+'</span></div><section><h2>'+e(path?.name||'Pathway not configured')+'</h2><div class="ps-gates">'+ev.gates.map(badge).join('')+'</div><p>'+e(ev.nextAction)+'</p></section>'+(!path?'<section>Ask your HR administrator to confirm the approved pathway.</section>':'<div class="ps-detail"><section><h2>Discovery requirements</h2><div class="ps-scroll"><table><tr><th>Gate</th><th>Requirement</th><th>Status</th></tr>'+ev.gates.flatMap(g=>g.items.map(i=>'<tr><td>'+e(g.gate+' · '+g.name)+'</td><td>'+e(i.label)+(i.mandatory?' · Required':' · Optional')+'</td><td>'+e(stateLabel(i.state))+'</td></tr>')).join('')+'</table></div></section><section><h2>Evidence and intervention</h2><label>Requirement <select id="ps-req">'+options(reqs,r=>r.gate+' · '+(r.instrument_ref||r.curriculum_ref||r.evidence_type),r=>r.id)+'</select></label><div id="ps-reqbody"></div></section><section><h2>Accountable actions</h2><div id="ps-actions"></div></section></div>');
-   body.querySelector('#ps-back').onclick=list;if(!path)return;
+   body.querySelector('#ps-back').onclick=embedded?.onBack||list;if(!path)return;
    const select=body.querySelector('#ps-req');select.value=reqid;select.onchange=()=>{reqid=select.value;renderRequirement(row)};renderRequirement(row);renderActions(row);
   }
   function base(row,r){return {person_id:row.p.id,pathway_id:row.pathway.id,version:row.pathway.version,requirement_id:r.id}}
@@ -59,3 +60,4 @@ window.ICPassport=(()=>{
  }
  return Object.freeze({render});
 })();
+

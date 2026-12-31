@@ -48,3 +48,58 @@ body.ic-one .shell>main>#view .mp-register .mp-header>div:first-child {flex:1 1 
 @container (max-width: 620px){
  .mp-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:9px}.mp-person,.mp-position{grid-column:span 2}.mp-stage{grid-column:span 2}.mp-assess,.mp-appraisal{grid-column:span 1}.mp-actions{grid-column:1/-1}.mp-detail-grid{grid-template-columns:1fr}.mp-queue{grid-column:auto}.mp-ideas details{margin-left:0}.mp-alpha button{flex:0 0 24px}.mp-register button.mp-tile{width:25px;height:24px;flex-basis:25px}
 }
+
+/* R12.1 register and record shell. Original Talent Card is outside this scope. */
+.mp-register{width:100%;max-width:none}
+.mp-register .mp-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 0 100%}
+.mp-title>div:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mp-title h1,.mp-title p{margin:0!important}
+.mp-register .mp-controls{gap:6px}
+.mp-register .mp-controls input{flex:2 1 160px}
+.mp-register .mp-header>.mp-title{flex:1 0 100%!important}
+.mp-selection{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;flex:1 0 100%}
+.mp-selection:empty,#mp-message:empty{display:none}
+.mp-selection small{color:#65716e}
+.mp-register .mp-row{grid-template-columns:20px minmax(115px,1.5fr) minmax(78px,1fr) repeat(4,minmax(35px,.42fr)) minmax(50px,.65fr) minmax(100px,1fr) minmax(56px,.6fr) minmax(116px,1.6fr) minmax(90px,.9fr);gap:5px;padding:6px 8px;border-radius:0;border:0;border-bottom:1px solid var(--mp-line)}
+.mp-register .mp-body{gap:0;background:white;border:1px solid var(--mp-line);border-radius:6px;overflow:hidden}
+.mp-register .mp-column-head{background:#123d42;color:white;font-weight:650;position:sticky;top:0;z-index:1;font-size:10px;min-height:30px}
+.mp-register input[type=checkbox]{accent-color:#23615d;width:15px;height:15px;margin:0}
+.mp-register .mp-row:not(.mp-column-head):hover{background:#f8faf7}
+.mp-register .mp-record-buttons{display:flex;gap:3px;flex-wrap:wrap}
+.mp-register .mp-record-buttons button{white-space:nowrap;font-size:10px;padding:4px 5px}
+.mp-register button:disabled{opacity:.45;cursor:not-allowed}
+.mp-register .mp-tiles{display:grid;grid-template-columns:repeat(4,25px);gap:3px;justify-content:start;margin:0}
+.mp-register .mp-tiles .mp-empty{grid-column:1/-1}
+.mp-register .mp-overflow{grid-column:1/-1;justify-self:start}
+.mp-tabs{display:flex;gap:4px;flex:1 0 100%;overflow:auto;border-bottom:2px solid var(--mp-gold)}
+.mp-register .mp-tabs button{white-space:nowrap;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 12px;background:transparent}
+.mp-register .mp-tabs button[aria-selected=true]{background:#e6f0e9;border-bottom-color:#23615d;color:#123d42;font-weight:700}
+.mp-prevnext{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.mp-register .mp-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.mp-register .mp-detail-grid section{background:white;border-radius:6px;padding:12px}
+.mp-field{display:grid;grid-template-columns:minmax(95px,38%) 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #efede5;overflow-wrap:anywhere}
+.mp-field small{color:#65716e}
+.mp-empty-state{color:#65716e;margin:10px 0;font-size:12px}
+@container (min-width: 1200px){.mp-register .mp-tiles{grid-template-columns:repeat(8,25px)}.mp-register .mp-row{grid-template-columns:20px minmax(115px,1.4fr) minmax(85px,1fr) repeat(4,minmax(40px,.45fr)) minmax(65px,.65fr) minmax(104px,1fr) minmax(62px,.65fr) minmax(222px,2fr) minmax(105px,1fr)}}
+@container (max-width: 1050px){
+ .mp-register .mp-row{grid-template-columns:20px minmax(98px,1.4fr) minmax(70px,1fr) repeat(4,minmax(30px,.4fr)) minmax(52px,.7fr) minmax(100px,1fr) minmax(54px,.6fr)}
+ .mp-register .mp-actions{grid-column:2/9;display:flex;gap:6px;border:0;padding:0}
+ .mp-register .mp-actions:before{content:"Next actions";font-size:10px;color:#65716e}
+ .mp-register .mp-record-buttons{grid-column:9/11;justify-content:flex-end}
+ .mp-register .mp-tiles{grid-template-columns:repeat(8,25px)}
+ .mp-register .mp-column-head>div:nth-last-child(-n+2){display:none}
+}
+@container (max-width: 760px){
+ .mp-register .mp-column-head{display:none}
+ .mp-register .mp-row{grid-template-columns:20px repeat(4,minmax(0,1fr));gap:6px;padding:9px}
+ .mp-register .mp-person{grid-column:2/4}.mp-register .mp-position{grid-column:4/6}
+ .mp-register .mp-stat:nth-child(4){grid-column:2}
+ .mp-register .mp-stat:before,.mp-register .mp-appraisal:before,.mp-register .mp-stage:before,.mp-register .mp-assess:before{content:attr(data-label);display:block;font-size:10px;color:#65716e}
+ .mp-register .mp-appraisal{grid-column:2}.mp-register .mp-stage{grid-column:3/5}.mp-register .mp-assess{grid-column:5}
+ .mp-register .mp-actions{grid-column:2/6;display:block}.mp-register .mp-record-buttons{grid-column:2/6;justify-content:flex-start}
+ .mp-register .mp-tiles{display:flex;flex-wrap:wrap}
+ .mp-register .mp-detail-grid{grid-template-columns:1fr}
+ .mp-register .mp-title{flex-wrap:wrap}
+}
+.mp-register .mp-passport-host{grid-column:1/-1}
+.mp-register .mp-passport-host .ic-passport{max-width:none}
