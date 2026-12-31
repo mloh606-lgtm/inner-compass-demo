@@ -62,7 +62,7 @@ window.ICTalentManagement=(()=>{
  function render(host){
   const token=++generation; const valid=()=>token===generation&&routes()&&host.querySelector('.r02'); 
   const settings=location.hash.startsWith('#settings/'),evMode=location.hash.startsWith('#settings/talent-evidence');
-  host.innerHTML='<div class="r02"><div class="pagehead"><div><h1>'+ (settings?(evMode?'Talent evidence':'Competency Management'):'Talent Intelligence')+'</h1><p>Authorised organisation · validated evidence</p></div><a href="'+(settings?'#settings':'#reports/demo')+'">'+(settings?'Settings':'Sandbox example')+'</a></div><div class="r02-tools"><label>Organisation <select id="r02-org" disabled></select></label><span id="r02-status" role="status">Checking access…</span></div><div id="r02-content"></div></div>';
+  host.innerHTML='<div class="r02"><div class="pagehead"><div><h1>'+ (settings?(evMode?'Talent evidence':'Competency Management'):'Talent Intelligence')+'</h1><p>Authorised organisation · validated evidence</p></div><a href="'+(settings?'#settings':'#reports/demo')+'">'+(settings?'Settings':'Transport Group')+'</a></div><div class="r02-tools"><label>Organisation <select id="r02-org" disabled></select></label><span id="r02-status" role="status">Checking access…</span></div><div id="r02-content"></div></div>';
   const q=s=>host.querySelector(s),msg=t=>{if(valid())q('#r02-status').textContent=t};
   (async()=>{try{
    const sb=await client(), organisations=await rpc(sb,'organisations',{},null);if(!valid())return;
