@@ -176,7 +176,7 @@ window.ICTalentManagement=(()=>{
     q('#r02-export').onclick=()=>save(envelope(d,false));q('#r02-export-all').onclick=()=>{if(confirm('Export personal evidence for authorised organisational use?'))save(envelope(d,true))};
     content.querySelectorAll('[data-r02-review]').forEach(b=>b.onclick=()=>{if(confirm('Confirm '+b.dataset.r02Review+'? This review is audited.'))run('validate',{kind:b.dataset.kind,id:b.dataset.id,state:b.dataset.r02Review})});
    }
-   sel.onchange=()=>{taskIndex='0';load()};await load();
+   sel.onchange=()=>ICWorkspace.switchTo(sel.value);await load();
   }catch(err){if(valid()){msg(err.message);q('#r02-content').innerHTML='<p><a href="./secure.html?account=1">Open Account Management / sign in</a> · <button id="r02-retry">Retry</button></p>';q('#r02-retry').onclick=()=>render(host)}}})();
  }
  return {routes,render,analytics,developmentData,developmentIntelligence,track,parseTrack,intelligenceData,competencyIntelligence,envelope,latest,reviewDetails,mappingDetails,batches};

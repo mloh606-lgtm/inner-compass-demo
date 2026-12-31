@@ -1,0 +1,9 @@
+const fs=require('fs'),assert=require('node:assert/strict'),vm=require('vm'),cp=require('node:child_process');
+const read=p=>fs.readFileSync(p,'utf8'),local=fs.existsSync('r052/workspace.html'),base='9f5eeefe6a512286cd30c91a2b069be0bdbe2c1a',prior=f=>cp.execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:4*1024*1024}),old=local?read('r051/workspace.html'):prior('workspace.html'),w=read(local?'r052/workspace.html':'workspace.html'),p=read(local?'r052/professional.html':'professional.html'),op=local?read('r03/professional.html'):prior('professional.html');
+const card=x=>x.slice(x.indexOf('function openCard(p)'),x.indexOf('const pocQuestions='));
+assert.equal(card(w),card(old));assert.deepEqual(w.match(/<style[^>]*>[\s\S]*?<\/style>/g),old.match(/<style[^>]*>[\s\S]*?<\/style>/g));
+assert.ok(!w.includes('/functions/v1/ic-sandbox-poc'));assert.ok(!p.includes('/functions/v1/ic-sandbox-poc'));
+assert.equal(w.slice(w.indexOf('const pocQuestions='),w.indexOf('document.addEventListener(\'click\',ev=>')),old.slice(old.indexOf('const pocQuestions='),old.indexOf('document.addEventListener(\'click\',ev=>')));
+const scorer=x=>x.split('function score(answers){')[1].split('\n')[0];assert.equal(scorer(p),scorer(op));assert.ok(p.includes('ICWorkspace.transport'));assert.ok(p.includes('style="visibility:hidden"'));assert.ok(!p.includes('localStorage.'));
+for(const [name,html] of [['workspace',w],['professional',p]]){let n=0;for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(m[1].includes('src=')||m[1].includes('application/json')||m[1].includes('type="module"'))continue;try{new vm.Script(m[2])}catch(e){throw Error(name+' script '+n+': '+e.message)}n++}console.log(name+': '+n+' inline scripts parse')}
+console.log('PASS: exact Card/print CSS, native candidate questionnaire and submission code, legacy endpoint removal, Professional authentication gate and no shared browser cache');

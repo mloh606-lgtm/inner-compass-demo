@@ -1,0 +1,19 @@
+/* One authenticated organisation context; membership remains enforced on every RPC. */
+window.ICWorkspace=(()=>{
+ const T='10000000-0000-4000-8000-000000000001';let sb,org,allowed=[],initial;
+ const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function rpc(action,assignment=null,payload={},id=org?.id||null){const {data,error}=await sb.rpc('ic_r052_workspace',{p_org:id,p_action:action,p_assignment:assignment,p_payload:payload});if(error)throw Error(error.message);return data}
+ async function init(){if(initial)return initial;return initial=(async()=>{
+  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm');
+  sb=createClient('https://eqjhqcculoejgsfkosyo.supabase.co','sb_publishable_ZDCzvoTnCY8bSql-B7rAlg_Kl_n4SK3',{auth:{storageKey:'ic6-secure-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  const {data}=await sb.auth.getSession();if(!data?.session)throw Error('Sign in and verify your authenticator.');
+  allowed=await rpc('organisations');if(!Array.isArray(allowed)||!allowed.length)throw Error('No active organisation membership. Verify MFA or contact your administrator.');
+  const selected=ICOrganisation.choose(allowed);org=allowed.find(o=>o.id===selected);if(org)ICOrganisation.set(org.id);
+  const uid=data.session.user.id;sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(!session||session.user.id!==uid)){ICOrganisation.clear();document.body.replaceChildren();location.replace('./secure.html?account=1')}});
+  return org;
+ })()}
+ function switchTo(id){if(!allowed.some(o=>o.id===id))return;ICOrganisation.set(id);document.body.style.visibility='hidden';location.reload()}
+ function selector(host){if(!host)return;host.innerHTML='<label>Organisation <select aria-label="Select organisation"><option value="">Select organisation</option>'+allowed.map(o=>'<option value="'+esc(o.id)+'">'+esc(o.name)+'</option>').join('')+'</select></label>';const el=host.querySelector('select');el.value=org?.id||'';el.onchange=()=>switchTo(el.value)}
+ function gate(host,error){host.innerHTML='<section><h1>Inner Compass</h1><p>'+esc(error?.message||'Select an authorised organisation to continue.')+'</p><div id="ic-select-org"></div><p><a href="./secure.html?account=1">Account Management / sign in</a></p></section>';selector(host.querySelector('#ic-select-org'))}
+ return {init,rpc,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+})();
