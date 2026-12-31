@@ -4,7 +4,7 @@ window.ICTalentManagement=(()=>{
  const names=['Talent Health','Risk & Retention','Competency Coverage','Development','Progression','Succession','Contribution','Talent Signals'];
  const domains={risk:'Risk & retention',development:'Development / coaching',progression:'Progression review',succession:'Succession nomination',critical_role:'Critical role',contribution:'Project / assignment',signal:'Candidate signal (research evidence)'};
  const schema='ic.talent.exchange.v2'; let promise,org='',generation=0,active=0;
- const routes=()=>(location.hash==='#reports'||location.hash.startsWith('#reports/organisation'))||location.hash.startsWith('#settings/competencies')||location.hash.startsWith('#settings/talent-evidence');
+ const routes=()=>(location.hash==='#reports'||location.hash.startsWith('#reports/'))||location.hash.startsWith('#settings/competencies')||location.hash.startsWith('#settings/talent-evidence');
  const client=()=>promise??=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm').then(({createClient})=>createClient('https://eqjhqcculoejgsfkosyo.supabase.co','sb_publishable_ZDCzvoTnCY8bSql-B7rAlg_Kl_n4SK3',{auth:{storageKey:'ic6-secure-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}));
  async function rpc(sb,action,payload={},o=org){const {data,error}=await sb.rpc('ic_r03_management',{p_org:o||null,p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
  const opts=(a,fn)=>a.map(x=>{let [v,l]=fn(x);return '<option value="'+esc(v)+'">'+esc(l)+'</option>'}).join('');
@@ -146,14 +146,14 @@ window.ICTalentManagement=(()=>{
  function render(host){
   const token=++generation; const valid=()=>token===generation&&routes()&&host.querySelector('.r02'); 
   const settings=location.hash.startsWith('#settings/'),evMode=location.hash.startsWith('#settings/talent-evidence');
-  host.innerHTML='<div class="r02"><div class="pagehead"><div><h1>'+ (settings?(evMode?'Talent evidence':'Universal Competency Library'):'Talent Intelligence')+'</h1><p>Authorised organisation · validated evidence</p></div><a href="'+(settings?'#settings':'#reports/demo')+'">'+(settings?'Settings':'Transport Group')+'</a></div><div class="r02-tools"><label>Organisation <select id="r02-org" disabled></select></label><span id="r02-status" role="status">Checking access…</span></div><div id="r02-content"></div></div>';
+  host.innerHTML='<div class="r02"><div class="pagehead"><div><h1>'+ (settings?(evMode?'Talent evidence':'Universal Competency Library'):'Talent Intelligence')+'</h1><p>Authorised organisation · validated evidence</p></div><a href="'+(settings?'#settings':'./secure.html?account=1')+'">'+(settings?'Settings':'Account Management')+'</a></div><div class="r02-tools"><label>Organisation <select id="r02-org" disabled></select></label><span id="r02-status" role="status">Checking access…</span></div><div id="r02-content"></div></div>';
   const q=s=>host.querySelector(s),msg=t=>{if(valid())q('#r02-status').textContent=t};
   (async()=>{try{
    const sb=await client(), organisations=await rpc(sb,'organisations',{},null);if(!valid())return;
    if(!Array.isArray(organisations)||!organisations.length)throw Error('No authorised HR administrator organisation. Sign in with MFA or request access.');
-   const sel=q('#r02-org');sel.innerHTML=opts(organisations,o=>[o.id,o.name]);sel.disabled=false;if(!organisations.some(o=>o.id===org))org=organisations[0].id;sel.value=org;
+   const sel=q('#r02-org');sel.innerHTML='<option value="">Select organisation</option>'+opts(organisations,o=>[o.id,o.name]);sel.disabled=false;org=ICOrganisation.choose(organisations);sel.value=org;
    let serial=0, taskIndex='0';
-   async function load(){const seq=++serial,selected=sel.value;org=selected;q('#r02-content').replaceChildren();msg('Loading organisation…');try{const d=await rpc(sb,'read',{},selected);if(!valid()||seq!==serial)return;msg('');draw(d,selected,seq);return true}catch(err){if(seq===serial)msg(err.message);return false}}
+   async function load(){const seq=++serial,selected=sel.value;org=selected;q('#r02-content').replaceChildren();const header=document.querySelector('.topbar .org b');if(header)header.textContent='Authorised organisation';if(!selected){msg('Select an authorised organisation.');return false}ICOrganisation.set(selected);msg('Loading organisation…');try{const d=await rpc(sb,'read',{},selected);if(!valid()||seq!==serial)return;if(d.organisation?.id!==selected)throw Error('Organisation response mismatch');if(header)header.textContent=d.organisation.name;msg('');draw(d,selected,seq);return true}catch(err){if(seq===serial)msg(err.message);return false}}
    function draw(d,selected,seq){
     const content=q('#r02-content');const current=()=>valid()&&serial===seq;
     if(!settings){
