@@ -212,6 +212,7 @@ window.ICTalentManagement=(()=>{
  }
  function render(host){
   const token=++generation; const valid=()=>token===generation&&routes()&&host.querySelector('.r02'); 
+  const deepLink={'#reports/development':3,'#reports/progression':4,'#reports/contribution':6};if(Object.hasOwn(deepLink,location.hash))active=deepLink[location.hash];
   const settings=location.hash.startsWith('#settings/'),evMode=location.hash.startsWith('#settings/talent-evidence');
   host.innerHTML='<div class="r02"><div class="pagehead"><div><h1>'+ (settings?(evMode?'Talent evidence':'Universal Competency Library'):'Talent Intelligence')+'</h1><p>Authorised organisation · validated evidence</p></div><a href="'+(settings?'#settings':'./secure.html?account=1')+'">'+(settings?'Settings':'Account Management')+'</a></div><div class="r02-tools"><label>Organisation <select id="r02-org" disabled></select></label><span id="r02-status" role="status">Checking access…</span></div><div id="r02-content"></div></div>';
   const q=s=>host.querySelector(s),msg=t=>{if(valid())q('#r02-status').textContent=t};

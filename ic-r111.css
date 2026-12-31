@@ -1,0 +1,71 @@
+/* R11.1 • Signature green and gold; application chrome only.
+   The candidate Talent Card, scoring visuals, print output and semantic status colours are excluded. */
+@media screen {
+html body.ic-one{--one-nav:#123d42;--one-accent:#23615d;--one-bg:#f7f4ec;--one-line:#dedbd0;--one-ink:#203c3b;background:#e8e5dc!important}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.sidebar,.ic-sidebar,.one-account-sidebar){background:var(--one-nav)!important}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.brandmark,.ic-brand-symbol){background:#d6b36a!important;color:var(--one-nav)!important}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) .ic-one-nav>a{color:#dce8e3!important}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) .ic-one-nav>a.is-active{color:white!important;background:#ffffff18!important;box-shadow:inset 3px 0 #d6b36a!important}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.brand,.ic-brand-copy) strong{font-family:Georgia,serif!important}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.brand,.ic-brand-copy) small{color:#c6d9d3!important}
+body.ic-one .shell{--bg:#f7f4ec;--ink:#203c3b;--muted:#65716e;--line:#dedbd0;--accent:#23615d;--accent2:#4d8174;--lav:#e7efea;--nav:#123d42}
+body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.topbar,.ic-topbar,.one-account-header){background:#fff!important;color:var(--one-ink)!important;border-bottom:1px solid #d6b36a!important}
+body.ic-one .shell>main,body.ic-one #ic-shell .ic-main-content,body.ic-one .one-account-main{background:var(--one-bg)!important}
+body.ic-one .shell>main>#view :is(.pagehead,.home-intro){background:#fff!important;border:1px solid var(--one-line)!important;border-bottom:2px solid #d6b36a!important;border-radius:8px 8px 0 0!important;box-shadow:none!important;padding:10px 14px!important;margin:0 0 10px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px 12px!important;min-height:0!important}
+body.ic-one .shell>main>#view :is(.pagehead,.home-intro)>div:first-child{flex:1 1 300px;min-width:0}
+body.ic-one .shell>main>#view :is(.pagehead,.home-intro)>h1{flex:1 1 250px;min-width:0}
+body.ic-one .shell>main>#view :is(.pagehead,.home-intro) h1{font:700 21px/1.2 system-ui!important;color:var(--one-nav)!important;margin:0 0 3px!important;letter-spacing:-.35px!important}
+body.ic-one .shell>main>#view :is(.pagehead,.home-intro) p{font:400 12px/1.4 system-ui!important;color:#65716e!important;margin:0!important}
+body.ic-one .shell>main>#view .pagehead>[data-ic-guide]{margin:0!important;gap:6px!important;flex:0 1 auto}
+body.ic-one .shell>main>#view .pagehead>[data-ic-guide]>p{display:none}
+body.ic-one .shell>main>#view .pagehead>a{font-weight:650;color:var(--one-accent)!important;white-space:normal}
+body.ic-one .shell>main>#view :is(.cardtabs,.r02-tabs,nav[aria-label="Campaign navigation"],nav[aria-label="Assessment Bank"]){background:#fff!important;border-bottom:1px solid var(--one-line)!important}
+body.ic-one .shell>main>#view :is(.cardtabs,.r02-tabs)>:is(button,a){color:#315b58!important}
+body.ic-one .shell>main>#view :is(.cardtabs,.r02-tabs)>:is(.active,[aria-selected=true],[aria-current=page],[aria-pressed=true]){color:var(--one-accent)!important;border-bottom-color:#d6b36a!important}
+body.ic-one .shell>main>#view :is(.primary,button[data-go],a.home-link:not(.cardtabs a)){background:var(--one-accent)!important;color:white!important;border-color:var(--one-accent)!important}
+body.ic-one .shell>main>#view :is(.primary,button[data-go]):hover{background:var(--one-nav)!important}
+body.ic-one .shell>main>#view :is(a,button[data-person]){color:var(--one-accent)}
+body.ic-one .shell>main>#view :is(.avatar,.portal-tile){background:#e7efea;color:#23615d}
+body.ic-one .shell>main>#view .track:not(.done) i{background:linear-gradient(90deg,#7ca899,#23615d)}
+body.ic-one .shell>main>#view .metrics>div:not(:nth-child(3)):not(:nth-child(4)){border-top-color:#d6b36a}
+body.ic-one .shell>main>#view th{background:#f2f3ed}
+body.ic-one .shell>main>#view .hero{background:linear-gradient(105deg,#123d42,#23615d);color:white}
+body.ic-one .shell>main>#view .hero p{color:#e2efe7}
+body.ic-one .shell>main>#view :is(button,a,input,select):focus-visible{outline:2px solid #b99b56!important;outline-offset:2px}
+body.ic-one .shell>main>#view .r11-ideas{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:8px;border-top:1px solid var(--one-line);font-size:12px}
+body.ic-one .shell>main>#view .r11-ideas>strong{color:var(--one-nav);letter-spacing:.7px;font-size:11px}
+body.ic-one .shell>main>#view .r11-ideas>a{display:flex;align-items:center;gap:5px;padding:5px 8px;border-radius:5px;color:var(--one-nav);text-decoration:none;font-weight:650}
+body.ic-one .shell>main>#view .r11-ideas>a:hover{background:#eef3ef}
+body.ic-one .shell>main>#view .r11-ideas>a>span{background:#d6b36a;color:#123d42;width:19px;height:19px;border-radius:4px;display:grid;place-items:center;font-weight:800;font-size:11px}
+/* Professional: title, subtitle and section navigation in one header panel. */
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;gap:5px 12px!important;padding:9px 16px 0!important;align-items:center!important}
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top>.ic-hamburger{display:none!important}
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top #title{font:700 21px/1.2 system-ui!important;color:var(--one-nav)!important;white-space:normal!important}
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top #sub{display:block!important;color:#65716e!important;font:400 11px/1.4 system-ui!important;white-space:normal!important;overflow:visible!important}
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top #one-tabs{grid-column:1/-1;position:static!important;background:#fff!important;margin:0!important;padding:0!important;min-height:34px;border-top:1px solid var(--one-line);border-bottom:0!important}
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top #one-tabs>a{color:#315b58!important;background:transparent!important;border-bottom:3px solid transparent!important}
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top #one-tabs>a.is-active{color:var(--one-accent)!important;border-bottom-color:#d6b36a!important}
+html body.ic-one #ic-shell .ic-main-content .ic7-hub :is(.ic7-btn:not(.secondary),.btn:not(.secondary):not(.danger):not(.gold)){background:var(--one-accent)!important;border-color:var(--one-accent)!important;color:#fff!important}
+html body.ic-one #ic-shell .ic-main-content .ic7-hub :is(.ic7-btn.secondary,.btn.secondary){color:var(--one-accent)!important;background:#fff!important;border-color:var(--one-line)!important}
+html body.ic-one #ic-shell .ic-main-content .ic7-hub .ic7-top{border-color:var(--one-line)!important;background:#fff!important}
+html body.ic-one #ic-shell .ic-main-content .ic7-hub .ic7-top h2{color:var(--one-nav)!important}
+html body.ic-one #ic-shell .ic-topbar-actions .btn:not(.secondary){background:var(--one-accent)!important;border-color:var(--one-accent)!important}
+html body.ic-one #ic-shell .ic-topbar-actions .btn.secondary{color:var(--one-accent)!important;border-color:var(--one-line)!important}
+/* Account Toolkit: same title panel, without changing account or MFA actions. */
+html body.ic-one .one-account-header{height:auto!important;min-height:54px!important;max-height:none!important;align-items:center!important;gap:8px!important;flex-wrap:wrap;padding:10px 16px!important}
+html body.ic-one .one-account-header .r11-account-title{flex:1 1 100%;min-width:0}
+html body.ic-one .one-account-header #title{font:700 21px/1.2 system-ui!important;color:var(--one-nav)!important;margin:0 0 3px!important}
+html body.ic-one .one-account-header #purpose{font:400 12px/1.4 system-ui!important;color:#65716e!important;margin:0!important}
+body.ic-one .one-account-main button:not(.am01-danger){background:var(--one-accent);border-color:var(--one-accent);color:white}
+body.ic-one .one-account-main :is(.am01-actions button,#accountNav button:not([aria-selected=true]),#adminTabs button:not([aria-selected=true])):not(.am01-danger){background:white;color:var(--one-accent)!important;border-color:var(--one-line)}
+}
+@media screen and (min-width:800px) and (min-aspect-ratio:5/4){
+html body.ic-one #ic-shell>.ic-main{grid-template-rows:auto minmax(0,1fr)!important}
+html body.ic-one>.one-account-shell{grid-template-rows:auto minmax(0,1fr)!important}
+body.ic-one .shell>main>#view :is(.pagehead,.home-intro){position:sticky;top:-12px;z-index:5}
+}
+@media screen and (max-width:799px),screen and (max-aspect-ratio:5/4){
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top{grid-template-columns:minmax(0,1fr)!important;padding:8px 10px 0!important}
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top>.ic-topbar-actions{grid-column:1;flex-wrap:wrap!important}
+body.ic-one .shell>main>#view .pagehead>div:first-child{flex-basis:100%}
+}
