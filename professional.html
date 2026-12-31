@@ -1726,7 +1726,7 @@ x.result=score(x.answers);STATE.cases.push(x);}
 STATE.selected=STATE.cases[0].id;save();try{localStorage.setItem(seededKey,'yes')}catch(e){} }
 let seeded=false;try{seeded=localStorage.getItem(seededKey)==='yes'}catch(e){}
 if(!seeded)seed();
-window.fullDemoReset=function(){if(!confirm('Reset this demonstration in this browser? This removes your demo changes and restores the five fictional respondents.'))return;for(const k of Object.keys(localStorage)){if(k.startsWith('ic_full_demo_'))localStorage.removeItem(k)}location.reload()};
+window.fullDemoReset=function(){if(!confirm('Reset the locally stored assessment workspace? This removes changes in this browser and restores the five initial records.'))return;for(const k of Object.keys(localStorage)){if(k.startsWith('ic_full_demo_'))localStorage.removeItem(k)}location.reload()};
 window.fullDemoSelect=function(id){choose(id);navigate('record')};
 window.fullDemoNew=function(){navigate('ic7_hr');if(typeof ic7NewAssessment==='function')ic7NewAssessment();else if(typeof ic515OpenNew==='function')ic515OpenNew();else newCandidate()};
 STATE.page='home';render();
@@ -1844,12 +1844,12 @@ return {call,read};})();
 </script><script id="ic-poc-professional">
 (async function(){
 if(location.protocol==='file:')return;
-const label='Database-backed fictional session';let ready=false, problem='',busy=false;
+const label='Connected to organisation database';let ready=false, problem='',busy=false;
 const oldRender=render, oldSaveSoap=ic519SaveSoap, oldSubmit=window.iciSubmit;
 const pendingKey=x=>x.centralAssignment&&x.pocPending===true;
-function tag(){const sub=document.querySelector('.ic-unified-store');if(sub)sub.textContent=ready?(busy?'Saving to database…':problem?'Database sync needs attention':label):'Connecting to sandbox database…';const view=document.querySelector('#view');if(!view||!ready)return;const x=current();if(!x?.centralAssignment)return;const pending=x.pocPending||x.soapSessions?.some(s=>s.pocPending);if(!pending){view.querySelector('#poc-retry')?.remove();return}if(pending&&!view.querySelector('#poc-retry')){const b=document.createElement('button');b.id='poc-retry';b.className='btn secondary';b.textContent='Retry pending database sync';b.onclick=()=>sync(x);view.prepend(b)}const retry=view.querySelector('#poc-retry');if(retry){retry.disabled=busy;retry.textContent=busy?'Saving to database…':'Retry pending database sync'}}
+function tag(){const sub=document.querySelector('.ic-unified-store');if(sub)sub.textContent=ready?(busy?'Saving to database…':problem?'Database sync needs attention':label):'Connecting to organisation database…';const view=document.querySelector('#view');if(!view||!ready)return;const x=current();if(!x?.centralAssignment)return;const pending=x.pocPending||x.soapSessions?.some(s=>s.pocPending);if(!pending){view.querySelector('#poc-retry')?.remove();return}if(pending&&!view.querySelector('#poc-retry')){const b=document.createElement('button');b.id='poc-retry';b.className='btn secondary';b.textContent='Retry pending database sync';b.onclick=()=>sync(x);view.prepend(b)}const retry=view.querySelector('#poc-retry');if(retry){retry.disabled=busy;retry.textContent=busy?'Saving to database…':'Retry pending database sync'}}
 render=function(){oldRender();tag()};
-async function sync(x){if(!x?.centralAssignment||busy)return;busy=true;problem='';tag();try{if(x.pocPending){const r=await ICPOC.call('submit',x.centralAssignment,{answers:x.answers});if(Object.keys(r.wins).some(k=>r.wins[k]!==x.result?.wins?.[k]))throw Error('Server score does not match VORSE engine');x.pocPending=false}for(const s of x.soapSessions||[]){if(!s.pocPending)continue;await ICPOC.call('coach_save',x.centralAssignment,s);s.pocPending=false}save();notify('Saved to the sandbox database.')}catch(err){problem=err.message;notify('Database sync not confirmed. Retry from this screen.');save()}finally{busy=false;tag()}}
+async function sync(x){if(!x?.centralAssignment||busy)return;busy=true;problem='';tag();try{if(x.pocPending){const r=await ICPOC.call('submit',x.centralAssignment,{answers:x.answers});if(Object.keys(r.wins).some(k=>r.wins[k]!==x.result?.wins?.[k]))throw Error('Server score does not match VORSE engine');x.pocPending=false}for(const s of x.soapSessions||[]){if(!s.pocPending)continue;await ICPOC.call('coach_save',x.centralAssignment,s);s.pocPending=false}save();notify('Saved to the organisation database.')}catch(err){problem=err.message;notify('Database sync not confirmed. Retry from this screen.');save()}finally{busy=false;tag()}}
 window.iciSubmit=function(){const x=current(),was=!!x?.result;oldSubmit.apply(this,arguments);if(x?.centralAssignment&&!was&&x.result){x.pocPending=true;save();sync(x)}};
 ic519SaveSoap=function(){const x=current();if(!x?.centralAssignment){return oldSaveSoap.apply(this,arguments)}if(!ready){alert('Database is not connected. Please reload.');return}const prior=new Set((x.soapSessions||[]).map(s=>s.id));oldSaveSoap.apply(this,arguments);const added=(x.soapSessions||[]).filter(s=>!prior.has(s.id));if(added.length){added.forEach(s=>s.pocPending=true);save();sync(x)}};
 try{
@@ -1863,7 +1863,7 @@ else if(!existing?.pocPending){delete x.result;delete x.submitted_at;x.status='a
 central.push(x);
 }
 if(!central.length)throw Error('No central VORSE assignments');STATE.cases=central;const requested=new URLSearchParams(location.search).get('candidate');const selected=central.find(x=>x.centralAssignment===requested)||central.find(x=>x.id===STATE.selected)||central[0];STATE.selected=selected.id;ready=true;save();render();if(selected.pocPending||selected.soapSessions?.some(s=>s.pocPending))sync(selected);
-}catch(err){problem=err.message;const sub=document.querySelector('.ic-unified-store');if(sub)sub.textContent='Database unavailable · local preview';notify('Central connection unavailable. Reload before entering fictional coaching records.');}
+}catch(err){problem=err.message;const sub=document.querySelector('.ic-unified-store');if(sub)sub.textContent='Database unavailable · local preview';notify('Central connection unavailable. Reload before entering coaching records.');}
 })();
 </script><script id="ic6-page-guidance">
 (function(){
