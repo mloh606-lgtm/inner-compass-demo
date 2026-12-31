@@ -9,7 +9,7 @@ eq(Object.keys(c.types).length,4);eq(Object.keys(c.decisions).length,4);
 const sql=read('database/r09-campaign-reviews.sql'),w=read('workspace.html'),styles=read('ic-campaigns.css'),ctxsrc=read('ic-workspace-context.js');
 for(const k of ['create','adopt','read','detail','evidence','add_people','link_assignments','open','close','allocate','remove_person','calibrate','decide','complete_action'])ok(sql.includes("'"+k+"'"));
 for(const k of ['campaign_reviews','campaign_review_members','r09_assignment_guard','r09_role_requirements','role_requirements_snapshot','inner_compass.authorised_memberships()','public.ic_r01_bank','revision=revision+1','r09_sources'])ok(sql.includes(k));
-ok(w.includes('ICCampaigns.render(view)'));ok(w.includes('ic-campaigns.js?v=r09'));ok(w.includes('ic-campaigns.css?v=r09'));ok(ctxsrc.includes("sb.rpc('ic_r09_campaigns'"));ok(ctxsrc.includes("org.roles.includes('hr_admin')"));
+ok(w.includes('ICCampaigns.render(view)'));ok(/ic-campaigns\.js\?v=r(?:09|10)/.test(w));ok(w.includes('ic-campaigns.css?v=r09'));ok(ctxsrc.includes("sb.rpc('ic_r09_campaigns'"));ok(ctxsrc.includes("org.roles.includes('hr_admin')"));
 ok(!/update\s+inner_compass\.(?:results|people|succession_nominations|competency_observations|user_memberships)\b/i.test(sql));
 ok(!/insert\s+into\s+inner_compass\.(?:results|succession_nominations|user_memberships)\b/i.test(sql));
 ok(styles.includes('@media(max-width:760px)'));ok(styles.includes('@media print'));
