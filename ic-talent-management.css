@@ -52,3 +52,10 @@
 .r02 .r08-pagination span{margin-right:auto}
 @media(max-width:760px){.r02 .r08-grid{grid-template-columns:1fr}.r02 .r08-attention{grid-template-columns:repeat(2,minmax(0,1fr))}.r02 .r08-finance{display:block}.r02 .r08-finance b{display:block}}
 @media print{.r02 .r08-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r02 .r08-pagination button,.r02 .r08-link{display:none!important}.r02 .r08-finance{break-inside:avoid}}
+
+/* R08 acceptance refinements: keep words intact in the compact register. */
+.r02 .r08-register th{overflow-wrap:normal;word-break:normal;hyphens:none}
+.r02 .r08-register th,.r02 .r08-register td{padding:6px 7px!important}
+.r02 .r08-register table{table-layout:auto}
+.r02 .r08-grid .r08-register th:nth-child(3),.r02 .r08-grid .r08-register td:nth-child(3){min-width:78px;white-space:normal;overflow-wrap:normal}
+@media(max-width:760px){.r02 .r08-register table{min-width:640px}.r02 .r08-grid .r08-register table{min-width:380px}}

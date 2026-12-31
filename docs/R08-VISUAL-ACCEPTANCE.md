@@ -1,0 +1,5 @@
+# R08 live visual acceptance — 31 Dec 2026
+
+Production R08 750fe06: authenticated Transport Group and NexPipo Academy organisation switching; investment overview, four-team comparison, individual portfolio, person/team filters, outcome register pagination (8–14 of 36), and legacy evidence health verified. Transport has 24 people, 16 with plans, 12 reassessed, 6 distinct role gaps closed, 4 completed/closed projects and 9 people with documented open risk. NexPipo empty state returned zero, not prior organisation data. Desktop A4 canvas measured 1324×936 px; tested R08 views had no content overflow beyond viewport. No user records or security changed. Print and mobile visual checks remain outstanding.
+
+Presentation corrections staged: avoid mid-word table headings, show readable workflow statuses, identify people by name/role/team (retain reference only where needed to distinguish otherwise identical labels). No stored identifiers changed. All 54 regression assertions passed again; workspace differs only in two asset cache tokens. This patch requires approval before additional deployment.
