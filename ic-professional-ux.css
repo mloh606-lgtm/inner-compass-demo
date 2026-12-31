@@ -27,7 +27,7 @@ body.ic-one #ic-shell .ic7-btn{min-height:32px!important;padding:7px 10px!import
 body.ic-one #ic-shell .ic7-stats{margin:8px 0!important;gap:8px}
 body.ic-one #ic-shell .ic7-stat{padding:7px 10px!important}
 }
-@media screen and (min-width:800px) and (min-aspect-ratio:5/4){body.ic-one #ic-shell>.ic-main{grid-template-rows:minmax(74px,auto) minmax(0,1fr)!important}}
+
 @media screen and (max-width:760px){body.ic-one #ic-shell .ic7-panel:has(>.ic7-select){grid-template-columns:1fr!important}body.ic-one #ic-shell .ic7-panel>.ic7-person{grid-column:1;grid-row:auto}body.ic-one #ic-shell .ic7-landing-cards{grid-template-columns:1fr!important}}
 
 /* R05.3.1: match the universal 54px desktop chrome; preserve report and portrait styles. */
@@ -42,3 +42,5 @@ body.ic-one #ic-shell .ic-topbar-actions #picker{min-width:80px!important;max-wi
 body.ic-one #ic-shell .ic-topbar-actions .btn{white-space:nowrap!important}
 body.ic-one #ic-shell .ic-main-content>#one-tabs{margin:0 0 10px!important;padding:0 0 6px!important}
 }
+
+@media screen and (min-width:800px) and (min-aspect-ratio:5/4){body.ic-one #ic-shell>.ic-main>.ic-topbar.top{box-sizing:border-box!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:0 16px!important;overflow:hidden!important}body.ic-one #ic-shell .ic-topbar-title #sub{display:none!important}body.ic-one #ic-shell .ic-topbar-title{justify-content:center!important;gap:2px!important}}
