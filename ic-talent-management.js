@@ -179,5 +179,6 @@ window.ICTalentManagement=(()=>{
    sel.onchange=()=>ICWorkspace.switchTo(sel.value);await load();
   }catch(err){if(valid()){msg(err.message);q('#r02-content').innerHTML='<p><a href="./secure.html?account=1">Open Account Management / sign in</a> · <button id="r02-retry">Retry</button></p>';q('#r02-retry').onclick=()=>render(host)}}})();
  }
- return {routes,render,analytics,developmentData,developmentIntelligence,track,parseTrack,intelligenceData,competencyIntelligence,envelope,latest,reviewDetails,mappingDetails,batches};
+ async function personSuccession(o,id){if(!o||!id||!window.ICWorkspace?.has('hr_admin')||ICWorkspace.org?.id!==o)throw Error('Access unavailable');const d=await rpc(await client(),'read',{},o);if(d.organisation?.id!==o)throw Error('Organisation mismatch');return latest(d.evidence.filter(r=>r.domain==='succession'&&r.person_id===id)).filter(open)}
+ return {personSuccession,routes,render,analytics,developmentData,developmentIntelligence,track,parseTrack,intelligenceData,competencyIntelligence,envelope,latest,reviewDetails,mappingDetails,batches};
 })();
