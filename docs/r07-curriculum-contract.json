@@ -1,0 +1,79 @@
+{
+  "version": "R07.2",
+  "status": "configuration-contract",
+  "activation": "Only approved organisation-specific versions may drive classifications",
+  "pathway": {
+    "required": [
+      "organisation_id",
+      "pathway_id",
+      "version",
+      "name",
+      "population_rule",
+      "requirements",
+      "status"
+    ],
+    "status": [
+      "draft",
+      "approved",
+      "retired"
+    ],
+    "population_rule": {
+      "job_family": "optional",
+      "grade": "optional",
+      "career_stage": "optional",
+      "position": "optional"
+    },
+    "requirements": {
+      "fields": [
+        "requirement_id",
+        "gate",
+        "evidence_type",
+        "instrument_ref",
+        "curriculum_ref",
+        "mandatory",
+        "validity_days",
+        "validation_required"
+      ],
+      "evidence_types": [
+        "identity",
+        "career",
+        "assessment",
+        "contribution",
+        "observation",
+        "management_review",
+        "learning"
+      ],
+      "gate": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "approval": [
+      "approved_by",
+      "approved_at"
+    ],
+    "assignment": [
+      "person_id",
+      "pathway_id",
+      "version",
+      "assigned_by",
+      "assigned_at"
+    ],
+    "rules": [
+      "No default mandatory instruments",
+      "No automatic pathway assignment without approved population rule",
+      "Ambiguous matches require administrator resolution",
+      "No configured pathway means unconfigured, not D visibility",
+      "Optional requirements cannot block gates",
+      "Expired evidence requires review",
+      "Learning completion cannot substitute for contribution",
+      "Preserve native assessment scoring",
+      "Retain historical pathway versions",
+      "Never alter Candidate Talent Card"
+    ]
+  },
+  "examples": []
+}
