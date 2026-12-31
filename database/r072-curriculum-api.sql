@@ -11,9 +11,20 @@ case p_action
 when 'requirement' then
 if v_status<>'draft' then raise exception 'Only drafts can change'; end if;
 insert into inner_compass.curriculum_requirements(org_id,pathway_id,version,gate,evidence_type,instrument_ref,curriculum_ref,mandatory,validity_days,validation_required) values(p_org,v_id,v_version,(p_payload->>'gate')::int,p_payload->>'evidence_type',p_payload->>'instrument_ref',p_payload->>'curriculum_ref',coalesce((p_payload->>'mandatory')::boolean,false),(p_payload->>'validity_days')::int,coalesce((p_payload->>'validation_required')::boolean,true));
+when 'remove_requirement' then
+if v_status<>'draft' then raise exception 'Only drafts can change'; end if;
+delete from inner_compass.curriculum_requirements where org_id=p_org and pathway_id=v_id and version=v_version and id=(p_payload->>'requirement_id')::uuid;
 when 'approve' then
 if v_status<>'draft' or not exists(select 1 from inner_compass.curriculum_requirements where org_id=p_org and pathway_id=v_id and version=v_version and mandatory) then raise exception 'Draft with mandatory requirements required'; end if;
 update inner_compass.curriculum_pathways set status='approved',approved_by=auth.uid(),approved_at=now() where org_id=p_org and id=v_id and version=v_version;
+when 'renew' then
+if v_status<>'approved' then raise exception 'Approved pathway required'; end if;
+if exists(select 1 from inner_compass.curriculum_pathways where org_id=p_org and id=v_id and version>v_version) then raise exception 'Newer version exists'; end if;
+insert into inner_compass.curriculum_pathways(org_id,id,version,name,population_rule) select org_id,id,version+1,name,population_rule from inner_compass.curriculum_pathways where org_id=p_org and id=v_id and version=v_version;
+insert into inner_compass.curriculum_requirements(org_id,pathway_id,version,gate,evidence_type,instrument_ref,curriculum_ref,mandatory,validity_days,validation_required) select org_id,pathway_id,version+1,gate,evidence_type,instrument_ref,curriculum_ref,mandatory,validity_days,validation_required from inner_compass.curriculum_requirements where org_id=p_org and pathway_id=v_id and version=v_version;
+when 'retire' then
+if v_status<>'approved' then raise exception 'Approved pathway required'; end if;
+update inner_compass.curriculum_pathways set status='retired' where org_id=p_org and id=v_id and version=v_version;
 when 'assign' then
 if v_status<>'approved' then raise exception 'Approved pathway required'; end if;
 v_person=(p_payload->>'person_id')::uuid;
