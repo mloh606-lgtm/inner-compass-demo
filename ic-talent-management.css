@@ -17,3 +17,4 @@
 .r02 .r02-review-details{margin-top:5px;max-width:360px}.r02 .r02-review-details summary{cursor:pointer;color:var(--accent);font-weight:600}.r02 .r02-review-details dl{display:grid;grid-template-columns:minmax(80px,1fr) 2fr;gap:3px 8px;margin:6px 0}.r02 .r02-review-details dt{color:var(--muted)}.r02 .r02-review-details dd{margin:0;overflow-wrap:anywhere}
 .r02 .r02-print-context{display:none}
 @media print{.r02 .r02-print-context{display:block;font-weight:600}}
+.r02 section>select[aria-label="Framework register"]{margin:0 0 8px;min-width:180px}.r02 section>h2:not(:first-child){margin-top:8px}

@@ -1,0 +1,16 @@
+# R03 Universal Competency Library + Professional workspace UX
+Base main: 840a555c9b97f7ab5467305c5dc8d0baff9d9c7d.
+ 
+## Scope
+- Add scoped screen-only Professional CSS after shared shell. Header has a real minimum 74px track, full breadcrumb/title/description, compact neutral introduction, aligned selector and candidate context, compact action cards across Coaching, VORSE assessments, Professional reports and VORSE records. No changes to Professional scripts/scoring or Candidate Talent Card. All existing styles preserved in workspace.html; only R03 asset cache versions change.
+- Extend R02 competency library by an organisation-scoped immutable five-level proficiency scale definition and versioned assessment-to-competency mapping register. All five assessment products selectable from the existing catalogue; no invented product dimensions or scoring conversions. Mappings are pending until independently reviewed by a second HR administrator. Validation establishes documented correspondence only, not psychometric equivalence or automatic scoring.
+- Existing R02 role/team/observation/evidence services remain authoritative. Authorised HR admin MFA/live session gate, same organisation, same stable competency UUIDs. R03 wrapper retains v1 for backward compatibility, v2 for new scale and mapping records with atomic preview/import. No new identity or person register. Data stays private and RLS enabled; only the authorized RPC may access it.
+- New entry selectors, role/team suggestions, five framework registers, pending mapping details and review, validated mapping export. JSON v2 exchange includes scale definitions and reviewed mappings. Imports do not trust prior validation. Numbered exports respect 1000 records and approximately 1.9 MB per file, sequential import (not atomic over multiple files). Existing v1 records with undefined scales can be retained; register scale descriptors before creating new v2 competencies/mappings. No actual competency catalogue seeded; organisation owners must supply standards and mapping evidence.
+ 
+## Verification
+- Target Supabase rollback-only test of migration + fixture passed: ACL, tenant isolation, AAL1 denial, preview rollback, replay, immutable scales and mappings, self-approval denial, independent reviewer, existing coverage. After rollback, no R03 table/function or fixture organisation persisted; existing data unchanged.
+- Node UI tests: eight analytics, v2 exchange, batch limits, safe mapping evidence rendering, exact protected portrait code/styles, Professional source parity except reference to new stylesheet. No production browser acceptance; local browser binary unavailable. Visual A4 fit must be confirmed after approval and hosting publication; no claim of visual certification.
+- Talent Hive receiving adapter not implemented here. Mapping evidence and scale authoring require actual methodology owners.
+ 
+## Release
+After explicit approval only: apply universal_competency.sql via Supabase migration, rerun verification.sql in a rollback-only transaction, verify security advisor and counts, advance main with expected base SHA and verify hosting. If rollback needed, revert source release and revoke R03 RPC access; preserve existing R02 data and any R03 business records. Never drop evidence tables containing records.
