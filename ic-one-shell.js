@@ -1,7 +1,7 @@
 /* Inner Compass ONE R00: shared navigation, no data or scoring changes. */
 window.ICOne=(()=>{
- const main=(r)=>'./workspace.html?v=one-r00#'+r, pro=(r)=>'./professional.html?v=one-r00#'+r;
- const primary=[['home','Home',main('home')],['overview','Overview',main('overview')],['candidates','People',main('candidates')],['assessments','Assessments',main('assessments')],['campaigns','Campaigns',main('assessments/campaign')],['professional','Professional',pro('ic7_coach')],['reports','Talent Intelligence',main('reports')],['self','Self-service',main('self')],['settings','Settings',main('settings')]];
+ const main=(r)=>'./workspace.html?v=one-u01#'+r, pro=(r)=>'./professional.html?v=one-u01#'+r;
+ const primary=[['home','Home',main('home')],['overview','Overview',main('overview')],['candidates','People',main('candidates')],['assessments','Assessments',main('assessments')],['campaigns','Campaigns',main('campaigns')],['professional','Professional',pro('ic7_coach')],['reports','Talent Intelligence',main('reports')],['self','Self-service',main('self')],['settings','Settings',main('settings')]];
  function links(host,items,active){if(!host)return;host.replaceChildren();for(const [id,title,href] of items){const a=document.createElement('a');a.href=href;a.textContent=title;if(id===active){a.classList.add('is-active');a.setAttribute('aria-current','page')}host.append(a)}}
  function nav(host,active){if(!host)return;host.className='ic-one-nav';links(host,primary,active)}
  function tabs(host,items,active){if(!host)return;host.className='ic-one-tabs no-print';host.setAttribute('aria-label','Section navigation');links(host,items,active)}
