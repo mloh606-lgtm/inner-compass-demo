@@ -98,3 +98,26 @@ body.ic-one .ic-topbar #sub{white-space:nowrap;overflow:hidden;text-overflow:ell
 body.ic-one .ic-main-content,body.ic-one .shell>main,body.ic-one .one-account-main{overscroll-behavior:contain;scrollbar-gutter:stable}
 }
 @media screen and (max-width:799px),screen and (max-aspect-ratio:5/4){body.ic-one .ic-one-nav>a{width:auto;flex:0 0 auto}}
+
+/* R05.3.2 universal screen chrome; assessment dialogs and print layouts excluded. */
+@media screen {
+body.ic-one{--one-sidebar-width:176px;--one-header-height:54px;--one-content-x:16px;--one-content-y:12px}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar) .ic-one-nav{gap:3px!important}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar) .ic-one-nav>a{box-sizing:border-box;min-height:34px;display:flex!important;align-items:center!important;padding:8px 10px!important;line-height:18px!important}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar) .brand{min-height:38px!important}
+body.ic-one .ic-one-tabs{min-height:38px;box-sizing:border-box;flex-wrap:nowrap!important;overflow-x:auto;gap:4px!important}
+body.ic-one .ic-one-tabs>a{flex:0 0 auto;line-height:16px!important;padding:8px 12px!important}
+body.ic-one .shell>main>#view>.pagehead{min-height:48px;margin:0 0 10px!important}
+body.ic-one .shell>main>#view>.pagehead h1{font:700 21px/1.2 system-ui!important;margin:0 0 4px!important}
+body.ic-one .shell>main>#view>.pagehead p{font:400 12px/1.4 system-ui!important;margin:0!important}
+}
+@media screen and (min-width:800px) and (min-aspect-ratio:5/4){
+body.ic-one>.shell,body.ic-one>#ic-shell,body.ic-one>.one-account-shell{grid-template-columns:var(--one-sidebar-width) minmax(0,1fr)!important;grid-template-rows:var(--one-header-height) minmax(0,1fr)!important}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar){padding:14px 10px!important;gap:18px!important;box-sizing:border-box}
+body.ic-one .shell>main,body.ic-one .ic-main-content,body.ic-one .one-account-main{padding:var(--one-content-y) var(--one-content-x)!important;box-sizing:border-box;scrollbar-gutter:stable}
+body.ic-one .shell>.topbar,body.ic-one .one-account-header{height:var(--one-header-height)!important;padding:0 var(--one-content-x)!important;box-sizing:border-box;min-width:0}
+}
+@media screen and (max-width:799px),screen and (max-aspect-ratio:5/4){
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar) .ic-one-nav{flex-wrap:nowrap!important;overflow-x:auto!important}
+body.ic-one .ic-one-tabs{max-width:100%}
+}
