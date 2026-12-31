@@ -1,0 +1,19 @@
+# R02 consolidated release candidate
+Base main: a1df1b461dbcb0937d74fe7273cded06d0622808.
+ 
+## Implementation
+- Main workspace: Talent Intelligence now defaults to authorised organisation; `#reports/demo` is the existing sandbox example. Eight compact management views; Settings links to Competency Management and Talent evidence. No separate application.
+- Competency library, exact role/team requirements, observations, evidence review, import/preview/export. Coverage uses existing validated scale-compatible observations; absent evidence remains unknown.
+- Management evidence is append-only by unique source reference. To update an initiative, submit a new dated source event with the same track reference; the latest validated event is current. Domain, person and role form part of the tracking key. Critical roles are organisational; succession nominations are not readiness decisions. Risk is documented, never a model prediction. Development and contribution retain baseline/latest/unit without assuming which direction is desirable.
+- Signals: evidence capture and research protocol only. No validated predictive coefficients or decision system.
+- Standard: `ic.talent.exchange.v1`; same canonical organisation UUID and person UUID. JSON envelope `{schema,org_id,source?,records}`, 1–1000 records per import. Framework records: `competency` (code/name/scale_version/description/active), `role` (competency_code/role_ref/required_level/critical), `team` (competency_code/team_ref/required_level/required_depth/critical). `observation` uses person_id, competency_code, observed_level, scale_version, observed_at, source_system, source_ref. `evidence` uses domain, person_id, role_ref, track_ref, title, status, owner, review_date, observed_at, source_system, source_ref, outcome, optional baseline/latest/unit. Exact evidence replay is idempotent; conflict rejects whole batch. Imported evidence is pending, never auto-validated. Export excludes pending/rejected evidence, includes validated history. Framework imports upsert requirements; preview is rolled back. No identity creation or matching from names. Talent Hive must implement this contract/identity mapping on its side; no changes to Hive or automated API transport made.
+- Security: existing HR-admin AAL2/live-session/account lifecycle gate, private schema, RLS and grants, authenticated invoker API, per-org foreign keys, explicit review and audit. Sandbox is excluded.
+ 
+## Verification
+- SQL service + synthetic fixtures run on target in an explicit transaction, rolled back. Verified new table/function absent after rollback, 0 fixture orgs, 24 existing people and 0 competencies unchanged.
+- Node test `node r02/ui_verification.cjs`: eight views, exchange, latest evidence and missing data; Candidate Talent Card function and inline CSS byte-identical. JS syntax checked.
+- Browser acceptance pending; local Chromium binary absent. No signed-in production UAT. Browser test included (`--browser`, requires Playwright and Chromium).
+- No assessment files or native score functions changed; no new scoring logic. Production clinical/psychometric validity not asserted.
+ 
+## Release and rollback
+Obtain explicit production approval before applying management.sql or advancing main if it drives production hosting. Then apply the additive migration, verify ACL and rollback-only fixtures against deployed service (run verification file alone in a rollback-only transaction), confirm deployment target, fast-forward main from exact base, run signed-in HR admin / non-admin / MFA UAT and A4 landscape review. If UI rollout fails, revert release commit without deleting data; retain private evidence tables and revoke RPC execute access if service must be disabled. Do not drop tables containing business evidence. Do not overwrite or force-push main.
