@@ -147,3 +147,13 @@ body.ic-one .shell>main>#view :is(.metrics,.r02-metrics)>div{border-radius:8px!i
 body.ic-one #ic-shell .ic7-top h2{font:700 21px/1.2 system-ui!important}
 body.ic-one #ic-shell .ic7-panel{border-radius:8px!important}
 }
+
+/* R05.3.7 fixed shared desktop chrome, independent of legacy page layout. */
+@media screen and (min-width:800px) and (min-aspect-ratio:5/4){
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar){display:grid!important;grid-template-rows:38px minmax(0,1fr)!important;grid-auto-rows:0!important;align-content:start!important;row-gap:14px!important;padding:12px 10px!important;box-sizing:border-box!important}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar)>:is(.brand,.ic-brand){grid-row:1!important;height:38px!important;min-height:38px!important;max-height:38px!important;margin:0!important;padding:2px 6px!important;box-sizing:border-box!important}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar)>.ic-one-nav{grid-row:2!important;align-self:start!important;margin:0!important;padding:0!important;gap:3px!important}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar)>.ic-one-nav>a{height:35px!important;min-height:35px!important;max-height:35px!important;box-sizing:border-box!important;margin:0!important}
+body.ic-one .shell>.topbar,body.ic-one #ic-shell>.ic-main>.ic-topbar{box-sizing:border-box!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:0 16px!important}
+body.ic-one #ic-shell>.ic-main{grid-template-rows:54px minmax(0,1fr)!important}
+}
