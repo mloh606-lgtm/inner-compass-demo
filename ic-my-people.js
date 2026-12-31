@@ -1,0 +1,86 @@
+/* R12: read-only relationship register. No scores, portraits, or record writes. */
+(function(root){
+'use strict';
+const arr=v=>Array.isArray(v)?v:[], esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').trim().toLowerCase(), active=s=>['assigned','open','in_progress','planned','in progress'].includes(norm(s)), completed=s=>['completed','closed'].includes(norm(s));
+const labels=['Identify','Develop','Explore','Apply','Story'];
+const explanations=['Induction or entry qualification confirmed','At least one completed course','At least one live work assignment','Validated evidence of applied capability','At least three of the first four confirmed'];
+const code=s=>({apx:'APX',born:'BRN',vorse:'VOR',leadersignature:'LS',pipo360:'360'}[norm(s).replace(/[^a-z0-9]/g,'')]||String(s||'ACT').replace(/[^a-z0-9]/gi,'').slice(0,3).toUpperCase()||'ACT');
+const validDate=(v,now)=>!!v&&Number.isFinite(Date.parse(v))&&Date.parse(v)<=now;
+function months(v,now){if(!validDate(v,now))return null;const a=new Date(v),b=new Date(now);return (b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth()-(b.getUTCDate()<a.getUTCDate()?1:0)}
+const duration=(v,n)=>{const m=months(v,n);return m===null?'—':Math.floor(m/12)+'y '+m%12+'m'};
+const byDate=(a,b)=>String(a.period??a.observed_at??'').localeCompare(String(b.period??b.observed_at??''));
+const tri=(yes,known)=>yes?true:known?false:null;
+function story(stages){const yes=stages.filter(x=>x===true).length,unknown=stages.filter(x=>x===null).length;return yes>=3?true:yes+unknown<3?false:null}
+function latest(records){const m=new Map();for(const r of records.slice().sort((a,b)=>byDate(b,a)||String(b.id).localeCompare(String(a.id)))){const k=JSON.stringify([r.domain,r.person_id,r.role_ref,r.track_ref]);if(!m.has(k))m.set(k,r)}return [...m.values()]}
+function model(p,sources={},now=Date.now()){
+ const c=p.career||{},d=c.synthetic===true&&c.portrait_demo?.synthetic===true?c.portrait_demo:null;
+ const interventions=arr(d?.interventions);
+ const m=sources.management,ps=sources.passport,bank=sources.bank;
+ const same=x=>x.person_id===p.id;
+ const mr=latest(arr(m?.evidence).filter(x=>same(x)&&x.validation_state==='validated'&&validDate(x.observed_at,now)));
+ const pr=arr(ps?.requirements), pe=arr(ps?.evidence).filter(x=>same(x)&&x.validation_state==='validated'&&validDate(x.observed_at,now));
+ const verified=(kind)=>pe.some(x=>{const r=pr.find(r=>r.id===x.requirement_id&&r.pathway_id===x.pathway_id&&r.version===x.version&&r.org_id===x.org_id);return r&&(!r.validity_days||now-Date.parse(x.observed_at)<=r.validity_days*86400000)&&kind(r,x)});
+ const reqText=r=>[r.evidence_type,r.instrument_ref,r.curriculum_ref].map(norm).join(' ');
+ const induction=verified(r=>/\b(induction|entry[ _-]?(exam|assessment|qualification))\b/.test(reqText(r)));
+ const trained=interventions.some(a=>norm(a.type)==='training'&&completed(a.status))||mr.some(r=>r.domain==='development'&&/^r05:[^:]+:training:[^:]+$/.test(r.track_ref)&&completed(r.status))||verified(r=>/\b(course|training)\b/.test(reqText(r)));
+ const live=interventions.some(a=>norm(a.type)==='project / assignment'&&norm(a.status)==='in progress')||mr.some(r=>r.domain==='contribution'&&r.status==='in_progress');
+ const applied=verified(r=>r.evidence_type==='contribution')||mr.some(r=>r.domain==='contribution'&&completed(r.status)&&typeof r.outcome==='string'&&r.outcome.trim().length>0);
+ // Missing induction/application records do not establish a negative. Known demo portfolio allows negative D/E only for that portfolio.
+ const stages=[tri(induction,false),tri(trained,!!d&&Array.isArray(d.interventions)&&Array.isArray(m?.evidence)),tri(live,!!d&&Array.isArray(d.interventions)&&Array.isArray(m?.evidence)),tri(applied,false)];
+ stages.push(story(stages));
+ const byId=new Map();for(const a of arr(p.assignments)){if(a.id)byId.set(a.id,{id:a.id,product:a.product,status:a.status,source:a.source,version:a.version,due:a.due_date,legacy:true})}
+ for(const a of arr(bank?.assignments).filter(same)){const id=a.assignment_id;if(!id)continue;const prev=byId.get(id);byId.set(id,{...prev,id,product:bank.products?.find(x=>x.id===a.product_id)?.name||prev?.product||a.product_id,status:a.status,source:a.result?.source||prev?.source,version:a.result?.version||prev?.version,due:a.due_date,bank:true})}
+ const assessments=[...byId.values()].filter(a=>a.status!=='cancelled');
+ if(assessments.some(a=>a.status==='completed'&&/^(induction|entry[ _-]?(exam|assessment|qualification))$/i.test(String(a.product||'').trim()))){stages[0]=true;stages[4]=story(stages.slice(0,4))}
+ const actions=assessments.filter(a=>active(a.status)).map(a=>({id:a.id,kind:'assessment',code:code(a.product),title:a.product,status:a.status,due:a.due,source:'Assessment assignment',bank:a.bank}));
+ for(const a of arr(ps?.actions).filter(same).filter(a=>active(a.status)))actions.push({id:a.id,kind:'passport',code:'ACT',title:a.title,status:a.status,due:a.due_date,source:'Talent Passport',owner:a.owner_label||a.owner_role});
+ for(const r of mr.filter(r=>['development','contribution','progression'].includes(r.domain)&&active(r.status)))actions.push({id:r.id,kind:'management',code:({development:'DEV',contribution:'PRJ',progression:'REV'})[r.domain],title:r.title,status:r.status,due:r.review_date,source:'Talent evidence',owner:r.owner,domain:r.domain});
+ for(const [i,a] of interventions.entries())if(active(a.status))actions.push({id:'demo-'+i,kind:'portfolio',code:({training:'TRN',coaching:'COA','project / assignment':'PRJ'})[norm(a.type)]||'ACT',title:a.title,status:a.status,source:'Illustrative portfolio',due:null});
+ const appraisals=arr(d?.appraisals).filter(x=>typeof x.rating==='number'&&Number.isFinite(x.rating)&&Number.isFinite(x.scale)&&x.scale>0&&x.rating>=0&&x.rating<=x.scale&&x.period).sort(byDate);
+ const age=months(d?.birth_date||c.birth_date,now);
+ const profile=arr(m?.people).find(x=>x.id===p.id);
+ return {p,id:p.id,name:p.name||'Unnamed',ref:p.employee_ref,team:c.department||profile?.team||p.team||'',position:c.position||profile?.role||'',grade:c.grade||'',age:age===null?'—':Math.floor(age/12),tenure:duration(c.joined,now),role:duration(c.appointed,now),gradeTime:duration(c.gradeSince,now),appraisal:appraisals.at(-1),stages,assessments,actions,coverageKnown:Array.isArray(p.assignments)&&Array.isArray(bank?.assignments),actionKnown:Array.isArray(bank?.assignments)&&Array.isArray(ps?.actions)&&Array.isArray(m?.evidence)&&Array.isArray(p.assignments),portrait:!!p.career};
+}
+function filtered(rows,f={}){const q=norm(f.q);return rows.filter(r=>(!q||norm([r.name,r.ref,r.team,r.position].join(' ')).includes(q))&&(!f.team||r.team===f.team)&&(!f.letter||norm(r.name).startsWith(norm(f.letter)))&&(!Number.isInteger(f.stage)||r.stages[f.stage]===true)&&(!f.scope||f.scope==='all'||(f.scope==='attention'?r.actions.length>0:r.actions.length===0&&r.actionKnown))).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'})||String(a.id).localeCompare(String(b.id)))}
+const status=s=>String(s??'Unknown').replaceAll('_',' ').replace(/^./,x=>x.toUpperCase());
+let focus=null;
+function setFocus(org,id,ref){focus={org,id,ref}}
+function takeFocus(org){const f=focus;focus=null;return f?.org===org?f:null}
+function render(host,people,sources={},opts={}){
+ const rows=people.map(p=>model(p,sources)),f={q:'',team:'',letter:'',stage:null,scope:'all'},sizeOptions=[10,20,50];let page=1,size=20,selected=null,selectedAction=null;
+ const org=opts.org,live=()=>root.ICWorkspace?.org?.id===org&&host.querySelector('.mp-register')===panel;
+ const e=esc, teamNames=[...new Set(rows.map(r=>r.team).filter(Boolean))].sort();
+ const btn=(label,attrs='')=>'<button type="button" '+attrs+'>'+label+'</button>';
+ const stateText=x=>x===true?'Confirmed':x===false?'Not met in available records':'Not confirmed';
+ const circles=r=>'<div class="mp-circles">'+r.stages.map((v,i)=>'<span class="mp-circle '+(v===true?'yes':v===null?'unknown':'no')+'" title="'+e(labels[i]+': '+stateText(v))+'" role="img" aria-label="'+e(labels[i]+': '+stateText(v))+'">'+(v===true?'✓':i+1)+'</span>').join('')+'</div>';
+ host.innerHTML='<div class="mp-register"><div class="pagehead mp-header"><div><h1>My People</h1><p>Know your people. Grow your people.</p></div><a href="./professional.html?v=one-r00#ic2_people">Career records</a><a href="#candidates/passport" data-passport-link>Talent Passport</a><div class="mp-controls"><div class="mp-scopes" aria-label="Relationship filters">'+[['all','Everyone'],['attention','Needs attention'],['current','Up to date']].map(([k,v])=>btn(v,'data-scope="'+k+'" aria-pressed="'+(k==='all')+'"')).join('')+'</div><input type="search" id="mp-search" placeholder="Name, ID or function" aria-label="Search by name, ID or function"><select id="mp-team" aria-label="Function"><option value="">All functions</option>'+teamNames.map(t=>'<option value="'+e(t)+'">'+e(t)+'</option>').join('')+'</select></div><div class="mp-ideas"><b>IDEAS</b>'+labels.map((x,i)=>btn('<span>'+x[0]+'</span> '+x,'data-stage="'+i+'" aria-pressed="false" title="'+e(explanations[i])+'"')).join('')+'<details><summary>What does this mean?</summary><div>'+labels.map((x,i)=>'<p><b>'+x+'</b> — '+explanations[i]+'</p>').join('')+'<p>✓ Confirmed evidence. A number means not confirmed; dotted circles indicate missing evidence. This is not a rating or promotion decision.</p><p>Needs attention means recorded open actions. Up to date means no open action in all available sources.</p></div></details></div><div class="mp-alpha" aria-label="First letter of name">'+['All',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(x=>btn(x,'data-letter="'+(x==='All'?'':x)+'" aria-pressed="'+(x==='All')+'"')).join('')+'</div><div class="mp-pagebar"><span id="mp-count" role="status"></span><div id="mp-pages" aria-label="Page navigation"></div><label>Rows <select id="mp-size">'+sizeOptions.map(n=>'<option'+(n===size?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div><p class="mp-source" id="mp-source"></p></div><div class="mp-fold" id="mp-fold"></div><div class="mp-body" id="mp-body"></div></div>';
+ const panel=host.querySelector('.mp-register'),q=s=>panel.querySelector(s),body=q('#mp-body'),fold=q('#mp-fold');
+ q('#mp-source').textContent=['management','passport','bank'].filter(k=>!sources[k]).length?'Some source records are unavailable. Unknown fields are not treated as complete.':'Open actions are drawn from recorded assignments, talent evidence and Passport. Gold marks the first displayed tile, not priority.';
+ function detail(r,idx){selected=r.id;selectedAction=Number.isInteger(idx)?idx:null;draw()}
+ function go(r,hash,focusKind){if(!live())return;if(focusKind)setFocus(org,r.id,r.ref);location.hash=hash}
+ function draw(){
+  const list=filtered(rows,f),total=list.length,pages=Math.max(1,Math.ceil(total/size));page=Math.min(page,pages);
+  if(selected&&!list.slice((page-1)*size,page*size).some(r=>r.id===selected)){selected=null;selectedAction=null}
+  q('#mp-count').textContent=total+' people'+(total?' · '+((page-1)*size+1)+'–'+Math.min(page*size,total):'');
+  q('#mp-pages').innerHTML=Array.from({length:pages},(_,i)=>btn(i+1,'data-mp-page="'+(i+1)+'" aria-current="'+(i+1===page?'page':'false')+'"')).join('');
+  for(const b of panel.querySelectorAll('[data-scope]'))b.setAttribute('aria-pressed',String(b.dataset.scope===f.scope));
+  for(const b of panel.querySelectorAll('[data-stage]'))b.setAttribute('aria-pressed',String(Number(b.dataset.stage)===f.stage));
+  for(const b of panel.querySelectorAll('[data-letter]'))b.setAttribute('aria-pressed',String(b.dataset.letter===f.letter));
+  const rowHtml=r=>'<article class="mp-row'+(selected===r.id?' selected':'')+'"><div class="mp-person">'+btn('<strong>'+e(r.name)+'</strong><small>'+e(r.ref)+' · '+e(r.team||'—')+'</small>','data-mp-person="'+e(r.id)+'" aria-expanded="'+(selected===r.id)+'"')+'</div><div class="mp-position"><strong>'+e(r.position||'—')+'</strong><small>'+e(r.grade||'—')+'</small></div><div class="mp-stat"><small>Age</small>'+e(r.age)+'</div><div class="mp-stat"><small>Tenure</small>'+e(r.tenure)+'</div><div class="mp-stat"><small>In role</small>'+e(r.role)+'</div><div class="mp-stat"><small>In grade</small>'+e(r.gradeTime)+'</div><div class="mp-appraisal"><small>Last appraisal</small><strong>'+e(r.appraisal?r.appraisal.rating+'/'+r.appraisal.scale:'—')+'</strong><small>'+e(r.appraisal?.period||'')+'</small></div><div class="mp-stage"><small>IDEAS</small>'+circles(r)+'</div><div class="mp-assess"><small>Assessments</small>'+btn('<strong>'+r.assessments.filter(a=>a.status==='completed').length+'/'+r.assessments.length+'</strong>','data-mp-person="'+e(r.id)+'" title="Completed / recorded assessments'+(r.coverageKnown?'':'; partial source coverage')+'"')+(r.coverageKnown?'':'<small>Partial</small>')+'</div><div class="mp-actions"><small>Next actions</small><div class="mp-tiles">'+(r.actions.length?r.actions.slice(0,8).map((a,i)=>btn(e(a.code),'class="mp-tile'+(!i?' first':'')+'" data-mp-tile="'+i+'" data-mp-id="'+e(r.id)+'" title="'+e(a.title)+'" aria-label="'+e(a.title+' · '+status(a.status))+'"')).join('')+(r.actions.length>8?btn('+'+(r.actions.length-8),'data-mp-person="'+e(r.id)+'" class="mp-overflow" aria-label="Show all '+r.actions.length+' actions"'):''):'<span class="mp-empty">'+(r.actionKnown?'None recorded':'Not confirmed')+'</span>')+'</div></div></article>';
+  body.innerHTML=list.slice((page-1)*size,page*size).map(rowHtml).join('')||'<p class="mp-no-results">No people match these filters.</p>';
+  const r=rows.find(r=>r.id===selected);fold.hidden=!r;body.hidden=!!r;
+  if(r){
+   const a=selectedAction===null?null:r.actions[selectedAction];
+   fold.innerHTML='<div class="mp-detail-head">'+btn('← Back to My People','data-mp-back')+'<h2>'+e(r.name)+'</h2><span>'+e(r.ref)+' · '+e(r.team||'—')+'</span></div><div class="mp-detail-grid"><section><h3>Talent relationship</h3>'+circles(r)+'<ul>'+labels.map((x,i)=>'<li><b>'+x+'</b> — '+stateText(r.stages[i])+'</li>').join('')+'</ul><p>'+e(r.position||'—')+' · '+e(r.grade||'—')+'</p>'+(opts.openPortrait&&r.portrait?btn('Open Talent Portrait','class="mp-primary" data-mp-portrait'):'<p>Talent Portrait is not available for this record.</p>')+' '+btn('Open Talent Passport','data-mp-passport')+'</section><section><h3>Assessments</h3>'+(!r.coverageKnown?'<p>Partial source coverage.</p>':'')+(r.assessments.map(a=>'<div class="mp-detail-line"><b>'+e(a.product)+'</b><span>'+e(status(a.status))+'</span><small>'+e(a.version||a.source||'')+'</small></div>').join('')||'<p>No recorded assessments.</p>')+btn('Open Assessment Bank','data-mp-bank')+'</section><section class="mp-queue"><h3>Next actions · '+r.actions.length+'</h3>'+(r.actions.map((a,i)=>btn('<b>'+e(a.code)+'</b> '+e(a.title)+' <small>'+e(status(a.status))+' · '+e(a.source)+'</small>','class="mp-queue-item" data-mp-detail-tile="'+i+'" aria-pressed="'+(selectedAction===i)+'"')).join('')||'<p>'+(r.actionKnown?'No open actions recorded.':'Action coverage is incomplete.')+'</p>')+(a?'<div class="mp-action-detail"><h3>'+e(a.title)+'</h3><p>'+e(status(a.status))+' · '+e(a.source)+'</p><p>Due: '+e(a.due||'Not recorded')+' · Owner: '+e(a.owner||'Not recorded')+'</p>'+btn('Open source workflow','class="mp-primary" data-mp-workflow')+'</div>':'')+'</section></div>';
+  }else fold.innerHTML='';
+ }
+ function reset(){page=1;selected=null;selectedAction=null;draw()}
+ q('#mp-search').oninput=ev=>{f.q=ev.target.value;reset()};q('#mp-team').onchange=ev=>{f.team=ev.target.value;reset()};q('#mp-size').onchange=ev=>{size=Number(ev.target.value);reset()};
+ panel.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!live())return;const d=b.dataset,r=rows.find(r=>r.id===selected);
+ if('scope'in d){f.scope=d.scope;reset()}else if('stage'in d){const i=Number(d.stage);f.stage=f.stage===i?null:i;reset()}else if('letter'in d){f.letter=d.letter;reset()}else if('mpPage'in d){page=Number(d.mpPage);selected=null;draw()}else if('mpPerson'in d){const x=rows.find(r=>r.id===d.mpPerson);if(x)detail(x)}else if('mpTile'in d){const x=rows.find(r=>r.id===d.mpId);if(x)detail(x,Number(d.mpTile))}else if('mpBack'in d){selected=null;draw();body.querySelector('button')?.focus()}else if(r&&'mpDetailTile'in d){detail(r,Number(d.mpDetailTile))}else if(r&&'mpPortrait'in d){opts.openPortrait?.(r.p)}else if(r&&'mpPassport'in d){go(r,'#candidates/passport',true)}else if(r&&'mpBank'in d){go(r,'#assessments/organisation/pipeline',true)}else if(r&&'mpWorkflow'in d){const a=r.actions[selectedAction];if(!a)return;if(a.kind==='passport')go(r,'#candidates/passport',true);else if(a.kind==='assessment'&&!a.bank&&opts.openPortrait)opts.openPortrait(r.p);else if(a.kind==='assessment')go(r,'#assessments/organisation/pipeline',true);else if(a.kind==='portfolio'&&opts.openPortrait)opts.openPortrait(r.p);else if(a.kind==='management')go(r,'#reports/'+({development:'development',contribution:'contribution',progression:'progression'})[a.domain],false)}
+ });
+ draw();
+}
+const api={model,story,filtered,render,setFocus,takeFocus};root.ICMyPeople=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window!=='undefined'?window:globalThis);

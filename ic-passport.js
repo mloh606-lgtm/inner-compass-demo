@@ -10,7 +10,7 @@ window.ICPassport=(()=>{
   const title=intelligence?'Discovery Intelligence':scope==='employee'?'My Talent Passport':scope==='reviewer'?'Assigned Talent Passports':'Talent Passport';
   host.innerHTML='<div class="ic-passport"><div class="pagehead"><div><h1>'+title+'</h1><p>Know your people. Grow your people.</p></div>'+(hr?'<a href="'+(intelligence?'#candidates/passport':'#reports/discovery')+'">'+(intelligence?'Talent Passport':'Discovery Intelligence')+' →</a> <a href="#settings/talent-standards">Talent Standards</a>':'<a href="'+(scope==='employee'?'#self':'#professional')+'">Back to workspace</a>')+'</div><p class="ps-legend">Visibility measures the organisation’s knowledge, not employee quality. Missing evidence is not missing capability.</p><div role="status" id="ps-status">Loading authorised records…</div><div id="ps-body"></div></div>';
   const root=host.querySelector('.ic-passport'),body=root.querySelector('#ps-body'),status=root.querySelector('#ps-status'),live=()=>root.isConnected&&ICWorkspace.org?.id===org;
-  let data,rows,selected=null,reqid='',filter='',team='',grade='',sort='asc',busy=false;
+  let data,rows,selected=hr&&!intelligence?window.ICMyPeople?.takeFocus(org)?.id||null:null,reqid='',filter='',team='',grade='',sort='asc',busy=false;
   const rpc=(action,payload={})=>ICWorkspace.passport(action,{...payload,scope});
   function showError(err){if(live())status.textContent=err.message||String(err)}
   async function reload(){const d=await rpc('read');if(!live())return;data=d;rows=ICDiscovery.rows(d);status.textContent='';if(selected&&rows.some(r=>r.p.id===selected))detail(rows.find(r=>r.p.id===selected));else list()}
