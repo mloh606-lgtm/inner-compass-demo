@@ -157,3 +157,16 @@ body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar)>.ic-one-nav>a{height:
 body.ic-one .shell>.topbar,body.ic-one #ic-shell>.ic-main>.ic-topbar{box-sizing:border-box!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:0 16px!important}
 body.ic-one #ic-shell>.ic-main{grid-template-rows:54px minmax(0,1fr)!important}
 }
+
+/* R05.4 signature identity; screen chrome and intelligence headings only. */
+@media screen{
+body.ic-one{--one-nav:#123d42;--one-accent:#23615d;--one-bg:#f7f4ec;--one-line:#dedbd0;--one-ink:#203c3b;background:#e8e5dc!important}
+body.ic-one :is(.sidebar,.ic-sidebar,.one-account-sidebar) .ic-one-nav>a{color:#dce8e3!important}
+body.ic-one .ic-one-nav>a.is-active{background:#ffffff18!important;box-shadow:inset 3px 0 #d6b36a!important;color:white!important}
+body.ic-one :is(.brandmark,.ic-brand-symbol){background:#d6b36a!important;color:#123d42!important}
+body.ic-one :is(.brand,.ic-brand-copy) small{color:#c6d9d3!important}
+body.ic-one :is(.brand,.ic-brand-copy) strong{font-family:Georgia,serif!important}
+body.ic-one .ic-one-tabs>a,body.ic-one .shell>main>#view :is(.cardtabs,.r02-tabs)>:is(button,a){color:#315b58!important}
+body.ic-one .shell>main>#view .r02 .pagehead h1{font-family:Georgia,serif!important;color:#123d42!important}
+body.ic-one .shell>main>#view .r02 .pagehead:has(+.r02-tabs){border-bottom:1px solid #d6b36a;padding-bottom:8px}
+}
