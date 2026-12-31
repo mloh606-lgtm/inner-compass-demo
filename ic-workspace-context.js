@@ -18,5 +18,14 @@ window.ICWorkspace=(()=>{
  async function curriculum(action,payload={}){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const {data,error}=await sb.rpc('ic_r072_curriculum',{p_org:org.id,p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
  async function passport(action,payload={}){if(!org)throw Error('Organisation required');const {data,error}=await sb.rpc('ic_r075_passport',{p_org:org.id,p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
  async function campaigns(action,payload={}){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const {data,error}=await sb.rpc('ic_r09_campaigns',{p_org:org.id,p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
- return {init,rpc,curriculum,passport,campaigns,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ async function myPeopleSources(){
+  if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');
+  const id=org.id;
+  const read=async(name,payload={})=>{const {data,error}=await sb.rpc(name,{p_org:id,p_action:'read',p_payload:payload});if(error)throw Error(error.message);return data};
+  const result=await Promise.allSettled([read('ic_r03_management'),read('ic_r075_passport',{scope:'hr'}),read('ic_r01_bank')]);
+  const get=i=>result[i].status==='fulfilled'?result[i].value:null;
+  const m=get(0),p=get(1),b=get(2);
+  return {management:m?.organisation?.id===id&&Array.isArray(m.evidence)?m:null,passport:Array.isArray(p?.people)&&Array.isArray(p?.actions)?p:null,bank:b?.organisation?.id===id&&Array.isArray(b.assignments)?b:null};
+ }
+ return {init,rpc,curriculum,passport,campaigns,myPeopleSources,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
