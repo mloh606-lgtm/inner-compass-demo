@@ -1,0 +1,98 @@
+{
+  "version": "R07.0",
+  "status": "foundation",
+  "principle": "Know Your People. Grow Your People.",
+  "protected": {
+    "workspaceBlob": "0dc68ab88025c93dd61015c15c52b56b5870216b",
+    "rule": "Existing Talent Card rendering, layout, scoring, print and behaviour must remain unchanged. Passport is a separate workspace."
+  },
+  "visibility": {
+    "A": "Sufficient current triangulated and validated evidence",
+    "B": "Substantial evidence; triangulation or validation outstanding",
+    "C": "Partial evidence requiring discovery",
+    "D": "Limited visibility"
+  },
+  "gates": [
+    {
+      "id": 1,
+      "name": "Identify",
+      "purpose": "Verify employment identity"
+    },
+    {
+      "id": 2,
+      "name": "Profile",
+      "purpose": "Establish career history and aspirations"
+    },
+    {
+      "id": 3,
+      "name": "Assess",
+      "purpose": "Meet applicable approved assessment pathway"
+    },
+    {
+      "id": 4,
+      "name": "Triangulate",
+      "purpose": "Corroborate evidence from relevant sources"
+    },
+    {
+      "id": 5,
+      "name": "Validate",
+      "purpose": "Record accountable management review"
+    }
+  ],
+  "rules": [
+    "Visibility is not employee quality",
+    "Missing evidence is not missing capability",
+    "Potential is not readiness",
+    "Learning is not contribution",
+    "Succession is not a promotion promise",
+    "No automated adverse employment decisions",
+    "Curriculum and assessment requirements are organisation-configured",
+    "No A classification without current validated evidence"
+  ],
+  "dictionary": {
+    "Talent Passport": "Living management record of discovery, evidence and actions, separate from Talent Card.",
+    "Talent Visibility": "Maturity of organisational knowledge about an individual.",
+    "Talent Evidence": "Traceable information with source, date, owner and validation.",
+    "Triangulation": "Corroboration across relevant independent evidence sources.",
+    "Talent Distinction": "Formally recognised evidence-backed attribute.",
+    "Designation": "Approved organisational relationship or responsibility.",
+    "Flag": "Reviewable matter requiring attention.",
+    "Contribution Portfolio": "Projects, assignments and demonstrated outcomes, separate from learning.",
+    "Growth Pathway": "Approved development journey.",
+    "Talent Action": "Accountable intervention with owner, due date and outcome.",
+    "Talent Council": "Management forum for evidence review and talent decisions."
+  },
+  "learningLayer": {
+    "required": [
+      "page purpose",
+      "interactive legends",
+      "contextual tooltips",
+      "page-specific Owl Guide",
+      "decision guidance"
+    ],
+    "accessibility": [
+      "keyboard accessible",
+      "text labels alongside colour",
+      "no blocking popups"
+    ],
+    "pages": {
+      "people": "Identify visibility gaps and next discovery actions",
+      "intelligence": "Interpret workforce evidence and priorities",
+      "assessments": "Understand applicable assessment requirements",
+      "campaigns": "Manage structured discovery exercises",
+      "succession": "Review position-specific readiness and continuity",
+      "development": "Connect learning investment with contribution",
+      "professional": "Interpret evidence and coaching practices",
+      "selfService": "Contribute and correct personal evidence",
+      "settings": "Configure standards and governance"
+    }
+  },
+  "acceptance": [
+    "No Talent Card changes",
+    "No scoring changes",
+    "No automatic classifications before rules approved",
+    "Preserve tenant and role security",
+    "Verify legacy navigation parity",
+    "Syntax and functional regression before deployment"
+  ]
+}
