@@ -18,3 +18,12 @@
 .r02 .r02-print-context{display:none}
 @media print{.r02 .r02-print-context{display:block;font-weight:600}}
 .r02 section>select[aria-label="Framework register"]{margin:0 0 8px;min-width:180px}.r02 section>h2:not(:first-child){margin-top:8px}
+/* R04: bounded competency matrix; text and colour distinguish evidence states. */
+.r02 .r04-matrix{max-height:310px}.r02 .r04-matrix table{width:max-content;min-width:100%}
+.r02 .r04-matrix th,.r02 .r04-matrix td{min-width:105px;max-width:155px;text-align:left}
+.r02 .r04-matrix th[scope=row]{position:sticky;left:0;top:auto;z-index:1;background:#f4f1fc}
+.r02 .r04-matrix th:first-child{left:0;z-index:2}
+.r02 .r04-matrix td strong,.r02 .r04-matrix td small{display:block}.r02 .r04-matrix td strong{font-size:15px}.r02 .r04-matrix td small{font-size:10px}
+.r02 .r04-met{background:#e6f4ec;color:#185a35}.r02 .r04-gap{background:#fce8e7;color:#872a27}.r02 .r04-unknown{background:#fff4d9;color:#745414}.r02 .r04-na{background:#f2f2f6;color:#68657a}
+.r02 .r04-note{color:var(--muted)}
+@media print{.r02 .r04-matrix{max-height:none;overflow:visible}.r02 .r04-matrix table{width:100%;table-layout:fixed}.r02 .r04-matrix th,.r02 .r04-matrix td{position:static;min-width:0;max-width:none;overflow-wrap:anywhere}}

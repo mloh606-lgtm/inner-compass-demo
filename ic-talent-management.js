@@ -24,7 +24,54 @@ window.ICTalentManagement=(()=>{
  }
  const open=r=>!['closed','completed'].includes(r.status);
  const fmt=x=>x==null?'Not measured':x+'%';
- function analytics(d,tab,team,comp){
+ const modes={coverage:'Coverage matrix',dependency:'Critical dependencies',progress:'Competency movement',role:'Role alignment'};
+ function intelligenceData(d,team,comp,now=Date.now()){
+  const people=d.people.filter(p=>!team||p.team===team), ids=new Set(people.map(p=>p.id));
+  const library=d.library.filter(c=>c.active&&(!comp||c.id===comp)), byId=new Map(library.map(c=>[c.id,c]));
+  const cov=d.coverage.filter(r=>(!team||r.team_ref===team)&&byId.has(r.competency_id));
+  const history=new Map();
+  for(const o of d.observations){
+   const c=byId.get(o.competency_id),date=Date.parse(o.observed_at);
+   if(!ids.has(o.person_id)||!c||o.validation_state!=='validated'||o.scale_version!==c.scale_version||!Number.isFinite(date)||date>now||!Number.isInteger(Number(o.observed_level))||Number(o.observed_level)<1||Number(o.observed_level)>5)continue;
+   const k=JSON.stringify([o.person_id,o.competency_id]);if(!history.has(k))history.set(k,new Map());
+   const days=history.get(k);if(!days.has(date))days.set(date,new Set());days.get(date).add(Number(o.observed_level));
+  }
+  const timelines=new Map([...history].map(([k,days])=>[k,[...days].sort((a,b)=>b[0]-a[0]).map(([date,levels])=>({date,level:levels.size===1?[...levels][0]:null}))]));
+  const movement=[];
+  for(const [k,points] of timelines){
+   const [person_id,competency_id]=JSON.parse(k),[a,b]=points;
+   if(a&&b&&a.level!==null&&b.level!==null)movement.push({person_id,competency_id,from:b.level,to:a.level,change:a.level-b.level,fromDate:new Date(b.date).toISOString().slice(0,10),toDate:new Date(a.date).toISOString().slice(0,10)});
+  }
+  const requirements=d.roles.filter(r=>byId.has(r.competency_id)), roles=[];
+  for(const role of [...new Set(requirements.map(r=>r.role_ref))].sort()){
+   const req=requirements.filter(r=>r.role_ref===role),pop=people.filter(p=>p.role===role);
+   let aligned=0,gap=0,unknown=0;
+   for(const p of pop){
+    const levels=req.map(r=>({target:r.required_level,actual:timelines.get(JSON.stringify([p.id,r.competency_id]))?.[0]?.level}));
+    if(levels.some(x=>x.actual!=null&&x.actual<x.target))gap++;
+    else if(levels.some(x=>x.actual==null))unknown++;
+    else aligned++;
+   }
+   roles.push({role,requirements:req.length,population:pop.length,aligned,gap,unknown});
+  }
+  return {people,library,cov,movement,roles};
+ }
+ function competencyIntelligence(d,team,comp,mode='coverage'){
+  const {people,library,cov,movement,roles}=intelligenceData(d,team,comp);
+  const note=t=>'<p class="r04-note">'+esc(t)+'</p>';
+  const sum=(rows,k)=>rows.reduce((n,r)=>n+Number(r[k]||0),0);
+  const label=r=>r.confirmed_shortfall>0?'Confirmed gap':r.evidenced===0?'Not measured':r.qualified>=r.required_depth?'Target met':'Incomplete evidence';
+  const dep=cov.filter(r=>r.critical&&(r.qualified<=1||r.confirmed_shortfall>0));
+  if(mode==='dependency')return metrics([['Critical requirements',cov.filter(r=>r.critical).length],['Observed one-person depth',cov.filter(r=>r.observed_single_person_dependency).length],['Critical confirmed shortfall',cov.length?sum(cov.filter(r=>r.critical),'confirmed_shortfall'):'Not measured'],['Critical evidence incomplete',cov.filter(r=>r.critical&&!r.evidence_complete).length]])+sec('Critical competency dependencies',table(['Team','Competency','Required depth','Qualified','Unknown','Confirmed gap','Evidence status'],dep.map(r=>[r.team_ref,r.name,r.required_depth,r.qualified,r.unverified_people,r.confirmed_shortfall,r.qualified===1?(r.evidence_complete?'One evidenced qualified person':'One observed; others unknown'):label(r)])))+note('Critical requirements with limited observed depth or confirmed gaps. One observed qualified person does not establish exclusive dependency unless every person is evidenced. No automated risk score.');
+  if(mode==='progress')return metrics([['Comparable person–competency pairs',movement.length],['Higher observed level',movement.filter(r=>r.change>0).length],['Unchanged level',movement.filter(r=>r.change===0).length],['Lower observed level',movement.filter(r=>r.change<0).length]])+sec('Latest comparable observations',table(['Person','Competency','Earlier date / level','Latest date / level','Movement'],movement.map(r=>[person(d,r.person_id),code(d,r.competency_id),r.fromDate+' / '+r.from,r.toDate+' / '+r.to,r.change>0?'+'+r.change:r.change])))+note('Latest two distinct observation times on the current scale, validated only. Conflicting same-time levels and non-comparable scales are excluded. Movement is observed, not attributed to coaching or training. No assessment score is changed.');
+  if(mode==='role')return metrics([['Roles with requirements',roles.length],['Evidence meets selected requirements',sum(roles,'aligned')],['Evidence confirms a gap',sum(roles,'gap')],['Alignment not established',sum(roles,'unknown')]])+sec('Current role competency alignment',table(['Role','Requirements in scope','People','Evidence meets all','Confirmed gap','Unknown'],roles.map(r=>[r.role,r.requirements,r.population,r.aligned,r.gap,r.unknown])))+note('Current role references only; not promotion readiness. A known shortfall is a gap even if other evidence is missing. A competency filter narrows the requirements being checked. Roles without requirements are not assessed.');
+  const teams=[...new Set([...people.map(p=>p.team).filter(Boolean),...cov.map(r=>r.team_ref)])].sort();
+  const columns=library.filter(c=>cov.some(r=>r.competency_id===c.id));
+  const lookup=new Map(cov.map(r=>[JSON.stringify([r.team_ref,r.competency_id]),r]));
+  const heat=columns.length&&teams.length?'<div class="r02-table r04-matrix"><table><thead><tr><th scope="col">Team</th>'+columns.map(c=>'<th scope="col" title="'+esc(c.name)+'">'+esc(c.code)+'</th>').join('')+'</tr></thead><tbody>'+teams.map(t=>'<tr><th scope="row">'+esc(t)+'</th>'+columns.map(c=>{const r=lookup.get(JSON.stringify([t,c.id]));if(!r)return '<td class="r04-na">Not required</td>';const state=label(r),cls=state==='Target met'?'met':state==='Confirmed gap'?'gap':'unknown';return '<td class="r04-'+cls+'"><strong>'+esc(r.evidenced===0?'—':r.qualified)+' / '+esc(r.required_depth)+'</strong><small>'+esc(state)+'</small><small>'+esc(r.evidenced)+'/'+esc(r.population)+' evidenced</small><small>Level '+esc(r.required_level)+' · gap '+esc(r.confirmed_shortfall)+'</small></td>'}).join('')+'</tr>').join('')+'</tbody></table></div>':'<p>No registered team competency requirements in this scope. <a href="#settings/competencies">Configure requirements</a>.</p>';
+  return metrics([['Team requirements',cov.length],['Fully evidenced requirements',cov.filter(r=>r.evidence_complete&&r.population>0).length],['Confirmed minimum shortfall',cov.length?sum(cov,'confirmed_shortfall'):'Not measured'],['Observed critical one-person depth',cov.filter(r=>r.observed_single_person_dependency).length]])+sec('Team × competency depth',heat)+note('Qualified / required people. Confirmed shortfall accounts for unknown evidence; blank requirements are not zero coverage. Select a competency for focused review.');
+ }
+ function analytics(d,tab,team,comp,mode){
   const ps=d.people.filter(p=>!team||p.team===team),ids=new Set(ps.map(p=>p.id));
   const all=d.evidence.filter(x=>x.person_id?ids.has(x.person_id):!team);
   const rows=latest(all), cov=d.coverage.filter(x=>(!team||x.team_ref===team)&&(!comp||x.competency_id===comp));
@@ -32,12 +79,7 @@ window.ICTalentManagement=(()=>{
   const records=(a)=>table(['Person / role','Review / initiative','Status','Owner','Review due','Evidence / outcome'],a.map(r=>[r.person_id?person(d,r.person_id):r.role_ref,r.title,r.status,r.owner,r.review_date,r.outcome||'Not documented']));
   const pending=all.filter(x=>x.validation_state==='pending').length;
   if(tab===0)return metrics([['People in scope',ps.length],['Documented open risks',by('risk').filter(open).length],['Development in progress',by('development').filter(open).length],['Confirmed competency shortfall',cov.length?cov.reduce((n,x)=>n+x.confirmed_shortfall,0):'Not measured'],['Evidence awaiting review',pending]])+sec('Management attention',records(rows.filter(overdue)))+sec('Evidence coverage',table(['Domain','Validated current records','Pending entries'],Object.entries(domains).map(([k,v])=>[v,by(k).length,all.filter(r=>r.domain===k&&r.validation_state==='pending').length])))+'<p>Counts are documented records, not inferred risk or readiness. Missing evidence is not a favourable result.</p>';
-  if(tab===2){
-   const obs=d.observations.filter(o=>o.validation_state==='validated'&&Date.parse(o.observed_at)<=Date.now());
-   const roles=d.roles.filter(r=>!comp||r.competency_id===comp).filter(r=>d.library.some(c=>c.id===r.competency_id&&c.active));
-   const roleRows=roles.map(r=>{const population=ps.filter(p=>p.role===r.role_ref),levels=population.map(p=>obs.filter(o=>o.person_id===p.id&&o.competency_id===r.competency_id&&o.scale_version===d.library.find(c=>c.id===r.competency_id)?.scale_version).sort((a,b)=>Date.parse(b.observed_at)-Date.parse(a.observed_at)||String(b.id).localeCompare(String(a.id)))[0]).filter(Boolean);return [r.role_ref,code(d,r.competency_id),r.required_level,population.length,levels.length,levels.filter(o=>o.observed_level>=r.required_level).length,population.length-levels.length]});
-   return metrics([['Team requirements',cov.length],['Validated coverage records',cov.filter(r=>r.evidenced>0).length],['Confirmed shortfall',cov.length?cov.reduce((n,r)=>n+r.confirmed_shortfall,0):'Not measured'],['Observed one-person dependency',cov.filter(r=>r.observed_single_person_dependency).length]])+sec('Team × competency coverage',table(['Team','Competency','Level / depth','Qualified','Unknown','Coverage','Confirmed gap'],cov.map(r=>[r.team_ref,r.name,r.required_level+' / '+r.required_depth,r.qualified,r.unverified_people,fmt(r.coverage_pct),r.confirmed_shortfall])))+sec('Role competency coverage',table(['Role','Code','Target','People','Evidenced','Qualified','Unknown'],roleRows))+'<p>Coverage is qualified depth ÷ required depth, capped at 100%. Unknown people may reduce an apparent gap; single-person dependency is observed, not proven exclusive.</p>';
-  }
+  if(tab===2)return competencyIntelligence(d,team,comp,mode);
   if(tab===5){const critical=by('critical_role').filter(open),nom=by('succession').filter(open);return metrics([['Critical roles documented',team?'Organisation view only':critical.length],['Active nominations',nom.length],['Roles without nomination',team?'Organisation view only':critical.filter(r=>!nom.some(n=>n.role_ref===r.role_ref)).length]])+sec('Critical-role bench',table(['Role','Title','Active nominees','Review due'],critical.map(r=>[r.role_ref,r.title,new Set(nom.filter(n=>n.role_ref===r.role_ref).map(n=>n.person_id)).size,r.review_date])))+sec('Nomination evidence',records(nom))+'<p>Nominations do not imply ready-now status. Critical roles are organisation-wide; clear the team filter to view them.</p>'}
   if(tab===7){return metrics([['Validated signal observations',by('signal').length],['People represented',new Set(by('signal').map(r=>r.person_id)).size],['Predictive model','Not validated']])+sec('Signal evidence register',records(by('signal')))+sec('Research protocol','<p>Capture job-relevant behaviours and independently measured outcomes with dated sources. Predefine the outcome and time horizon, validate on held-out cohorts, test reliability and subgroup fairness, and obtain governance approval before using any predictive model. No composite score, rank or individual prediction is generated here.</p>') }
   const key=({1:'risk',3:'development',4:'progression',6:'contribution'})[tab],a=by(key);
@@ -80,9 +122,9 @@ window.ICTalentManagement=(()=>{
    function draw(d,selected,seq){
     const content=q('#r02-content');const current=()=>valid()&&serial===seq;
     if(!settings){
-     content.innerHTML='<p class="r02-print-context"></p><div class="cardtabs r02-tabs">'+names.map((t,i)=>'<button data-r02-tab="'+i+'">'+esc(t)+'</button>').join('')+'</div><div class="r02-tools"><select aria-label="Team" id="r02-team"><option value="">All teams</option>'+opts([...new Set(d.people.map(p=>p.team).filter(Boolean))].sort(),x=>[x,x])+'</select><select aria-label="Competency" id="r02-comp"><option value="">All competencies</option>'+opts(d.library,c=>[c.id,c.name])+'</select><a href="#settings/competencies">Competencies</a><a href="#settings/talent-evidence">Evidence toolkit</a></div><div id="r02-analytics"></div>';
-     const show=()=>{q('.r02-print-context').textContent=d.organisation.name+' · '+names[active]+' · '+(q('#r02-team').value||'All teams')+(active===2?' · '+(d.library.find(c=>c.id===q('#r02-comp').value)?.name||'All competencies'):'');q('#r02-comp').hidden=active!==2;content.querySelectorAll('[data-r02-tab]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.r02Tab)===active);b.setAttribute('aria-pressed',String(Number(b.dataset.r02Tab)===active))});q('#r02-analytics').innerHTML=analytics(d,active,q('#r02-team').value,q('#r02-comp').value)};
-     content.querySelectorAll('[data-r02-tab]').forEach(b=>b.onclick=()=>{active=Number(b.dataset.r02Tab);show()});q('#r02-team').onchange=show;q('#r02-comp').onchange=show;show();return;
+     content.innerHTML='<p class="r02-print-context"></p><div class="cardtabs r02-tabs">'+names.map((t,i)=>'<button data-r02-tab="'+i+'">'+esc(t)+'</button>').join('')+'</div><div class="r02-tools"><select aria-label="Team" id="r02-team"><option value="">All teams</option>'+opts([...new Set([...d.people.map(p=>p.team),...d.teams.map(r=>r.team_ref)].filter(Boolean))].sort(),x=>[x,x])+'</select><select aria-label="Competency" id="r02-comp"><option value="">All competencies</option>'+opts(d.library.filter(c=>c.active),c=>[c.id,c.name])+'</select><select aria-label="Competency intelligence view" id="r04-mode">'+opts(Object.entries(modes),x=>x)+'</select><a href="#settings/competencies">Competencies</a><a href="#settings/talent-evidence">Evidence toolkit</a></div><div id="r02-analytics"></div>';
+     const show=()=>{q('.r02-print-context').textContent=d.organisation.name+' · '+names[active]+' · '+(q('#r02-team').value||'All teams')+(active===2?' · '+(d.library.find(c=>c.id===q('#r02-comp').value)?.name||'All competencies'):'');q('#r02-comp').hidden=q('#r04-mode').hidden=active!==2;if(active===2)q('.r02-print-context').textContent+=' · '+modes[q('#r04-mode').value];content.querySelectorAll('[data-r02-tab]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.r02Tab)===active);b.setAttribute('aria-pressed',String(Number(b.dataset.r02Tab)===active))});q('#r02-analytics').innerHTML=analytics(d,active,q('#r02-team').value,q('#r02-comp').value,q('#r04-mode').value)};
+     content.querySelectorAll('[data-r02-tab]').forEach(b=>b.onclick=()=>{active=Number(b.dataset.r02Tab);show()});q('#r02-team').onchange=show;q('#r02-comp').onchange=q('#r04-mode').onchange=show;show();return;
     }
     const kinds=evMode?['evidence']:['scale','competency','role','team','observation','mapping'];
     const pending=(evMode?d.evidence:[...d.observations.map(x=>({...x,reviewKind:'observation'})),...(d.mappings||[]).map(x=>({...x,reviewKind:'mapping'}))]).filter(r=>r.validation_state==='pending');
@@ -102,5 +144,5 @@ window.ICTalentManagement=(()=>{
    sel.onchange=()=>{taskIndex='0';load()};await load();
   }catch(err){if(valid()){msg(err.message);q('#r02-content').innerHTML='<p><a href="./secure.html?account=1">Open Account Management / sign in</a> · <button id="r02-retry">Retry</button></p>';q('#r02-retry').onclick=()=>render(host)}}})();
  }
- return {routes,render,analytics,envelope,latest,reviewDetails,mappingDetails,batches};
+ return {routes,render,analytics,intelligenceData,competencyIntelligence,envelope,latest,reviewDetails,mappingDetails,batches};
 })();
