@@ -69,3 +69,23 @@ html body.ic-one #ic-shell>.ic-main>.ic-topbar.top{grid-template-columns:minmax(
 html body.ic-one #ic-shell>.ic-main>.ic-topbar.top>.ic-topbar-actions{grid-column:1;flex-wrap:wrap!important}
 body.ic-one .shell>main>#view .pagehead>div:first-child{flex-basis:100%}
 }
+
+/* R11.4: shared dialog palette; no geometry or scoring changes. */
+@media screen, print {
+body.ic-one :is(dialog,#card,.am01-dialog){--ink:#203c3b;--muted:#65716e;--line:#dedbd0;--accent:#23615d;--accent2:#7ca899;--lav:#e7efea;accent-color:#23615d;color:#203c3b;border-color:#dedbd0}
+body.ic-one #card.portrait{background:#f7f4ec}
+body.ic-one #card .portrait-head{background:linear-gradient(100deg,#123d42,#23615d)!important;color:white!important;box-shadow:inset 0 -2px #d6b36a}
+body.ic-one #card .portrait-head :is(.identity p,.identity small,.portrait-next small,.portrait-next span){color:#e2efe7}
+body.ic-one #card :is(.track,.competency-track,.appraisal-col .column){background:#e7ece7}
+body.ic-one #card :is(.track:not(.done) i,.competency-track .actual,.appraisal-col .column i){background:linear-gradient(90deg,#7ca899,#23615d)}
+body.ic-one #card .chart-key i:not(.target){background:#23615d}
+body.ic-one #card .next-strip{background:#e7efea;color:#123d42}
+body.ic-one #card .next-strip span{color:#315b58}
+body.ic-one #card a{color:#23615d}
+body.ic-one #card .portrait-panel h2 .badge{background:#e7efea;color:#23615d}
+body.ic-one dialog :is(button.primary,.btn:not(.secondary):not(.danger):not(.gold)){background:#23615d;color:white;border-color:#23615d}
+body.ic-one dialog :is(button,a,input,select,textarea):focus-visible{outline:2px solid #d6b36a!important;outline-offset:2px}
+body.ic-one dialog .poc-question label{background:#f7f4ec}
+body.ic-one dialog .poc-question label:has(input:checked){background:#e7efea;outline-color:#23615d}
+}
+@media screen{body.ic-one dialog::backdrop{background:#123d4277}}
