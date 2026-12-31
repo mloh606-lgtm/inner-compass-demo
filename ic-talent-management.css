@@ -27,3 +27,6 @@
 .r02 .r04-met{background:#e6f4ec;color:#185a35}.r02 .r04-gap{background:#fce8e7;color:#872a27}.r02 .r04-unknown{background:#fff4d9;color:#745414}.r02 .r04-na{background:#f2f2f6;color:#68657a}
 .r02 .r04-note{color:var(--muted)}
 @media print{.r02 .r04-matrix{max-height:none;overflow:visible}.r02 .r04-matrix table{width:100%;table-layout:fixed}.r02 .r04-matrix th,.r02 .r04-matrix td{position:static;min-width:0;max-width:none;overflow-wrap:anywhere}}
+/* R05: reuse the bounded analytics register, without changing portrait selectors. */
+.r02 .r05-helper button{align-self:flex-start;margin-top:3px}
+.r02 .r05-helper input{margin-bottom:0}
