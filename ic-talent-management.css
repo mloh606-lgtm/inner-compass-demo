@@ -30,3 +30,25 @@
 /* R05: reuse the bounded analytics register, without changing portrait selectors. */
 .r02 .r05-helper button{align-self:flex-start;margin-top:3px}
 .r02 .r05-helper input{margin-bottom:0}
+
+/* R08: investment overview uses the existing HR intelligence shell. */
+.r02 .r08-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+.r02 .r08-grid section{margin-bottom:8px}
+.r02 .r08-list{display:grid;gap:3px;font-size:11px}
+.r02 .r08-list>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}
+.r02 .r08-list>div b{white-space:nowrap}
+.r02 .r08-bar{height:4px;background:#eeeaf5;border-radius:8px;display:block;overflow:hidden}
+.r02 .r08-bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
+.r02 .r08-attention{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.r02 .r08-attention>div{border-left:2px solid #d9c9fb;padding-left:9px}
+.r02 .r08-attention small,.r02 .r08-attention strong{display:block}
+.r02 .r08-attention strong{font-size:17px}
+.r02 .r08-finance{display:flex;align-items:baseline;gap:10px;background:#f4f1fc;border:1px solid #e8e0f5;padding:8px 10px;border-radius:7px;margin:6px 0;font-size:11px}
+.r02 .r08-finance b{white-space:nowrap}
+.r02 .r08-link{color:var(--accent);font-weight:650;border:0;background:transparent;padding-left:0}
+.r02 .r08-legend{font-size:11px;color:var(--muted)}
+.r02 .r08-legend summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.r02 .r08-pagination{display:flex;gap:5px;justify-content:flex-end;align-items:center;margin:5px 0 0;font-size:11px}
+.r02 .r08-pagination span{margin-right:auto}
+@media(max-width:760px){.r02 .r08-grid{grid-template-columns:1fr}.r02 .r08-attention{grid-template-columns:repeat(2,minmax(0,1fr))}.r02 .r08-finance{display:block}.r02 .r08-finance b{display:block}}
+@media print{.r02 .r08-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r02 .r08-pagination button,.r02 .r08-link{display:none!important}.r02 .r08-finance{break-inside:avoid}}
