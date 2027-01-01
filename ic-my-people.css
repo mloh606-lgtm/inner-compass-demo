@@ -101,8 +101,6 @@ body.ic-one .shell>main>#view .mp-register .mp-header>div:first-child {flex:1 1 
  .mp-register .mp-detail-grid{grid-template-columns:1fr}
  .mp-register .mp-title{flex-wrap:wrap}
 }
-.mp-register .mp-passport-host{grid-column:1/-1}
-.mp-register .mp-passport-host .ic-passport{max-width:none}
 
 /* R12.2 — compact register; action desk has a live left/right newspaper fold. */
 .mp-register .mp-header{position:relative}
@@ -412,3 +410,5 @@ button.ic-org-person:hover{background:#e7efea}
 .mp-portfolio-register .mp-pf-status[data-state=Active]{color:#94620e}
 .mp-portfolio-register .mp-pf-status[data-state=Completed]{color:#27634c}
 @media(max-width:850px){.mp-portfolio-register .mp-pf-summary{grid-template-columns:1fr;gap:6px}.mp-portfolio-register .mp-pf-head small{display:none}.mp-portfolio-register .mp-pf-legend{grid-template-columns:1fr 1fr}}
+
+.mp-register .mp-circle.is-current{outline:2px solid #7446ba;outline-offset:2px}
