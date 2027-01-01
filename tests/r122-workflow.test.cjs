@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {model,recordData,actionRank,actionLabel,filtered}=require('../ic-my-people.js');
+const now=Date.parse('2027-01-01T12:00:00Z');
+const p={id:'e1',name:'Demo',career:{manager:'Engineering lead',previous:'Executive',synthetic:true,portrait_demo:{synthetic:true,hr_profile:{career_interest:'Technical specialist',mobility_preference:'Internal',job_family:'Engineering'},interventions:[]}},assignments:[{id:'a1',product:'VORSE',status:'assigned'},{id:'a2',product:'APX',status:'assigned',due_date:'2026-12-30'}]};
+const sources={management:{people:[{id:'e1',team:'Engineering'},{id:'e2',reporting_to:'Other manager'}],evidence:[{person_id:'e1',id:'x1',domain:'progression',validation_state:'pending',title:'Conversation'},{person_id:'e2',id:'x2',domain:'progression',validation_state:'validated',title:'Other person'}]}};
+const r=model(p,sources,now),d=recordData(r,sources);
+assert.equal(r.actions[0].id,'a2');assert.equal(actionRank(r.actions[0],now),0);assert.equal(actionRank(r.actions[1],now),2);
+assert.equal(actionLabel(r.actions[0]),'Record assessment follow-up');
+assert.equal(d.identity.manager,'Engineering lead');assert.equal(d.identity.aspirations,'Technical specialist');assert.equal(d.identity.mobility,'Internal');assert.equal(d.identity.jobFamily,'Engineering');assert.equal(d.c.previous,'Executive');assert.equal(d.pending.length,1);assert.equal(d.evidence.length,0);
+const real=recordData(model({...p,career:{...p.career,synthetic:false}},sources,now),sources);assert.equal(real.identity.aspirations,undefined);assert.equal(real.identity.manager,'Engineering lead');
+assert.equal(actionLabel({kind:'assessment',bank:true}),'Review assignment');assert.equal(actionLabel({kind:'management'}),'Record progress');assert.equal(actionLabel({kind:'passport'}),'Update action');
+const ws=fs.readFileSync(path.join(__dirname,'..','workspace.html'),'utf8');const card=ws.slice(ws.indexOf('function openCard(p){'),ws.indexOf('}const pocQuestions=')+1);assert.equal(crypto.createHash('sha256').update(card).digest('hex'),'913576298cd99715f6eec6dff8da47ee40537dd3344f1464379ec1fafeb7176a');
+console.log('R12.2: 17 workflow model, data isolation and protected card checks passed');
