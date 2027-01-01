@@ -329,3 +329,6 @@ button.ic-org-person:hover{background:#e7efea}
 .mp-register:has(.mp-controls) .mp-column-head>div[role=columnheader]{grid-row:2}
 .mp-register:has(.mp-controls) .mp-column-head>div[role=columnheader]:last-child{grid-column:11/13}
 .mp-register:has(.mp-controls) .mp-column-head button[data-sort]:hover{color:#f0d99d}
+
+.mp-register:has(.mp-controls) .mp-row .mp-distinction{gap:4px;white-space:nowrap;font-size:10px;grid-column:10/12;justify-content:flex-end}
+.mp-register:has(.mp-controls) .mp-row .mp-actions{grid-column:2/10}
