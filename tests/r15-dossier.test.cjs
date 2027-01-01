@@ -7,6 +7,9 @@ assert.match(html,/mountPortrait:transport\?mountDossierPortrait:null/);
 assert.match(source,/opts\.mountPortrait\(r\.p,target\)/);
 assert.match(source,/function draw\(\)\{opts\.releasePortrait\?\.\(\)/);
 assert.match(source,/data-mp-jump/);
+// R15.2: the same identity line precedes the tabs regardless of active tab.
+assert.match(source,/<div class="mp-title mp-dossier-identity">.*?<div class="mp-tabs"/);
+assert.doesNotMatch(source,/embedded\?'':'.*mp-dossier-identity/);
 assert.match(source,/const all=dossierRows\(r\)/);
 const events={},classes=new Set(),attributes=new Map();let renders=0,modalCalls=0,close={hidden:false};
 const card={classList:{contains:k=>classes.has(k),add:k=>classes.add(k),remove:k=>classes.delete(k)},get open(){return attributes.has('open')},get isConnected(){return !!this.parentElement?.isConnected},setAttribute:(k,v)=>attributes.set(k,v),removeAttribute:k=>attributes.delete(k),replaceChildren:()=>{close={hidden:false}},close:()=>attributes.delete('open'),querySelector:()=>close};

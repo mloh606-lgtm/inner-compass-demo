@@ -256,3 +256,9 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 /* Match original portrait styles that the workspace shell otherwise overrides. */
 body.ic-one .shell>main>#view #card.dossier-portrait .portrait-head .avatar.large{background:#ffffff20;color:white;border:1px solid #ffffff30}
 body.ic-one .shell>main>#view #card.dossier-portrait .portrait-panel>h2{font:700 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif!important;margin:0 0 4px!important}
+
+/* R15.2: the identity strip is persistent across every dossier tab. */
+body.ic-one .shell>main>#view .mp-register .mp-header .mp-dossier-identity{padding:0!important;min-height:28px;gap:0}
+body.ic-one .shell>main>#view .mp-register .mp-header .mp-dossier-identity>div{gap:4px 10px;min-width:0}
+body.ic-one .shell>main>#view .mp-register .mp-header .mp-dossier-identity h1{font-size:19px!important;line-height:1.2!important;margin:0!important;overflow-wrap:anywhere}
+body.ic-one .shell>main>#view .mp-register .mp-header .mp-dossier-identity p{margin:0!important;min-width:0;overflow-wrap:anywhere}
