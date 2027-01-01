@@ -411,4 +411,3 @@ button.ic-org-person:hover{background:#e7efea}
 .mp-portfolio-register .mp-pf-status[data-state=Completed]{color:#27634c}
 @media(max-width:850px){.mp-portfolio-register .mp-pf-summary{grid-template-columns:1fr;gap:6px}.mp-portfolio-register .mp-pf-head small{display:none}.mp-portfolio-register .mp-pf-legend{grid-template-columns:1fr 1fr}}
 
-.mp-register .mp-circle.is-current{outline:2px solid #7446ba;outline-offset:2px}
