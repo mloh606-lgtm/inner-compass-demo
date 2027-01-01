@@ -5,7 +5,8 @@ window.ICCampaigns=(()=>{
  const stages={draft:'Draft',open:'Open',closed:'Closed',pending:'Pending',calibrated:'Calibrated',decided:'Decision recorded',not_required:'Not required',completed:'Completed',assigned:'Assigned',in_progress:'In progress',cancelled:'Cancelled'};
  const decisions={no_change:'No change',development:'Development action required',recommend:'Recommend further consideration',defer:'Defer pending evidence'};
  const tabs={register:'Campaign register',cohort:'Cohort & assessments',review:'Calibration & decisions',followup:'Decision register & follow-up'};
- let generation=0,selected='',selectedPerson='',selectedOrg='';
+ let generation=0,selected='',selectedPerson='',selectedOrg='',centreFocus=null;
+ function focusCampaign(org,id,personId){centreFocus={org,id,personId}}
  const opts=(a,fn)=>a.map(x=>{const [v,l]=fn(x);return '<option value="'+esc(v)+'">'+esc(l)+'</option>'}).join('');
  const metric=a=>'<div class="r09-metrics">'+a.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>';
  const label=(n,l,t='text',extra='')=>'<label>'+esc(l)+'<input name="'+n+'" type="'+t+'" '+extra+'></label>';
@@ -22,7 +23,7 @@ window.ICCampaigns=(()=>{
  function render(host){
   const epoch=++generation,org=ICWorkspace.org?.id,tab=viewRoute(),live=()=>epoch===generation&&host.isConnected&&ICWorkspace.org?.id===org&&location.hash.startsWith('#campaigns');
   if(!org||!ICWorkspace.has('hr_admin')){host.innerHTML='<section><h1>Campaigns</h1><p>HR administrator access required.</p></section>';return}
-  if(selectedOrg!==org){selectedOrg=org;selected='';selectedPerson=''}
+  if(selectedOrg!==org){selectedOrg=org;selected='';selectedPerson=''}const request=centreFocus;centreFocus=null;if(request?.org===org){selected=request.id;selectedPerson=request.personId||''}
   host.innerHTML='<div class="r09"><div class="pagehead"><div><h1>Campaigns</h1><p>Assessment campaigns and accountable talent review cycles</p></div><a href="#assessments/organisation/pipeline">Assessment Bank →</a></div><nav class="ic-one-tabs" aria-label="Campaign navigation">'+Object.entries(tabs).map(([k,v])=>'<a href="#campaigns/'+k+'" '+(k===tab?'class="is-active" aria-current="page"':'')+'>'+esc(v)+'</a>').join('')+'</nav><div class="r09-tools"><label>Campaign <select id="r09-campaign" disabled><option>Select campaign</option></select></label><button type="button" id="r09-reload">Refresh</button><span role="status" aria-live="polite" id="r09-status">Loading authorised campaigns…</span></div><div id="r09-content"></div></div>';
   const q=s=>host.querySelector(s),content=q('#r09-content'),picker=q('#r09-campaign'),status=t=>{if(live())q('#r09-status').textContent=t},rpc=(action,payload={})=>ICWorkspace.campaigns(action,payload);
   const detailCache=new Map();
@@ -76,11 +77,11 @@ window.ICCampaigns=(()=>{
    if(!live()||!data)return;
    const c=data.campaigns.find(c=>c.id===selected),r=detail?.review,ms=detail?.members||[],as=detail?.assignments||[];
    if(tab==='register'){
-    const s=summary(data.campaigns);content.innerHTML=metric([['Campaigns',s.campaigns],['Open review cycles',s.open],['Assessments completed / assigned',s.completed+' / '+s.assignments],['Open follow-ups',s.actions]])+'<div class="r09-tools"><button type="button" data-action-centre>HR action centre →</button></div>'+sec('Campaign register','<div class="r09-tools"><button type="button" class="primary" data-new>New campaign</button><input data-search placeholder="Search campaign" aria-label="Search campaigns"><select data-kind aria-label="Cycle type"><option value="">All types</option>'+opts(Object.entries(types),x=>x)+'</select></div><div data-register></div>')+
+    const s=summary(data.campaigns);content.innerHTML=metric([['Campaigns',s.campaigns],['Open review cycles',s.open],['Assessments completed / assigned',s.completed+' / '+s.assignments],['Open follow-ups',s.actions]])+'<div class="r09-tools"><button type="button" data-action-centre>Action Centre →</button></div>'+sec('Campaign register','<div class="r09-tools"><button type="button" class="primary" data-new>New campaign</button><input data-search placeholder="Search campaign" aria-label="Search campaigns"><select data-kind aria-label="Cycle type"><option value="">All types</option>'+opts(Object.entries(types),x=>x)+'</select></div><div data-register></div>')+
     (c?sec(c.name,'<div class="r09-tools"><b>'+esc(types[c.kind]||'Existing assessment campaign')+' · '+esc(state(c.stage))+'</b><span>'+esc(c.due_date||'No review date')+'</span>'+(!r?'<button data-adopt>Configure review cycle</button>':'<a href="#campaigns/cohort">Cohort & assessments →</a> <a href="#campaigns/review">Calibration →</a> <a href="#campaigns/followup">Follow-up →</a>')+'</div>'+(r?'<p>'+esc(r.criteria)+'</p>':'')):'<p>Select a campaign to open its workflow.</p>');
     const out=content.querySelector('[data-register]'),search=content.querySelector('[data-search]'),kind=content.querySelector('[data-kind]');
     const list=()=>{const rows=data.campaigns.filter(x=>(!search.value||x.name.toLowerCase().includes(search.value.toLowerCase()))&&(!kind.value||x.kind===kind.value)),p=pageRows(rows,mainPage);out.innerHTML='<div class="r09-table"><table><thead><tr>'+['Campaign','Cycle type','Status','Completed / assigned','Decided / cohort','Open actions','Due'].map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+p.rows.map(x=>'<tr><td><button class="r09-name" data-select="'+esc(x.id)+'">'+esc(x.name)+'</button></td><td>'+esc(types[x.kind]||'Assessment')+'</td><td>'+esc(state(x.stage))+'</td><td>'+esc(x.completed+' / '+x.assignments)+'</td><td>'+esc(x.decided+' / '+x.participants)+'</td><td>'+esc(x.actions_open)+'</td><td>'+esc(x.due_date||'—')+'</td></tr>').join('')+'</tbody></table></div><div class="r09-pager"><span>'+esc(p.caption)+'</span><button data-prev '+(p.page===0?'disabled':'')+'>Previous</button><button data-next '+(p.page===p.max?'disabled':'')+'>Next</button></div>';out.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>selectCampaign(b.dataset.select));out.querySelector('[data-prev]').onclick=()=>{mainPage=p.page-1;list()};out.querySelector('[data-next]').onclick=()=>{mainPage=p.page+1;list()}};
-    content.querySelector('[data-action-centre]').onclick=()=>{selected='';selectedPerson='';location.hash='#campaigns/followup'};search.oninput=kind.onchange=()=>{mainPage=0;list()};list();content.querySelector('[data-new]').onclick=()=>config(false);if(content.querySelector('[data-adopt]'))content.querySelector('[data-adopt]').onclick=()=>config(true);return
+    content.querySelector('[data-action-centre]').onclick=()=>{selected='';selectedPerson='';location.hash='#candidates/actions'};search.oninput=kind.onchange=()=>{mainPage=0;list()};list();content.querySelector('[data-new]').onclick=()=>config(false);if(content.querySelector('[data-adopt]'))content.querySelector('[data-adopt]').onclick=()=>config(true);return
    }
    if(tab==='followup'&&!selected){
     const cycles=data.campaigns.filter(c=>Number(c.actions_open||0)>0);
@@ -155,5 +156,5 @@ window.ICCampaigns=(()=>{
   }
   picker.onchange=()=>selectCampaign(picker.value);q('#r09-reload').onclick=()=>load();load()
  }
- return Object.freeze({render,summary,pageRows,types,decisions});
+ return Object.freeze({render,summary,pageRows,types,decisions,focusCampaign});
 })();
