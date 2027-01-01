@@ -224,3 +224,11 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 .mp-register:has(.mp-controls) .mp-row .mp-employee-ref{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#60726a;font-size:10px;font-weight:500;font-variant-numeric:tabular-nums}
 .mp-register:has(.mp-controls) .mp-row .mp-person button{display:block!important;width:100%;min-width:0;max-width:100%;overflow:hidden;text-align:left}
 .mp-register:has(.mp-controls) .mp-row .mp-person strong{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* R14.11: registered names wrap within their own track; no alternate name field. */
+.mp-register:has(.mp-controls) .mp-row .mp-person{white-space:normal}
+.mp-register:has(.mp-controls) .mp-row .mp-person button{white-space:normal}
+.mp-register:has(.mp-controls) .mp-row .mp-person strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere;line-height:1.25;max-height:2.5em}
+.mp-register:not(:has(.mp-controls)) .mp-title>div:first-child{min-width:0;flex:1 1 0}
+.mp-register:not(:has(.mp-controls)) .mp-title h1{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.mp-register:not(:has(.mp-controls)) .mp-title .mp-prevnext{flex-shrink:0}
