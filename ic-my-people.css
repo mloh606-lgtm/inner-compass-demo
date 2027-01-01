@@ -209,3 +209,13 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 .mp-register:has(.mp-controls) .mp-appraisal button{border:0;background:transparent;color:inherit;padding:0;white-space:nowrap}
 .mp-register:has(.mp-controls) button.mp-circle{padding:0;flex-shrink:0}
 .mp-register :is(.mp-intelligence button,.mp-appraisal button,.mp-circle):focus-visible{outline:2px solid #b99a56;outline-offset:1px}
+
+
+/* R13 acceptance: restore the semantic marks after shared button rules. */
+.mp-register button.mp-circle{box-sizing:border-box;width:18px;height:18px;flex:0 0 18px;padding:0;border:1px solid #a5b1aa;border-radius:50%;background:#fff;color:#65716e;font-size:10px;font-weight:700;line-height:1}
+.mp-register button.mp-circle.yes{background:var(--mp-mid);border-color:var(--mp-mid);color:#fff}
+.mp-register button.mp-circle.unknown{border-style:dotted}
+.mp-register button.mp-circle:hover{outline:1px solid var(--mp-mid);outline-offset:1px}
+.mp-register:has(.mp-controls) button.mp-badge{padding:0;line-height:1}
+.mp-register:has(.mp-controls) .mp-row .mp-person button{max-width:100%;padding:0}
+.mp-register:has(.mp-controls) .mp-row .mp-person strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
