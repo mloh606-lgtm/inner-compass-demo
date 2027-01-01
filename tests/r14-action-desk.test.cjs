@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {filter,count,ordered,markSource,returnFromSource}=require('../ic-activity-desk.js');
+const rows=[{id:'1',title:'APX',person:'Alex',department:'Operations',owner:null,category:'assessment',due:'2027-01-01',bucket:'overdue'},{id:'2',title:'Review',person:'Bea',department:'HR',owner:'HR',category:'campaign',due:'2027-01-02',bucket:'today'},{id:'3',title:'Coach',person:'Alex',department:'Operations',owner:'Coach',category:'development',due:null,bucket:'unscheduled'},{id:'4',title:'Nomination',person:'Bea',department:'HR',owner:null,category:'distinction',due:null,bucket:'awaiting_review'}];
+assert.deepEqual(count(rows),{all:4,overdue:1,today:1,upcoming:0,awaiting_review:1,unscheduled:1});
+assert.deepEqual(filter(rows,{q:'aLeX'}).map(r=>r.id),['1','3']);assert.deepEqual(filter(rows,{department:'HR',bucket:'awaiting_review'}).map(r=>r.id),['4']);
+assert.deepEqual(filter(rows,{owner:'__unassigned__'}).map(r=>r.id),['1','4']);assert.deepEqual(filter(rows,{category:'assessment',owner:'Coach'}),[]);
+assert.deepEqual(ordered(rows).map(r=>r.id),['1','2','4','3']);assert.deepEqual(ordered(rows,'due',true).slice(0,2).map(r=>r.id),['2','1']);assert.deepEqual(rows.map(r=>r.id),['1','2','3','4']);
+markSource('o1','#campaigns/followup');assert.equal(returnFromSource('o1','#campaigns/followup'),true);assert.equal(returnFromSource('o2','#campaigns/followup'),false);assert.equal(returnFromSource('o1','#candidates'),false);
+const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8'),html=read('workspace.html');
+assert.match(html,/#candidates\/actions'\)renderActionCentre/);assert.match(html,/ICWorkspace\.activitySources\(\)/);assert.match(html,/ICActivityModel\.build/);assert.match(html,/ICActivityDesk\.render/);assert.match(html,/ICMyPeople\.focusRecord/);assert.match(html,/ICCampaigns\.focusCampaign/);assert.match(html,/ICTalentManagement\.focusEvidence/);assert.match(html,/ICMyPeople\.setFocus/);
+assert.match(read('ic-my-people.js'),/Return to Action Centre/);assert.match(read('ic-campaigns.js'),/#candidates\/actions/);
+const renderer=html.slice(html.indexOf('function openCard(p)'),html.indexOf('const pocQuestions='));
+assert.equal(crypto.createHash('sha256').update(renderer).digest('hex'),'913576298cd99715f6eec6dff8da47ee40537dd3344f1464379ec1fafeb7176a');
+console.log('R14.2: 22 register filtering, sort, scope, source routing and Talent Card assertions passed');
