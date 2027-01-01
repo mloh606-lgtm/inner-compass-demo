@@ -17,8 +17,15 @@ if(process.argv.includes('--browser'))(async()=>{
  for(const [width,height] of [[1440,900],[1024,768],[390,844]]){
   const page=await browser.newPage({viewport:{width,height}});const faults=[];page.on('pageerror',e=>faults.push(e.message));
   await page.setContent('<style>'+css+'</style><body class="ic-one"><div class="shell"><aside class="sidebar"><div class="brand"><strong>Inner Compass</strong></div><nav class="ic-one-nav"><a>Talent Intelligence</a><a class="is-active">People</a></nav></aside><header class="topbar">Inner Compass / My People</header><main><div id="view"></div></main></div></body>');
-  await page.addScriptTag({content:script});await page.evaluate(({p,sources,org})=>{window.ICWorkspace={org:{id:org}};const records=[p,...Array.from({length:53},(_,i)=>({id:'x'+i,name:'Bob '+String(i).padStart(2,'0'),employee_ref:'REF'+i,career:{department:'Finance',position:'Senior Executive',grade:'J3'},assignments:[]}))];ICMyPeople.render(document.querySelector('#view'),records,sources,{org,openPortrait:()=>window.opened=true});},{p,sources,org});
+  await page.addScriptTag({content:script});await page.evaluate(({p,sources,org})=>{window.ICWorkspace={org:{id:org}};const records=[p,...Array.from({length:53},(_,i)=>({id:'x'+i,name:i===0?'Bob 00 Muhammad Aiman bin Abdul Rahman bin Abdullah':'Bob '+String(i).padStart(2,'0'),employee_ref:'REF'+i,career:{department:'Finance',position:'Senior Executive',grade:'J3'},assignments:[]}))];ICMyPeople.render(document.querySelector('#view'),records,sources,{org,openPortrait:()=>window.opened=true});},{p,sources,org});
   assert.equal(await page.locator('.mp-row:not(.mp-column-head)').count(),20);assert.equal(await page.locator('.mp-row:not(.mp-column-head)').first().locator('.mp-tile').count(),8);assert.equal(await page.locator('.mp-overflow').textContent(),'+3');
+  // R14.10 — IDs occupy their own aligned column, even with a long name.
+  const refs=await page.locator('.mp-row:not(.mp-column-head) .mp-employee-ref').evaluateAll(items=>items.map(x=>({left:x.getBoundingClientRect().left,width:x.getBoundingClientRect().width})));
+  assert.equal(refs.length,20);assert.ok(refs.every(x=>Math.abs(x.left-refs[0].left)<1&&Math.abs(x.width-refs[0].width)<1));
+  assert.equal(await page.getByText('Bob 00 Muhammad Aiman bin Abdul Rahman bin Abdullah',{exact:true}).getAttribute('title'),'Bob 00 Muhammad Aiman bin Abdul Rahman bin Abdullah');
+  await page.locator('[data-sort="ref"]').click();assert.equal(await page.locator('.mp-row:not(.mp-column-head) .mp-employee-ref').first().textContent(),'E001');
+  await page.locator('[data-sort="ref"]').click();assert.equal(await page.locator('.mp-row:not(.mp-column-head) .mp-employee-ref').first().textContent(),'REF52');
+  await page.locator('[data-sort="name"]').click();
   assert.equal(await page.locator('#mp-pages button').count(),3);
   await page.locator('#mp-size').selectOption('50');assert.equal(await page.locator('.mp-row:not(.mp-column-head)').count(),50);await page.locator('#mp-pages button').last().click();assert.equal(await page.locator('.mp-row:not(.mp-column-head)').count(),4);
   await page.getByRole('button',{name:'A',exact:true}).click();assert.equal(await page.locator('.mp-row:not(.mp-column-head)').count(),1);

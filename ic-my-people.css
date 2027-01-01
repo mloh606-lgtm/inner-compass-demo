@@ -180,14 +180,14 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 
 /* R12.4 registrar: shared columns, two lines, protected portrait excluded. */
 .mp-register:has(.mp-controls) .mp-body{overflow:auto;display:block}
-.mp-register:has(.mp-controls) .mp-row{display:grid;grid-template-columns:18px minmax(100px,1.5fr) minmax(105px,1.4fr) 40px 30px 48px 48px 48px 76px 108px 58px 78px;min-width:820px;gap:4px;align-items:center;padding:5px 8px}
+.mp-register:has(.mp-controls) .mp-row{display:grid;grid-template-columns:18px 72px minmax(110px,1.5fr) minmax(105px,1.4fr) 40px 30px 48px 48px 48px 76px 108px 70px 78px;min-width:920px;gap:4px;align-items:center;padding:5px 8px}
 .mp-register:has(.mp-controls) .mp-column-head>div{display:block}
 .mp-register:has(.mp-controls) .mp-column-head button{background:transparent;color:white;border:0;padding:0;text-align:left;font-size:10px;white-space:nowrap}
 .mp-register:has(.mp-controls) .mp-row .mp-person,.mp-register:has(.mp-controls) .mp-row .mp-position,.mp-register:has(.mp-controls) .mp-row .mp-stat,.mp-register:has(.mp-controls) .mp-row .mp-stage,.mp-register:has(.mp-controls) .mp-row .mp-appraisal,.mp-register:has(.mp-controls) .mp-row .mp-assess{grid-column:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-register:has(.mp-controls) .mp-row .mp-stat:before,.mp-register:has(.mp-controls) .mp-row .mp-stage:before,.mp-register:has(.mp-controls) .mp-row .mp-appraisal:before,.mp-register:has(.mp-controls) .mp-row .mp-assess:before{content:none}
 .mp-register:has(.mp-controls) .mp-row .mp-appraisal small,.mp-register:has(.mp-controls) .mp-row .mp-assess small{display:inline;margin-left:3px;font-size:9px}
-.mp-register:has(.mp-controls) .mp-row .mp-actions{grid-column:2/11;display:flex;align-items:center;gap:8px;padding:0;border:0}
-.mp-register:has(.mp-controls) .mp-row .mp-record-buttons{grid-column:11/13;display:flex;justify-content:flex-end}
+.mp-register:has(.mp-controls) .mp-row .mp-actions{grid-column:2/12;display:flex;align-items:center;gap:8px;padding:0;border:0}
+.mp-register:has(.mp-controls) .mp-row .mp-record-buttons{grid-column:12/14;display:flex;justify-content:flex-end}
 .mp-register:has(.mp-controls) .mp-row .mp-tiles{display:flex;flex-wrap:nowrap;align-items:center}
 .mp-register:has(.mp-controls) .mp-action-caption{font-size:10px;color:#65716e}
 .mp-register:has(.mp-controls) .mp-row .mp-record-buttons button{border:0;background:transparent;color:var(--mp-mid);font-weight:700;white-space:nowrap}
@@ -219,3 +219,8 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 .mp-register:has(.mp-controls) button.mp-badge{padding:0;line-height:1}
 .mp-register:has(.mp-controls) .mp-row .mp-person button{max-width:100%;padding:0}
 .mp-register:has(.mp-controls) .mp-row .mp-person strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* R14.10: dedicated employee identifier track; long names never shift the ID. */
+.mp-register:has(.mp-controls) .mp-row .mp-employee-ref{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#60726a;font-size:10px;font-weight:500;font-variant-numeric:tabular-nums}
+.mp-register:has(.mp-controls) .mp-row .mp-person button{display:block!important;width:100%;min-width:0;max-width:100%;overflow:hidden;text-align:left}
+.mp-register:has(.mp-controls) .mp-row .mp-person strong{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
