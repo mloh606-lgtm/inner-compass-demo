@@ -190,3 +190,6 @@ html body.ic-one #ic-shell .ic-main-content .ic7-hub :is(.ic7-top,.ic7-panel,.ca
 html body.ic-one #ic-shell .ic-main-content .ic7-hub .ic7-top {border-top:3px solid #103934!important;border-bottom:1px solid #b79a5e!important}
 html body.ic-one #ic-shell .ic-main-content .ic7-hub .ic7-top h2 {font:500 24px/1.2 Georgia,serif!important}
 }
+
+/* R14.9: employee reference stays on the name line; no new table column. */
+@media screen {html body.ic-one .shell>main>#view .mp-register .mp-person button {display:flex!important;align-items:baseline;gap:7px;max-width:100%;overflow:hidden} html body.ic-one .shell>main>#view .mp-register .mp-person strong{min-width:0;overflow:hidden;text-overflow:ellipsis} html body.ic-one .shell>main>#view .mp-register .mp-employee-ref{display:inline!important;flex:0 0 auto;color:#60726a;font-size:9px!important;font-weight:500} html body.ic-one .shell>main>#view .mp-register .mp-column-head button{font-size:9px!important}}

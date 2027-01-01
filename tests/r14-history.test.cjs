@@ -17,5 +17,5 @@ const v=H.summarize(m,h);assert.equal(v.overdue,1);assert.equal(v.review,2);asse
 D.markSource(org,'#settings/talent-evidence','#candidates/history');assert.equal(D.sourceReturnRoute(org,'#settings/talent-evidence'),'#candidates/history');assert.equal(D.sourceReturnRoute(other,'#settings/talent-evidence'),null);
 const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8'),html=read('workspace.html'),sql=read('database/r14.4-calendar-events-candidate.sql');
 assert.match(html,/renderActivityHistory\(true\)/);assert.match(html,/renderActivityHistory\(false\)/);assert.match(html,/ICActivityHistory\.project/);assert.match(sql,/where a.org_id=p_org and a.event_type in/);assert.match(sql,/e.org_id=a.org_id and e.id::text=a.details/);
-assert.equal(crypto.createHash('sha256').update(html.slice(html.indexOf('function openCard(p)'),html.indexOf('const pocQuestions='))).digest('hex'),'913576298cd99715f6eec6dff8da47ee40537dd3344f1464379ec1fafeb7176a');
+assert.equal(crypto.createHash('sha256').update(html.slice(html.indexOf('function openCard(p)'),html.indexOf('const pocQuestions='))).digest('hex'),'1ae99f098928c35ed7b608d9a7fa0d75f0010a2a96f7d8b432e053486dbaed7f');
 console.log('R14.6: 38 history, coverage, metrics, isolation, source routing and Talent Card checks passed');

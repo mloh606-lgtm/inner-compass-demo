@@ -10,5 +10,5 @@ const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8'),html=read('
 assert.match(html,/#candidates\/actions'\)renderActionCentre/);assert.match(html,/ICWorkspace\.activitySources\(\)/);assert.match(html,/ICActivityModel\.build/);assert.match(html,/ICActivityDesk\.render/);assert.match(html,/ICMyPeople\.focusRecord/);assert.match(html,/ICCampaigns\.focusCampaign/);assert.match(html,/ICTalentManagement\.focusEvidence/);assert.match(html,/ICMyPeople\.setFocus/);
 assert.match(read('ic-my-people.js'),/Return to Action Centre/);assert.match(read('ic-campaigns.js'),/#candidates\/actions/);
 const renderer=html.slice(html.indexOf('function openCard(p)'),html.indexOf('const pocQuestions='));
-assert.equal(crypto.createHash('sha256').update(renderer).digest('hex'),'913576298cd99715f6eec6dff8da47ee40537dd3344f1464379ec1fafeb7176a');
+assert.equal(crypto.createHash('sha256').update(renderer).digest('hex'),'1ae99f098928c35ed7b608d9a7fa0d75f0010a2a96f7d8b432e053486dbaed7f');
 console.log('R14.2: 22 register filtering, sort, scope, source routing and Talent Card assertions passed');

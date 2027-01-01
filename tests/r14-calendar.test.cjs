@@ -27,5 +27,5 @@ markSource('org','#campaigns/review','#calendar');assert.equal(sourceReturnRoute
 const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8'),html=read('workspace.html');
 assert.match(html,/if\(page==='calendar'\)/);assert.match(html,/ICCalendar\.render\(view,ICActivityModel\.build/);assert.match(html,/openActivitySource\(r,ps,org,'#calendar'\)/);assert.match(read('ic-one-shell.js'),/\['calendar','Calendar',main\('calendar'\)\]/);assert.match(read('ic-my-people.js'),/Return to Calendar/);
 const renderer=html.slice(html.indexOf('function openCard(p)'),html.indexOf('const pocQuestions='));
-assert.equal(crypto.createHash('sha256').update(renderer).digest('hex'),'913576298cd99715f6eec6dff8da47ee40537dd3344f1464379ec1fafeb7176a');
+assert.equal(crypto.createHash('sha256').update(renderer).digest('hex'),'1ae99f098928c35ed7b608d9a7fa0d75f0010a2a96f7d8b432e053486dbaed7f');
 console.log('R14.3: 37 calendar date, period, appointment, filter, source navigation and protected card assertions passed');

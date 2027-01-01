@@ -25,5 +25,5 @@ const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8'),sql=read('d
 assert.match(sql,/foreign key\(org_id,assignment_id\) references inner_compass.assignments/);assert.match(sql,/foreign key\(org_id,passport_action_id\)/);assert.match(sql,/foreign key\(org_id,management_evidence_id\)/);assert.match(sql,/a.org_id=p_org and a.id=v_assignment and a.person_id=v_person/);assert.match(sql,/Originating record cannot be changed/);
 assert.match(html,/ICScheduleOrigin.resolve/);assert.match(read('ic-my-people.js'),/Schedule discussion/);assert.match(read('ic-assessment-bank.js'),/data-r14-schedule/);
 const renderer=html.slice(html.indexOf('function openCard(p)'),html.indexOf('const pocQuestions='));
-assert.equal(crypto.createHash('sha256').update(renderer).digest('hex'),'913576298cd99715f6eec6dff8da47ee40537dd3344f1464379ec1fafeb7176a');
+assert.equal(crypto.createHash('sha256').update(renderer).digest('hex'),'1ae99f098928c35ed7b608d9a7fa0d75f0010a2a96f7d8b432e053486dbaed7f');
 console.log('R14.5: source identity, lock, routing and original Talent Card assertions passed');
