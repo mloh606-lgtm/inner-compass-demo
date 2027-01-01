@@ -87,10 +87,16 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],now=Date
 }
 function classify(a,today){if(a.status==='awaiting_review')return 'awaiting_review';if(a.status!=='open')return a.status;if(!a.due)return 'unscheduled';return a.due<today?'overdue':a.due===today?'today':'upcoming'}
 function work(model){return model.activities.filter(a=>a.task&&['open','awaiting_review'].includes(a.status)).map(a=>({...a,bucket:classify(a,model.today)}))}
+// A timed appointment is only recognised from explicit timestamped records, not deadlines.
+function appointment(a,zone){const start=a.startAt,end=a.endAt,hasZone=v=>typeof v==='string'&&/(Z|[+-]\d{2}:\d{2})$/.test(v)&&Number.isFinite(Date.parse(v));if(!hasZone(start)||!hasZone(end)||Date.parse(end)<=Date.parse(start))return null;
+ const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ return {...a,kind:'appointment',localStart:localDay(Date.parse(start),zone),localEnd:localDay(Date.parse(end)-1,zone),startTime:fmt.format(Date.parse(start)),endTime:fmt.format(Date.parse(end))};
+}
 function agenda(model,from,to){if(!date(from)||!date(to)||from>to)throw Error('Invalid calendar range');return model.activities.flatMap(a=>{
  if(a.status==='cancelled')return [];
+ if(a.source==='appointment'){const event=appointment(a,model.zone);return event&&event.localStart<=to&&event.localEnd>=from?[event]:[];}
  if(a.start&&a.end&&a.start<=to&&a.end>=from)return [{...a,kind:'period'}];
  if(a.due&&a.due>=from&&a.due<=to)return [{...a,kind:'deadline'}];return [];
 })}
-const api={build,work,agenda,classify,date,localDay,categories};root.ICActivityModel=api;if(typeof module!=='undefined')module.exports=api;
+const api={build,work,agenda,appointment,classify,date,localDay,categories};root.ICActivityModel=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
