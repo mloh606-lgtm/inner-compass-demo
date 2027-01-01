@@ -43,10 +43,18 @@ window.ICWorkspace=(()=>{
   return {management:m?.organisation?.id===id&&Array.isArray(m.evidence)?m:null,passport:Array.isArray(p?.people)&&Array.isArray(p?.actions)?p:null,bank:b?.organisation?.id===id&&Array.isArray(b.assignments)?b:null,distinctions:Array.isArray(d)?d.filter(x=>x.org_id===id):null};
  }
  // R14.1: scoped read-only source loader; downstream projections never grant access.
+ async function calendarEvents(action,payload={}){
+  if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');
+  const id=org.id;const {data,error}=await sb.rpc('ic_r14_calendar',{p_org:id,p_action:action,p_payload:payload});
+  if(error)throw Error(error.message);if(org?.id!==id||!org.roles.includes('hr_admin')||data?.org_id!==id)throw Error('Calendar organisation mismatch');
+  if(action==='read'){if(!Array.isArray(data.events))throw Error('Invalid calendar response')}
+  else if(data.ok!==true||data.event?.org_id!==id||data.event?.id!==payload.id)throw Error('Calendar save not confirmed');
+  return data;
+ }
  async function activitySources(){
   if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');
   const id=org.id,assertScope=()=>{if(org?.id!==id||!org.roles.includes('hr_admin'))throw Error('Organisation changed')};
-  const [base,cycles]=await Promise.allSettled([myPeopleSources(),campaigns('read')]);assertScope();
+  const [base,cycles,calendar]=await Promise.allSettled([myPeopleSources(),campaigns('read'),calendarEvents('read')]);assertScope();
   const sources=base.status==='fulfilled'?base.value:{management:null,passport:null,bank:null,distinctions:null};
   const result=cycles.status==='fulfilled'&&cycles.value?.org_id===id&&Array.isArray(cycles.value.campaigns)?cycles.value:null;
   const campaignDetails=[];
@@ -61,9 +69,9 @@ window.ICWorkspace=(()=>{
     assertScope();for(const b of batch)if(b.status==='fulfilled')campaignDetails.push(b.value);
    }
   }
-  assertScope();return {org:id,sources,campaigns:result,campaignDetails};
+  assertScope();return {org:id,sources,campaigns:result,campaignDetails,appointments:calendar.status==='fulfilled'?calendar.value:null};
  }
- return {init,rpc,curriculum,passport,campaigns,submitRelationshipEvidence,myPeopleSources,activitySources,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ return {init,rpc,curriculum,passport,campaigns,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
 
 
