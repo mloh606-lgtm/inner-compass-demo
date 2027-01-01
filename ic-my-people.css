@@ -309,3 +309,9 @@ button.ic-org-person:hover{background:#e7efea}
 .ic-org-subordinates li{position:relative;min-width:0}
 .ic-org-subordinates li:before{content:"";position:absolute;width:12px;height:1px;background:#b99a56;left:-12px;top:22px}
 .ic-org-context-level .ic-org-subordinates .ic-org-person{max-width:none}
+
+/* Register: distinctions beneath IDEAS, not a separate header. */
+.mp-register:has(.mp-controls) .mp-row{grid-template-columns:18px 72px minmax(110px,1.5fr) minmax(105px,1.4fr) 40px 30px 48px 48px 48px 90px 116px 88px;min-width:880px}
+.mp-register:has(.mp-controls) .mp-row .mp-actions{grid-column:2/11;grid-row:2}
+.mp-register:has(.mp-controls) .mp-row .mp-distinction{grid-column:11;grid-row:2;display:flex;align-items:center;justify-content:flex-start}
+.mp-register:has(.mp-controls) .mp-row .mp-record-buttons{grid-column:12;grid-row:2;justify-content:flex-end}
