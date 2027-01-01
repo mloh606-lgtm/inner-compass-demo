@@ -44,7 +44,8 @@ function render(host,model,{onOpen,onRefresh}={}){
  draw();
 }
 let sourceBack=null;
-function markSource(org,hash){sourceBack={org,hash}}
+function markSource(org,hash,returnTo='#candidates/actions'){sourceBack={org,hash,returnTo:returnTo==='#calendar'?'#calendar':'#candidates/actions'}}
 function returnFromSource(org,hash){return sourceBack?.org===org&&sourceBack.hash===hash}
-const api={render,filter,count,ordered,labels,markSource,returnFromSource};root.ICActivityDesk=api;if(typeof module!=='undefined')module.exports=api;
+function sourceReturnRoute(org,hash){return returnFromSource(org,hash)?sourceBack.returnTo:null}
+const api={render,filter,count,ordered,labels,markSource,returnFromSource,sourceReturnRoute};root.ICActivityDesk=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
