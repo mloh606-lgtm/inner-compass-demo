@@ -19,6 +19,12 @@ begin
  update inner_compass.talent_distinctions set state=v_state,decided_by=u,decided_at=now()
  where org_id=p_org and id=v_id and state='pending' and nominated_by<>u returning * into rec;
  if not found then raise exception 'Pending nomination unavailable or independent reviewer required';end if;
+ elsif p_action='revoke' then
+ v_id:=(p_payload->>'id')::uuid;
+ if nullif(trim(p_payload->>'reason'),'') is null then raise exception 'Revocation reason required'; end if;
+ update inner_compass.talent_distinctions set state='revoked',revoked_by=u,revoked_at=now(),revocation_reason=trim(p_payload->>'reason')
+ where org_id=p_org and id=v_id and state='approved' returning * into rec;
+ if not found then raise exception 'Approved distinction unavailable'; end if;
  else raise exception 'Unsupported action';end if;
  insert into inner_compass.audit_events(org_id,event_type,details) values(p_org,'r13_distinction_'||p_action,jsonb_build_object('actor',u,'id',rec.id,'state',rec.state));
  return to_jsonb(rec);
