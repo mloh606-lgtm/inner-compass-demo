@@ -192,3 +192,10 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 .mp-register:has(.mp-controls) .mp-action-caption{font-size:10px;color:#65716e}
 .mp-register:has(.mp-controls) .mp-row .mp-record-buttons button{border:0;background:transparent;color:var(--mp-mid);font-weight:700;white-space:nowrap}
 .mp-register:has(.mp-controls) .mp-title a{font-size:11px;color:var(--mp-mid);margin-left:8px}
+
+
+/* R13: compact formal recognition marks; distinct from IDEAS and action tiles. */
+.mp-register .mp-badges{display:flex;gap:2px;flex-wrap:nowrap;align-items:center}
+.mp-register button.mp-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:19px;min-height:0;padding:0;border:1px solid #b99a56;border-radius:3px;background:#f7edcf;color:#123d42;font-size:10px;font-weight:800;line-height:1}
+.mp-register button.mp-badge:focus-visible{outline:2px solid #23615d;outline-offset:2px}
+.mp-register .mp-distinction{min-width:0}
