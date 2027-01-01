@@ -18,7 +18,7 @@ assert.equal(m.today,'2027-01-02');assert.equal(localDay(now,'UTC'),'2027-01-01'
 assert.equal(rows.filter(x=>x.source==='assessment'&&x.sourceId==='a1').length,1);assert.equal(by('a1').status,'completed');assert.equal(by('a2').status,'open');
 assert.equal(by('outside'),undefined);assert.equal(by('ps2'),undefined);assert.equal(m.coverage.bank,'partial');assert.equal(m.coverage.passport,'partial');
 assert.equal(by('old'),undefined);assert.equal(by('new').status,'completed');assert.equal(by('pending').status,'awaiting_review');assert.equal(by('pending').due,null);assert.equal(by('future'),undefined);
-assert.equal(by('d1').status,'awaiting_review');assert.equal(by('d2').due,'2027-01-04');assert.equal(by('d3'),undefined);
+assert.equal(by('d1').status,'awaiting_review');assert.equal(by('d2').due,'2027-01-04');assert.equal(by('d3'),undefined);assert.equal(by('d1').route.tab,'Portfolio');assert.equal(by('d2').route.tab,'Portfolio');
 assert.equal(w.find(x=>x.sourceId==='a2').bucket,'unscheduled');assert.equal(w.find(x=>x.sourceId==='risk').bucket,'today');assert.equal(w.find(x=>x.sourceId==='ps1').bucket,'overdue');assert.equal(w.find(x=>x.sourceId==='d2').bucket,'upcoming');assert.equal(w.find(x=>x.sourceId==='pending').bucket,'awaiting_review');
 assert.equal(w.some(x=>x.sourceId==='a1'),false);assert.equal(w.some(x=>x.source==='campaign_period'),false);
 assert.equal(agenda(m,'2027-01-02','2027-01-02').some(x=>x.kind==='period'&&x.campaignId==='c1'),true);
