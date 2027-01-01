@@ -177,3 +177,18 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 .mp-register:has(.mp-controls) .mp-record-buttons button{padding:2px 4px}
 .mp-register:has(.mp-controls) .mp-circles{margin-top:0}
 @container (min-width:1250px){.mp-register:has(.mp-controls) .mp-ideas{flex:0 1 auto}.mp-register:has(.mp-controls) .mp-alpha{flex:1 1 550px}}
+
+/* R12.4 registrar: shared columns, two lines, protected portrait excluded. */
+.mp-register:has(.mp-controls) .mp-body{overflow:auto;display:block}
+.mp-register:has(.mp-controls) .mp-row{display:grid;grid-template-columns:18px minmax(100px,1.5fr) minmax(105px,1.4fr) 40px 30px 48px 48px 48px 76px 108px 58px 78px;min-width:820px;gap:4px;align-items:center;padding:5px 8px}
+.mp-register:has(.mp-controls) .mp-column-head>div{display:block}
+.mp-register:has(.mp-controls) .mp-column-head button{background:transparent;color:white;border:0;padding:0;text-align:left;font-size:10px;white-space:nowrap}
+.mp-register:has(.mp-controls) .mp-row .mp-person,.mp-register:has(.mp-controls) .mp-row .mp-position,.mp-register:has(.mp-controls) .mp-row .mp-stat,.mp-register:has(.mp-controls) .mp-row .mp-stage,.mp-register:has(.mp-controls) .mp-row .mp-appraisal,.mp-register:has(.mp-controls) .mp-row .mp-assess{grid-column:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-register:has(.mp-controls) .mp-row .mp-stat:before,.mp-register:has(.mp-controls) .mp-row .mp-stage:before,.mp-register:has(.mp-controls) .mp-row .mp-appraisal:before,.mp-register:has(.mp-controls) .mp-row .mp-assess:before{content:none}
+.mp-register:has(.mp-controls) .mp-row .mp-appraisal small,.mp-register:has(.mp-controls) .mp-row .mp-assess small{display:inline;margin-left:3px;font-size:9px}
+.mp-register:has(.mp-controls) .mp-row .mp-actions{grid-column:2/11;display:flex;align-items:center;gap:8px;padding:0;border:0}
+.mp-register:has(.mp-controls) .mp-row .mp-record-buttons{grid-column:11/13;display:flex;justify-content:flex-end}
+.mp-register:has(.mp-controls) .mp-row .mp-tiles{display:flex;flex-wrap:nowrap;align-items:center}
+.mp-register:has(.mp-controls) .mp-action-caption{font-size:10px;color:#65716e}
+.mp-register:has(.mp-controls) .mp-row .mp-record-buttons button{border:0;background:transparent;color:var(--mp-mid);font-weight:700;white-space:nowrap}
+.mp-register:has(.mp-controls) .mp-title a{font-size:11px;color:var(--mp-mid);margin-left:8px}
