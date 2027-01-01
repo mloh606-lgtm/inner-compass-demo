@@ -1,0 +1,45 @@
+/* R14.2 only: green/gold operational register, no Talent Card styles. */
+.ac-desk{--ac-green:#123d42;--ac-mid:#23615d;--ac-gold:#d6b36a;--ac-line:#dce4db;color:var(--ac-green);min-width:0}
+body.ic-one .shell>main>#view .ac-desk .ac-head{display:flex;flex-wrap:wrap;gap:6px!important;padding:8px 12px!important;margin-bottom:6px!important}
+.ac-desk button,.ac-desk select,.ac-desk input{font:inherit}
+.ac-desk button{cursor:pointer;border:1px solid var(--ac-line);border-radius:4px;background:#fff;color:var(--ac-green);padding:4px 8px}
+.ac-desk button:disabled{opacity:.5;cursor:default}
+.ac-desk button:focus-visible,.ac-desk a:focus-visible,.ac-desk input:focus-visible,.ac-desk select:focus-visible{outline:2px solid var(--ac-gold);outline-offset:2px}
+.ac-desk .ac-title{display:flex;flex:1 0 100%!important;align-items:center;justify-content:space-between;padding-right:42px}
+.ac-title h1{font-size:21px;margin:0}
+.ac-nav{display:flex;flex:1 0 100%;gap:4px;border-bottom:1px solid var(--ac-gold)}
+.ac-metrics{flex:1 0 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.ac-desk .ac-metric{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;padding:7px 9px;background:#f8faf7;border-color:var(--ac-line);font-size:11px}
+.ac-metric strong{font-size:20px;font-variant-numeric:tabular-nums}
+.ac-desk .ac-metric[aria-pressed=true]{background:var(--ac-mid);color:white;border-color:var(--ac-mid)}
+.ac-filters,.ac-tools{display:flex;flex:1 0 100%;gap:5px;align-items:end;flex-wrap:wrap}
+.ac-filters label{display:grid;gap:2px;flex:1 1 120px;min-width:0;font-size:11px}
+.ac-filters .ac-search{flex:2 1 180px}
+.ac-filters input,.ac-filters select,.ac-tools select{width:100%;min-width:0;border:1px solid var(--ac-line);border-radius:4px;padding:5px 7px;background:white;color:var(--ac-green)}
+.ac-tools{align-items:center;font-size:11px}
+.ac-count{flex:1}
+.ac-pages{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.ac-tools label{display:flex;gap:4px;align-items:center}
+.ac-coverage{position:relative}
+.ac-coverage ul{position:absolute;right:0;z-index:5;background:#fff;border:1px solid var(--ac-line);border-radius:4px;min-width:230px;padding:10px 10px 10px 24px;margin:4px 0;box-shadow:0 4px 12px #123d4220}
+.ac-limits{flex:1 0 100%;font-size:10px!important;color:#52665e;margin:0!important}
+.ac-scroll{overflow:auto;border:1px solid var(--ac-line);border-radius:5px;background:#fff}
+.ac-table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.ac-table th{background:var(--ac-mid);color:#fff;text-align:left;padding:5px 7px}
+.ac-table th button{background:transparent;border:0;color:inherit;padding:0;text-align:left;font-weight:700;white-space:nowrap}
+.ac-table td{border-bottom:1px solid var(--ac-line);padding:6px 7px;vertical-align:middle;overflow-wrap:anywhere}
+.ac-table tr:hover td{background:#f8faf7}
+.ac-table td small{display:block;color:#62766e;font-size:10px}
+.ac-table th:nth-child(1){width:88px}.ac-table th:nth-child(2){width:18%}.ac-table th:nth-child(4){width:120px}.ac-table th:nth-child(5){width:115px}.ac-table th:nth-child(6){width:100px}.ac-table th:nth-child(7){width:62px}
+.ac-desk .ac-action,.ac-desk .ac-open{border:0;background:transparent;color:var(--ac-mid);font-weight:700;text-align:left;padding:0}
+.ac-action:hover,.ac-open:hover{text-decoration:underline}
+.ac-status{display:inline-block;background:#edf1ed;color:#365b50;font-size:10px;font-weight:700;padding:3px 5px;border-radius:3px}
+.ac-status.ac-overdue{background:#f9e5df;color:#8a392c}
+.ac-status.ac-today{background:#dfeee5;color:#215a44}
+.ac-status.ac-awaiting_review{background:#f6ecd4;color:#745a23}
+.ac-status.ac-unscheduled{background:#eee;color:#666}
+.ac-date{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ac-empty{text-align:center;padding:24px!important}
+@media(max-width:900px){.ac-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.ac-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-title h1{font-size:18px}}
+.mp-register .ac-people-nav{display:flex;flex:1 0 100%;gap:4px;margin:0;border-bottom:1px solid #d6b36a}
