@@ -79,6 +79,5 @@
 .ic-passport .ps-add,.ic-passport .ps-action-details{padding:8px 0;margin-top:4px;border-top:1px solid var(--line,#dedbd0);min-width:0}
 .ic-passport .ps-add summary,.ic-passport .ps-action-details summary{cursor:pointer;font-size:12px;font-weight:650;color:#6545a9}
 .ic-passport .ps-add form{max-width:100%;box-sizing:border-box}
-.mp-register .mp-passport-host{min-width:0;max-width:100%;box-sizing:border-box}
 @media(max-width:620px){.ic-passport .ps-five{gap:4px}.ic-passport .ps-five .ps-gate-card{padding:6px 4px}.ic-passport .ps-five .ps-gate-card small,.ic-passport .ps-five .ps-gate-card strong{font-size:10px}.ic-passport .ps-evidence-copy{flex-basis:100%}.ic-passport .ps-review-buttons{width:100%}}
 }
