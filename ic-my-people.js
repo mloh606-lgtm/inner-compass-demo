@@ -43,7 +43,7 @@ function model(p,sources={},now=Date.now()){
  for(const a of arr(ps?.actions).filter(same).filter(a=>active(a.status)))actions.push({id:a.id,kind:'passport',code:'ACT',title:a.title,status:a.status,due:a.due_date,source:'IDEAS Passport',owner:a.owner_label||a.owner_role});
  for(const r of mr.filter(r=>['development','contribution','progression'].includes(r.domain)&&active(r.status)))actions.push({id:r.id,kind:'management',code:({development:'DEV',contribution:'PRJ',progression:'REV'})[r.domain],title:r.title,status:r.status,due:r.review_date,source:'Talent evidence',owner:r.owner,domain:r.domain});
  for(const [i,a] of interventions.entries())if(active(a.status))actions.push({id:'demo-'+i,kind:'portfolio',code:({training:'TRN',coaching:'COA','project / assignment':'PRJ'})[norm(a.type)]||'ACT',title:a.title,status:a.status,source:'Illustrative portfolio',due:a.date||null});
- const appraisals=arr(d?.appraisals).filter(x=>typeof x.rating==='number'&&Number.isFinite(x.rating)&&Number.isFinite(x.scale)&&x.scale>0&&x.rating>=0&&x.rating<=x.scale&&x.period).sort(byDate);
+ const appraisals=arr(d?.appraisals).concat(arr(c.appraisals)).filter(x=>typeof x.rating==='number'&&Number.isFinite(x.rating)&&Number.isFinite(x.scale)&&x.scale>0&&x.rating>=0&&x.rating<=x.scale&&x.period).sort(byDate);
  const age=months(d?.birth_date||c.birth_date,now);
  const profile=arr(m?.people).find(x=>x.id===p.id);
  actions.sort((a,b)=>actionRank(a,now)-actionRank(b,now)||String(a.due||'9999').localeCompare(String(b.due||'9999')));
@@ -100,7 +100,7 @@ function render(host,people,sources={},opts={}){
  const parent=host.closest('main')||host;
  function persist(){st.scroll=parent.scrollTop;st.registerPage=st.page;st.registerLeft=body.scrollLeft}
  function openCard(r){if(opts.openPortrait&&r.portrait)opts.openPortrait(r.p)}
- function open(r,t=0,idx=null,showCard=true){if(!selected)persist();selected=r.id;tab=t;selectedAction=idx;draw();parent.scrollTop=0;if(t===0&&showCard)openCard(r)}
+ function open(r,t=0,idx=null,showCard=true){if(!selected)persist();if(selected!==r.id)st.notice='';selected=r.id;tab=t;selectedAction=idx;draw();parent.scrollTop=0;if(t===0&&showCard)openCard(r)}
  function back(){const last=selected;st.notice='';selected=null;tab=0;st.page=st.registerPage||st.page;draw();body.scrollLeft=st.registerLeft||0;parent.scrollTop=st.scroll;const target=[...body.querySelectorAll('[data-mp-person]')].find(b=>b.dataset.mpPerson===last);target?.focus({preventScroll:true})}
  function go(r,hash,focusKind,assignmentId){if(!live())return;st.returnRecord={id:r.id,tab};if(focusKind)setFocus(org,r.id,r.ref,assignmentId);location.hash=hash}
  function listHeader(){
