@@ -53,7 +53,10 @@ begin
  end if;
  perform inner_compass.r03_management(p_org,'read','{}'::jsonb);
  if p_action='read' then
-  return jsonb_build_object('org_id',p_org,'events',(select coalesce(jsonb_agg(to_jsonb(e) order by e.start_at,e.id),'[]'::jsonb) from inner_compass.calendar_events e where e.org_id=p_org));
+  return jsonb_build_object('org_id',p_org,'events',(select coalesce(jsonb_agg(to_jsonb(e) order by e.start_at,e.id),'[]'::jsonb) from inner_compass.calendar_events e where e.org_id=p_org),
+   'history',(select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'org_id',a.org_id,'event_id',a.details->>'event_id','action',replace(a.event_type,'r14_calendar_',''),'status',a.details->>'status','occurred_at',a.occurred_at) order by a.occurred_at,a.id),'[]'::jsonb)
+   from inner_compass.audit_events a join inner_compass.calendar_events e on e.org_id=a.org_id and e.id::text=a.details->>'event_id'
+   where a.org_id=p_org and a.event_type in ('r14_calendar_create','r14_calendar_update','r14_calendar_complete','r14_calendar_cancel')));
  end if;
  if p_action is null or p_action not in ('create','update','cancel','complete') or jsonb_typeof(p_payload) is distinct from 'object' then raise exception 'Unsupported calendar operation'; end if;
  v_id:=(p_payload->>'id')::uuid;
