@@ -42,7 +42,28 @@ window.ICWorkspace=(()=>{
   const m=get(0),p=get(1),b=get(2),d=get(3);
   return {management:m?.organisation?.id===id&&Array.isArray(m.evidence)?m:null,passport:Array.isArray(p?.people)&&Array.isArray(p?.actions)?p:null,bank:b?.organisation?.id===id&&Array.isArray(b.assignments)?b:null,distinctions:Array.isArray(d)?d.filter(x=>x.org_id===id):null};
  }
- return {init,rpc,curriculum,passport,campaigns,submitRelationshipEvidence,myPeopleSources,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ // R14.1: scoped read-only source loader; downstream projections never grant access.
+ async function activitySources(){
+  if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');
+  const id=org.id,assertScope=()=>{if(org?.id!==id||!org.roles.includes('hr_admin'))throw Error('Organisation changed')};
+  const [base,cycles]=await Promise.allSettled([myPeopleSources(),campaigns('read')]);assertScope();
+  const sources=base.status==='fulfilled'?base.value:{management:null,passport:null,bank:null,distinctions:null};
+  const result=cycles.status==='fulfilled'&&cycles.value?.org_id===id&&Array.isArray(cycles.value.campaigns)?cycles.value:null;
+  const campaignDetails=[];
+  if(result){
+   const needed=result.campaigns.filter(c=>c?.id&&(!c.org_id||c.org_id===id)&&(c.stage==='open'||Number(c.decided||0)>0||Number(c.actions_open||0)>0));
+   for(let i=0;i<needed.length;i+=4){
+    assertScope();
+    const batch=await Promise.allSettled(needed.slice(i,i+4).map(async c=>{
+     const d=await campaigns('detail',{campaign_id:c.id});
+     if(d?.org_id!==id||d.campaign_id!==c.id||!Array.isArray(d.members))throw Error('Campaign response mismatch');return d;
+    }));
+    assertScope();for(const b of batch)if(b.status==='fulfilled')campaignDetails.push(b.value);
+   }
+  }
+  assertScope();return {org:id,sources,campaigns:result,campaignDetails};
+ }
+ return {init,rpc,curriculum,passport,campaigns,submitRelationshipEvidence,myPeopleSources,activitySources,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
 
 
