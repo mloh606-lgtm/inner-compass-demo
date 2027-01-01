@@ -13,10 +13,16 @@ assert.equal(plan.length,60);assert.equal(ids.size,116);assert.equal(ICDiscovery
 for(const x of sim.evidence)if(ids.has(x.id))x.validation_state='validated';
 const rows=ICDiscovery.rows(sim),counts=Array.from({length:6},(_,i)=>rows.filter(r=>ICDiscovery.currentGate(r.evaluation)===i+1).length);
 assert.deepEqual(counts,[8,12,22,15,3,0]);assert(d.evidence.every(x=>x.validation_state==='pending'));
-for(const r of rows)assert.deepEqual(ICMyPeople.model(r.p,{passport:sim}).stages,ICDiscovery.stageStates(r.evaluation));
+for(const r of rows)assert.deepEqual(ICMyPeople.model(r.p,{passport:sim}).stages,ICMyPeople.model(r.p,{passport:d}).stages);
+assert.deepEqual([0,1,2,3,4].map(ICMyPeople.ideaTab),[1,3,0,4,2]);
+const native={id:'u',employee_ref:'X',name:'X',career:{},assignments:[{id:'apx',status:'completed',source:'native',version:'1'}]};
+const sources={management:{evidence:['development','contribution'].map((domain,i)=>({id:'native-'+i,person_id:'u',domain,status:'completed',validation_state:'validated',observed_at:'2026-12-01'}))}};
+assert.deepEqual(ICMyPeople.model(native,sources,Date.parse(asOf)).stages,[true,true,true,true,true]);
+sources.management.evidence[0].validation_state='pending';
+assert.deepEqual(ICMyPeople.model(native,sources,Date.parse(asOf)).stages,[true,false,true,true,true]);
 const r=rows.find(x=>ICDiscovery.currentGate(x.evaluation)===5);
 sim.evidence.push({org_id,pathway_id,version,id:'test-management-only',person_id:r.p.id,requirement_id:requirements[8].id,source_kind:'manual',validation_state:'validated',observed_at:asOf});
 assert.equal(ICDiscovery.currentGate(ICDiscovery.rows(sim).find(x=>x.p.id===r.p.id).evaluation),6);
 const dup=structuredClone(d);dup.assignments.push(dup.assignments[0]);assert.equal(ICDiscovery.currentGate(ICDiscovery.rows(dup)[0].evaluation),null);
 const other=structuredClone(d);other.pathways[0].org_id='other';assert.equal(ICDiscovery.transportPlan(other).length,0);
-console.log('R15.30: generated 60-person progression, 116 decisions, aligned register, completion and conflict checks passed.');
+console.log('R15.30: generated 60-person progression, 116 decisions, independent source-based register, completion and conflict checks passed.');
