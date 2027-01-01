@@ -1,7 +1,7 @@
 /* R15.30 regression: isolated generated fixture, no employee data or remote writes. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..');global.window=global;
-const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary'));assert(!ui.includes('mp-detail-tile'));assert(ui.includes('id="mp-actions-register"'));assert(ui.includes('html=register+overview'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
+const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary'));assert(!ui.includes('mp-detail-tile'));assert(ui.includes('id="mp-actions-register"'));assert(ui.includes('html=timelineSection+register+overview'));assert(ui.includes('mp-stew-action-stack'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-discovery.js'),'utf8'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8'));
 const org_id='10000000-0000-4000-8000-000000000001',pathway_id='75000000-0000-4000-8000-000000000001',version=1,asOf='2027-01-02T00:00:00Z';
@@ -33,12 +33,20 @@ sources.distinctions=[];
 crmEvidence.push({id:'i',person_id:'u',domain:'progression',track_ref:'trm:talent:fixture',status:'completed',validation_state:'validated',observed_at:'2026-12-01'});
 assert.deepEqual(stages(),[true,true,false,false,false]);
 // Every outstanding action must have a corresponding editable/reviewable intervention row.
-const actionPerson={id:'action-fixture',name:'Action fixture',employee_ref:'AF',career:{synthetic:true,portrait_demo:{synthetic:true,interventions:[{type:'Project / assignment',title:'Portfolio',status:'in_progress'}]}},assignments:Array.from({length:9},(_,i)=>({id:'assignment-'+i,product:'APX',status:'assigned',due_date:'2027-01-05'}))};
+const actionPerson={id:'action-fixture',name:'Action fixture',employee_ref:'AF',career:{synthetic:true,portrait_demo:{synthetic:true,interventions:[{type:'Project / assignment',title:'Portfolio',status:'in_progress'}]}},assignments:Array.from({length:9},(_,i)=>({id:'assignment-'+i,product:i===0?'B.O.R.N.':'APX',status:'assigned',due_date:'2027-01-05'}))};
 const actionSources={management:{evidence:[{person_id:actionPerson.id,id:'development',domain:'development',status:'open',validation_state:'validated',observed_at:'2026-12-01'}]},passport:{actions:[{person_id:actionPerson.id,id:'followup',title:'Follow-up',status:'open',due_date:'2027-01-03'}]}};
 const actionModel=ICMyPeople.model(actionPerson,actionSources,Date.parse(asOf));
 const actionRecords=ICMyPeople.interventionRecords(actionModel,actionSources,org_id,Date.parse(asOf));
 assert.equal(actionModel.actions.length,12);
 assert.deepEqual(actionRecords.filter(x=>x.index>=0).map(x=>x.index).sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i));
+// Tile and action-search targets use the source record identity, not target labels.
+assert.deepEqual(ICMyPeople.actionRecordTarget(actionModel,actionModel.actions.find(a=>a.id==='assignment-0'),actionSources),{tab:1,key:'assignment-0'});
+assert.deepEqual(ICMyPeople.actionRecordTarget(actionModel,actionModel.actions.find(a=>a.id==='demo-0'),actionSources),{tab:4,key:'demo-0'});
+assert.deepEqual(ICMyPeople.actionRecordTarget(actionModel,actionModel.actions.find(a=>a.id==='followup'),actionSources),{tab:3,key:'followup'});
+assert.equal(ICMyPeople.actionMatches({code:'BRN',title:'B.O.R.N.'},'BRN'),true);
+assert.equal(ICMyPeople.actionMatches({code:'BRN',title:'B.O.R.N.'},'born'),true);
+assert.deepEqual(ICMyPeople.filtered([actionModel],{q:'APX'}),[actionModel]);assert.deepEqual(ICMyPeople.filtered([actionModel],{q:'BRN'}),[actionModel]);assert.equal(actionModel.actions.find(a=>a.id==='assignment-0').code,'BRN');
+assert(ui.includes('data-mp-search-action'));assert(ui.includes('data-assessment-key'));assert(ui.includes('data-mp-record-action'));
 const r=rows.find(x=>ICDiscovery.currentGate(x.evaluation)===5);
 sim.evidence.push({org_id,pathway_id,version,id:'test-management-only',person_id:r.p.id,requirement_id:requirements[8].id,source_kind:'manual',validation_state:'validated',observed_at:asOf});
 assert.equal(ICDiscovery.currentGate(ICDiscovery.rows(sim).find(x=>x.p.id===r.p.id).evaluation),6);
