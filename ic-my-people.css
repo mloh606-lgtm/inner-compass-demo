@@ -342,3 +342,11 @@ button.ic-org-person:hover{background:#e7efea}
 .mp-register:has(.mp-controls) .mp-secondary .mp-actions{grid-column:1/5}
 .mp-register:has(.mp-controls) .mp-secondary .mp-distinction{grid-column:5/9;justify-content:flex-start}
 .mp-register:has(.mp-controls) .mp-secondary .mp-record-buttons{grid-column:9/11;justify-content:flex-end}
+
+/* R15.14: stable pagination and stage filter toolbar. */
+.mp-register:has(.mp-controls) .mp-pagebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mp-register .mp-pagebar #mp-count{flex:0 0 150px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp-register .mp-pagebar label{margin-left:0;flex:0 0 auto;white-space:nowrap}
+.mp-register .mp-pagebar #mp-pages{flex:0 0 165px;align-items:center;flex-wrap:nowrap}
+.mp-register:has(.mp-controls) .mp-pagebar .mp-ideas{flex:1 1 360px;justify-content:flex-end;gap:4px}
+.mp-register .mp-pagebar .mp-ideas details{margin-left:4px}
