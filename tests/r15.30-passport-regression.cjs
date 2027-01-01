@@ -1,7 +1,7 @@
 /* R15.30 regression: isolated generated fixture, no employee data or remote writes. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..');global.window=global;
-const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary"><b>IDEAS Stage'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
+const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary'));assert(!ui.includes('mp-detail-tile'));assert(ui.includes('id="mp-actions-register"'));assert(ui.includes('html=register+overview'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-discovery.js'),'utf8'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8'));
 const org_id='10000000-0000-4000-8000-000000000001',pathway_id='75000000-0000-4000-8000-000000000001',version=1,asOf='2027-01-02T00:00:00Z';
@@ -32,6 +32,13 @@ assert.deepEqual(stages(),[true,true,false,false,false]);
 sources.distinctions=[];
 crmEvidence.push({id:'i',person_id:'u',domain:'progression',track_ref:'trm:talent:fixture',status:'completed',validation_state:'validated',observed_at:'2026-12-01'});
 assert.deepEqual(stages(),[true,true,false,false,false]);
+// Every outstanding action must have a corresponding editable/reviewable intervention row.
+const actionPerson={id:'action-fixture',name:'Action fixture',employee_ref:'AF',career:{synthetic:true,portrait_demo:{synthetic:true,interventions:[{type:'Project / assignment',title:'Portfolio',status:'in_progress'}]}},assignments:Array.from({length:9},(_,i)=>({id:'assignment-'+i,product:'APX',status:'assigned',due_date:'2027-01-05'}))};
+const actionSources={management:{evidence:[{person_id:actionPerson.id,id:'development',domain:'development',status:'open',validation_state:'validated',observed_at:'2026-12-01'}]},passport:{actions:[{person_id:actionPerson.id,id:'followup',title:'Follow-up',status:'open',due_date:'2027-01-03'}]}};
+const actionModel=ICMyPeople.model(actionPerson,actionSources,Date.parse(asOf));
+const actionRecords=ICMyPeople.interventionRecords(actionModel,actionSources,org_id,Date.parse(asOf));
+assert.equal(actionModel.actions.length,12);
+assert.deepEqual(actionRecords.filter(x=>x.index>=0).map(x=>x.index).sort((a,b)=>a-b),Array.from({length:12},(_,i)=>i));
 const r=rows.find(x=>ICDiscovery.currentGate(x.evaluation)===5);
 sim.evidence.push({org_id,pathway_id,version,id:'test-management-only',person_id:r.p.id,requirement_id:requirements[8].id,source_kind:'manual',validation_state:'validated',observed_at:asOf});
 assert.equal(ICDiscovery.currentGate(ICDiscovery.rows(sim).find(x=>x.p.id===r.p.id).evaluation),6);
