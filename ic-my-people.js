@@ -65,7 +65,7 @@ function takeFocus(org){const f=focus;focus=null;return f?.org===org?f:null}
 const registerStates=new Map();
 let recordFocus=null;
 function focusRecord(org,personId,tab,recordId,returnTo='#candidates/actions'){recordFocus={org,personId,tab,recordId,returnTo:['#calendar','#candidates/history','#reports/organisation-chart'].includes(returnTo)?returnTo:'#candidates/actions'}}
-const tabs=['Talent Card','Identity','Career','Relationship','Portfolio','IDEAS Passport'];
+const tabs=['Talent Card','Identity','Career','Development','Portfolio','IDEAS Passport'];
 const missing='Not recorded';
 function recordData(r,sources){
  const p=r.p,c=p.career||{},profile=arr(sources.management?.people).find(x=>x.id===p.id)||{},d=c.synthetic===true&&c.portrait_demo?.synthetic===true?c.portrait_demo:null;
@@ -287,7 +287,7 @@ function render(host,people,sources={},opts={}){
  else if('clearSelection'in d){st.checked.clear();drawList(false)}else if('createGroup'in d){const name=promptName('Name this group');if(name&&!st.groups.has(name)){st.groups.set(name,new Set(st.checked));st.checked.clear();st.group=name;reset()}}else if('removeGroup'in d){for(const id of st.checked)st.groups.get(st.group)?.delete(id);st.checked.clear();reset()}else if('saveView'in d){const name=promptName('Name this view');if(name){st.views.set(name,{f:{...f},group:st.group,size:st.size,sort:st.sort,desc:st.desc});drawList();q('#mp-views').value=name}}
  });
  const requested=recordFocus;recordFocus=null;
- if(requested?.org===org&&ids.has(requested.personId)){selected=requested.personId;tab=Math.max(0,tabs.indexOf(requested.tab));fromCentre=true;returnTo=requested.returnTo;st.returnFromCentre=returnTo;st.notice='';st.returnRecord=null;const target=rows.find(x=>x.id===selected);const actionIndex=target.actions.findIndex(a=>a.id===requested.recordId);selectedAction=actionIndex<0?null:actionIndex;}
+ if(requested?.org===org&&ids.has(requested.personId)){selected=requested.personId;tab=Math.max(0,tabs.indexOf(requested.tab==='Relationship'?'Development':requested.tab));fromCentre=true;returnTo=requested.returnTo;st.returnFromCentre=returnTo;st.notice='';st.returnRecord=null;const target=rows.find(x=>x.id===selected);const actionIndex=target.actions.findIndex(a=>a.id===requested.recordId);selectedAction=actionIndex<0?null:actionIndex;}
  else if(st.returnRecord&&ids.has(st.returnRecord.id)){selected=st.returnRecord.id;tab=st.returnRecord.tab;fromCentre=!!st.returnFromCentre;returnTo=['#calendar','#candidates/history','#reports/organisation-chart'].includes(st.returnFromCentre)?st.returnFromCentre:'#candidates/actions';st.returnRecord=null;}
  draw();parent.scrollTop=selected?0:st.scroll;if(requested?.org===org&&selectedAction!==null&&tab===3)fold.querySelector('.mp-active-action')?.scrollIntoView({block:'nearest'});
 }
