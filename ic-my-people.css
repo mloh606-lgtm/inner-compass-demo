@@ -103,3 +103,59 @@ body.ic-one .shell>main>#view .mp-register .mp-header>div:first-child {flex:1 1 
 }
 .mp-register .mp-passport-host{grid-column:1/-1}
 .mp-register .mp-passport-host .ic-passport{max-width:none}
+
+/* R12.2 — compact register; action desk has a live left/right newspaper fold. */
+.mp-register .mp-header{position:relative}
+.mp-register .mp-header [data-ic-guide]{position:absolute;top:8px;right:12px;width:auto;min-width:0;margin:0!important}
+.mp-register .mp-title{padding-right:52px}
+.mp-register .mp-title .mp-prevnext{margin-right:4px}
+.mp-register .mp-row{grid-template-columns:20px minmax(115px,1.5fr) minmax(90px,1fr) minmax(27px,.35fr) repeat(3,minmax(42px,.5fr)) minmax(59px,.65fr) minmax(104px,1fr) minmax(46px,.55fr) minmax(246px,1.9fr) minmax(95px,.9fr);gap:4px;padding:5px 7px;min-height:44px}
+.mp-register .mp-column-head{min-height:30px}
+.mp-register .mp-tiles{display:flex;flex-wrap:nowrap;gap:3px;justify-content:flex-start;align-items:center}
+.mp-register .mp-overflow{padding:2px;min-width:18px}
+.mp-register .mp-record-buttons{display:flex;flex-wrap:wrap;gap:2px}
+.mp-register .mp-record-buttons button{padding:3px 5px}
+.mp-register .mp-tabs{border-bottom:1px solid var(--mp-gold);gap:2px}
+.mp-register .mp-tabs button{padding:6px 11px}
+.mp-record-summary{display:flex;flex:1 0 100%;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--mp-green)}
+.mp-summary-count{margin-left:auto;color:#526b63}
+.mp-register .mp-fold{padding:0;border:0;background:transparent}
+.mp-register .mp-detail-grid{gap:10px}
+.mp-register .mp-detail-grid section{padding:12px;margin:0}
+.mp-register .mp-detail-grid .mp-workdesk,.mp-register .mp-detail-grid .mp-timeline{min-width:0;align-self:start}
+.mp-desk-toolbar{display:flex;gap:6px;margin:0 0 8px}
+.mp-desk-toolbar button:first-child{background:#23615d;color:white;border-color:#23615d}
+.mp-owner{font-size:11px;color:#65716e;margin:6px 0}
+.mp-workline{display:flex;align-items:center;gap:4px;padding:4px 0;border-top:1px solid #e6e8e1}
+.mp-register .mp-workline .mp-queue-item{margin:0;border:0;padding:4px;text-align:left;flex:1;min-width:0}
+.mp-register .mp-workline .mp-action-link{white-space:normal;font-size:11px;max-width:138px;flex:0 0 auto;border-color:#c9b27a;color:#123d42;background:#f8f3e6}
+.mp-register .mp-active-action{background:#f3ecd8;border-left:2px solid var(--mp-gold)}
+.mp-register .mp-timeline .mp-detail-line{padding:8px 0}
+.mp-register .mp-quick{border:1px solid #c9b27a;border-radius:9px;padding:20px;width:min(560px,92vw);max-height:90vh;overflow:auto;color:#123d42;background:#fff}
+.mp-register .mp-quick::backdrop{background:#102f3b70}
+.mp-quick-head{display:flex;justify-content:space-between;align-items:center}
+.mp-quick h2{margin:0}
+.mp-quick label{display:grid;gap:4px;margin:9px 0;font-size:12px}
+.mp-quick :is(input,select,textarea){width:100%;border:1px solid #c5d0c8;border-radius:5px;padding:8px;font:inherit}
+.mp-quick-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mp-quick-note{font-size:11px;color:#65716e}
+.mp-quick-message{font-size:12px;color:#123d42}
+@container (min-width:1060px){
+ .mp-register .mp-column-head>div:nth-last-child(-n+2){display:block}
+ .mp-register .mp-row .mp-actions,.mp-register .mp-row .mp-record-buttons{grid-column:auto}
+}
+@container (max-width:1059px){
+ .mp-register .mp-row{grid-template-columns:20px minmax(95px,1.5fr) minmax(70px,1fr) repeat(4,minmax(30px,.4fr)) minmax(52px,.7fr) minmax(100px,1fr) minmax(46px,.6fr)}
+ .mp-register .mp-actions{grid-column:2/9;display:flex;gap:6px;padding:0;border:0}
+ .mp-register .mp-record-buttons{grid-column:9/11;justify-content:flex-end}
+ .mp-register .mp-column-head>div:nth-last-child(-n+2){display:none}
+}
+@container (max-width:760px){
+ .mp-register .mp-row{grid-template-columns:20px repeat(4,minmax(0,1fr));padding:8px}
+ .mp-register .mp-actions,.mp-register .mp-record-buttons{grid-column:2/6}
+ .mp-register .mp-record-buttons{justify-content:flex-start}
+ .mp-register .mp-detail-grid{grid-template-columns:1fr}
+ .mp-register .mp-tiles{flex-wrap:wrap}
+ .mp-register .mp-title{padding-right:40px}
+ .mp-summary-count{margin-left:0}
+}
