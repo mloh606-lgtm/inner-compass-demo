@@ -34,7 +34,7 @@ function project(model,{people=[],sources={},campaigns=null,campaignDetails=[],a
  }
  if(Array.isArray(sources.distinctions))for(const r of sources.distinctions){
   if(!validPerson(r)||r.org_id!==org||!Object.hasOwn(names,r.code))continue;
-  const fields={title:names[r.code],category:'distinction',personId:r.person_id,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Relationship'}};
+  const fields={title:names[r.code],category:'distinction',personId:r.person_id,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Portfolio'}};
   add('recognition_nominated',r.id,{...fields,status:'pending',at:r.nominated_at,dateMeaning:'Nomination date'});
   if(['approved','rejected','revoked'].includes(r.state))add('recognition_decided',r.id,{...fields,status:r.state==='revoked'?'approved':r.state,at:r.decided_at,dateMeaning:'Decision date'});
   if(r.state==='revoked')add('recognition_revoked',r.id,{...fields,status:'revoked',at:r.revoked_at,dateMeaning:'Revocation date'});
