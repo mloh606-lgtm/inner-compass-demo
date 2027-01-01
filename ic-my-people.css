@@ -159,3 +159,21 @@ body.ic-one .shell>main>#view .mp-register .mp-header>div:first-child {flex:1 1 
  .mp-register .mp-title{padding-right:40px}
  .mp-summary-count{margin-left:0}
 }
+
+/* R12.3 — register density only; excludes the Talent Card and record detail. */
+body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:5px 8px!important;gap:3px!important;margin-bottom:4px!important}
+.mp-register:has(.mp-controls) .mp-title p{display:none}
+.mp-register:has(.mp-controls) .mp-title h1{font-size:17px!important;line-height:1.1!important}
+.mp-register:has(.mp-controls) .mp-controls{padding-top:3px;gap:4px}
+.mp-register:has(.mp-controls) :is(input,select){margin:0;line-height:1.2;padding:3px 5px}
+.mp-register:has(.mp-controls) button:not(.mp-tile){padding:3px 5px;line-height:1.15}
+.mp-register:has(.mp-controls) .mp-ideas{gap:3px}
+.mp-register:has(.mp-controls) .mp-alpha{gap:2px}
+.mp-register:has(.mp-controls) .mp-alpha button{padding:2px 1px;min-height:22px}
+.mp-register:has(.mp-controls) .mp-pagebar{gap:3px}
+.mp-register:has(.mp-controls) .mp-row{padding:3px 6px;gap:3px;min-height:32px}
+.mp-register:has(.mp-controls) .mp-column-head{min-height:25px}
+.mp-register:has(.mp-controls) .mp-actions:before{content:none}
+.mp-register:has(.mp-controls) .mp-record-buttons button{padding:2px 4px}
+.mp-register:has(.mp-controls) .mp-circles{margin-top:0}
+@container (min-width:1250px){.mp-register:has(.mp-controls) .mp-ideas{flex:0 1 auto}.mp-register:has(.mp-controls) .mp-alpha{flex:1 1 550px}}
