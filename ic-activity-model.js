@@ -74,8 +74,8 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
  }
  if(Array.isArray(sources.distinctions)){
   coverage.distinctions='available';for(const r of sources.distinctions){if(!personOK(r)||r.org_id!==org){coverage.distinctions='partial';continue}if(!Object.hasOwn(names,r.code))continue;
-   if(r.state==='pending')add('distinction_review',r.id,'distinction',{title:'Review nomination: '+names[r.code],status:'awaiting_review',personId:r.person_id,observed:r.nominated_at,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Relationship'}});
-   if(r.state==='approved'&&date(r.review_date))add('distinction',r.id,'distinction',{title:'Review distinction: '+names[r.code],status:'open',personId:r.person_id,due:r.review_date,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Relationship'}});
+   if(r.state==='pending')add('distinction_review',r.id,'distinction',{title:'Review nomination: '+names[r.code],status:'awaiting_review',personId:r.person_id,observed:r.nominated_at,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Portfolio'}});
+   if(r.state==='approved'&&date(r.review_date))add('distinction',r.id,'distinction',{title:'Review distinction: '+names[r.code],status:'open',personId:r.person_id,due:r.review_date,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Portfolio'}});
   }
  }
  if(campaigns?.org_id===org&&Array.isArray(campaigns.campaigns)){
