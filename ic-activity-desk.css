@@ -43,3 +43,16 @@ body.ic-one .shell>main>#view .ac-desk .ac-head{display:flex;flex-wrap:wrap;gap:
 @media(max-width:900px){.ac-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:550px){.ac-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-title h1{font-size:18px}}
 .mp-register .ac-people-nav{display:flex;flex:1 0 100%;gap:4px;margin:0;border-bottom:1px solid #d6b36a}
+/* R14.6: operational history and two-panel intelligence. */
+.ah-desk .ah-coverage{flex:1 0 100%;font-size:11px;color:#52665e}
+.ah-coverage p{margin:4px 0!important;overflow-wrap:anywhere}
+.ah-tools{margin:4px 0}
+.ah-table th:first-child{width:110px}.ah-table td{padding:5px 7px}
+.ah-fold{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.ah-fold section{min-width:0;border:1px solid var(--ac-line);padding:10px;margin:0;border-top:3px solid var(--ac-gold)}
+.ah-fold h2{font-size:15px;margin:0 0 8px}
+.ah-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.ah-metrics> *{display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0;border:1px solid var(--ac-line);border-radius:4px;background:#f8faf7!important;padding:8px!important;color:var(--ac-green);font-size:11px;text-decoration:none}
+.ah-metrics strong{font-size:23px;font-variant-numeric:tabular-nums}.ah-metrics small{font-size:10px;color:#52665e}
+.ah-summary{width:100%;border-collapse:collapse;font-size:12px}.ah-summary th,.ah-summary td{padding:6px;border-bottom:1px solid var(--ac-line);text-align:right}.ah-summary th:first-child,.ah-summary td:first-child{text-align:left}.ah-summary th{background:var(--ac-mid);color:white}.ah-summary button{border:0;padding:0;text-align:left}
+@media(max-width:720px){.ah-fold{grid-template-columns:1fr}}
