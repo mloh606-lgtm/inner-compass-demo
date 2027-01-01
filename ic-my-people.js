@@ -9,8 +9,8 @@ function recognition(p,records,org){
  return records.filter(x=>x&&x.person_id===p.id&&(!org||x.org_id===org)&&Object.hasOwn(distinctionLabels,x.code));
 }
 function awarded(records){return Object.keys(distinctionLabels).filter(code=>arr(records).some(x=>x.code===code&&x.state==='approved'))}
-const labels=['Identify','Develop','Explore','Apply','Story'];
-const explanations=['Induction or entry qualification confirmed','At least one completed course','At least one live work assignment','Validated evidence of applied capability','At least three of the first four confirmed'];
+const labels=['Identify','Profile','Assess','Triangulate','Validate'];
+const explanations=['Identity evidence verified','Career profile verified','Approved mandatory assessment evidence verified','Independent contribution and observation evidence verified','Accountable management review verified'];
 const code=s=>({apx:'APX',born:'BRN',vorse:'VOR',leadersignature:'LS',pipo360:'360'}[norm(s).replace(/[^a-z0-9]/g,'')]||String(s||'ACT').replace(/[^a-z0-9]/gi,'').slice(0,3).toUpperCase()||'ACT');
 const validDate=(v,now)=>!!v&&Number.isFinite(Date.parse(v))&&Date.parse(v)<=now;
 function months(v,now){if(!validDate(v,now))return null;const a=new Date(v),b=new Date(now);return (b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()-(b.getDate()<a.getDate()?1:0)}
@@ -25,20 +25,13 @@ function model(p,sources={},now=Date.now()){
  const m=sources.management,ps=sources.passport,bank=sources.bank;
  const same=x=>x.person_id===p.id;
  const mr=latest(arr(m?.evidence).filter(x=>same(x)&&x.validation_state==='validated'&&validDate(x.observed_at,now)));
- const pr=arr(ps?.requirements), pe=arr(ps?.evidence).filter(x=>same(x)&&x.validation_state==='validated'&&validDate(x.observed_at,now));
- const verified=(kind)=>pe.some(x=>{const r=pr.find(r=>r.id===x.requirement_id&&r.pathway_id===x.pathway_id&&r.version===x.version&&r.org_id===x.org_id);return r&&(!r.validity_days||now-Date.parse(x.observed_at)<=r.validity_days*86400000)&&kind(r,x)});
- const reqText=r=>[r.evidence_type,r.instrument_ref,r.curriculum_ref].map(norm).join(' ');
- const induction=verified(r=>/\b(induction|entry[ _-]?(exam|assessment|qualification))\b/.test(reqText(r)));
- const trained=interventions.some(a=>norm(a.type)==='training'&&completed(a.status))||mr.some(r=>r.domain==='development'&&/^r05:[^:]+:training:[^:]+$/.test(r.track_ref)&&completed(r.status))||verified(r=>/\b(course|training)\b/.test(reqText(r)));
- const live=interventions.some(a=>norm(a.type)==='project / assignment'&&norm(a.status)==='in progress')||mr.some(r=>r.domain==='contribution'&&r.status==='in_progress');
- const applied=verified(r=>r.evidence_type==='contribution')||mr.some(r=>r.domain==='contribution'&&completed(r.status)&&typeof r.outcome==='string'&&r.outcome.trim().length>0);
- // Missing induction/application records do not establish a negative. Known demo portfolio allows negative D/E only for that portfolio.
- const stages=[tri(induction,false),tri(trained,!!d&&Array.isArray(d.interventions)&&Array.isArray(m?.evidence)),tri(live,!!d&&Array.isArray(d.interventions)&&Array.isArray(m?.evidence)),tri(applied,false)];
- stages.push(story(stages));
+ // Use the approved Passport pathway and the same evaluator as Discovery Intelligence.
+ const activePathways=arr(ps?.assignments).filter(a=>a.person_id===p.id).map(a=>arr(ps?.pathways).find(x=>x.org_id===a.org_id&&x.id===a.pathway_id&&x.version===a.version&&x.status==='approved')).filter(Boolean);
+ const evaluation=root.ICDiscovery&&ps?.asOf&&activePathways.length===1?root.ICDiscovery.evaluate({pathway:activePathways[0],personId:p.id,requirements:arr(ps.requirements),evidence:arr(ps.evidence),asOf:ps.asOf}):null;
+ const stages=root.ICDiscovery?.stageStates(evaluation)||labels.map(()=>null);
  const byId=new Map();for(const a of arr(p.assignments)){if(a.id)byId.set(a.id,{id:a.id,product:a.product,status:a.status,source:a.source,version:a.version,due:a.due_date,owner:a.owner_label||a.owner||a.assigned_to_label,legacy:true})}
  for(const a of arr(bank?.assignments).filter(same)){const id=a.assignment_id;if(!id)continue;const prev=byId.get(id);byId.set(id,{...prev,id,product:bank.products?.find(x=>x.id===a.product_id)?.name||prev?.product||a.product_id,status:a.status,source:a.result?.source||prev?.source,version:a.result?.version||prev?.version,due:a.due_date,owner:a.owner_label||a.owner||a.assigned_to_label||prev?.owner,bank:true})}
  const assessments=[...byId.values()].filter(a=>a.status!=='cancelled');
- if(assessments.some(a=>a.status==='completed'&&/^(induction|entry[ _-]?(exam|assessment|qualification))$/i.test(String(a.product||'').trim()))){stages[0]=true;stages[4]=story(stages.slice(0,4))}
  const actions=assessments.filter(a=>active(a.status)).map(a=>({id:a.id,kind:'assessment',code:code(a.product),title:a.product,status:a.status,due:a.due,owner:a.owner,source:'Assessment assignment',bank:a.bank}));
  for(const a of arr(ps?.actions).filter(same).filter(a=>active(a.status)))actions.push({id:a.id,kind:'passport',code:'ACT',title:a.title,status:a.status,due:a.due_date,source:'IDEAS Passport',owner:a.owner_label||a.owner_role});
  for(const r of mr.filter(r=>['development','contribution','progression','risk'].includes(r.domain)&&active(r.status)))actions.push({id:r.id,kind:'management',code:({development:'DEV',contribution:'PRJ',progression:'REV',risk:'FUP'})[r.domain],title:r.title,status:r.status,due:r.review_date,source:'Talent evidence',owner:r.owner,domain:r.domain});
@@ -232,7 +225,7 @@ function render(host,people,sources={},opts={}){
   if(tab===5)html='<section class="mp-passport-host"><div id="mp-native-passport"></div></section>';
   fold.innerHTML=(st.notice?'<p role="status" class="mp-quick-note">'+e(st.notice)+'</p>':'')+'<div class="'+(embedded?'mp-portrait-view':(tab===1||tab===2||tab===3)?'mp-detail-grid mp-identity-grid':'mp-detail-grid')+'" role="tabpanel" aria-label="'+e(tabs[tab])+'">'+html+'</div>';
   if(embedded){const target=fold.querySelector('#mp-portrait-host');try{opts.mountPortrait(r.p,target)}catch(err){target.innerHTML=empty('Talent Card could not be loaded. Return to My People and try again.')}}
-  if(tab===5){const target=fold.querySelector('#mp-native-passport');if(root.ICPassport)root.ICPassport.render(target,'hr',false,{personId:r.id,actionId:r.actions[selectedAction]?.kind==='passport'?r.actions[selectedAction].id:null,onBack:()=>{tab=3;draw()}});else target.innerHTML=btn('Open IDEAS Passport','data-mp-passport');}
+  if(tab===5){const target=fold.querySelector('#mp-native-passport');if(root.ICPassport)root.ICPassport.render(target,'hr',false,{personId:r.id,actionId:r.actions[selectedAction]?.kind==='passport'?r.actions[selectedAction].id:null,onData:fresh=>{if(!live())return;sources.passport=fresh;rows.splice(0,rows.length,...people.map(p=>model(p,sources)));const current=rows.find(x=>x.id===selected),summary=head.querySelector('.mp-record-summary');if(current&&summary){const oldCircles=summary.querySelector('.mp-circles');if(oldCircles)oldCircles.outerHTML=circles(current);const count=summary.querySelector('.mp-summary-count');if(count)count.textContent=current.actions.length+' open actions';const tiles=summary.querySelector('.mp-tiles');if(tiles)tiles.innerHTML=current.actions.slice(0,8).map((a,n)=>tile(a,'data-mp-detail-tile="'+n+'"')).join('')}}});else target.innerHTML=btn('Open IDEAS Passport','data-mp-passport');}
  }
  function openAction(r,n){const a=r.actions[n];if(!a)return;selectedAction=n;
   if(a.kind==='assessment'&&a.bank){go(r,'#assessments/organisation/pipeline',true,a.id);return}
