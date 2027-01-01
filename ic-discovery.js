@@ -1,6 +1,6 @@
 /* R07.5: evidence maturity only; not a performance rating or promotion decision. */
 window.ICDiscovery=(()=>{
- const names=['Identify','Profile','Assess','Triangulate','Validate'];
+ const names=['Identify','Develop','Explore','Apply','Story'];
  const labels={missing:'Missing',pending_validation:'Review pending',expired:'Expired',verified:'Verified'};
  function evaluate({pathway,personId,requirements=[],evidence=[],asOf}){
   if(!pathway||pathway.status!=='approved')return {visibility:null,state:'not_configured',gates:[],nextAction:'Confirm applicable approved pathway'};
@@ -23,7 +23,7 @@ window.ICDiscovery=(()=>{
   const done=n=>gates[n-1].state==='verified',complete=gates.every(g=>['verified','not_applicable'].includes(g.state));
   const visibility=!configured?null:complete&&[1,2,3,4,5].every(done)?'A':done(1)&&done(2)&&done(3)?'B':gates.some(g=>g.items.some(x=>x.state==='verified'))?'C':'D';
   const next=gates.find(g=>g.state==='open'),item=next?.items.find(x=>x.mandatory&&x.state!=='verified');
-  return {visibility,state:configured?'evaluated':'not_configured',gates,nextAction:!configured?'Complete pathway configuration':item?'Gate '+next.gate+' — '+labels[item.state]+': '+item.label:next?'Gate '+next.gate+' — corroborate independent evidence':complete?'Maintain current evidence':'Review pathway standards'};
+  return {visibility,state:configured?'evaluated':'not_configured',gates,nextAction:!configured?'Complete pathway configuration':item?next.name+' — '+labels[item.state]+': '+item.label:next?next.name+' — corroborate independent evidence':complete?'Maintain current evidence':'Review pathway standards'};
  }
  function rows(d){return d.people.map(p=>{const active=d.assignments.filter(a=>a.person_id===p.id).map(a=>d.pathways.find(x=>x.id===a.pathway_id&&x.version===a.version&&x.status==='approved')).filter(Boolean);
  const pathway=active.length===1?active[0]:null;const evaluation=evaluate({pathway,personId:p.id,requirements:d.requirements,evidence:d.evidence,asOf:d.asOf});
