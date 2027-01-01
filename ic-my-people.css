@@ -297,3 +297,15 @@ button.ic-org-person:hover{background:#e7efea}
 .ic-personality-key>div{display:flex;gap:5px;justify-content:space-between;border-bottom:1px solid #dedbd0;padding:6px 0;font-size:12px}
 .ic-personality-key p{font-size:10px;color:#65716e;margin-top:8px}
 @container(max-width:500px){.ic-personality{grid-template-columns:1fr}}
+
+/* R15.4: overdue tiles retain their exact Mahjong footprint. */
+.mp-register button.mp-tile.mp-overdue{color:#8a392c;background:#fff0eb;border-color:#cf9a8c;border-bottom-color:#a74835}
+.mp-register button.mp-tile.mp-overdue:hover{background:#f9e2da}
+.mp-register .mp-late-label{font-weight:700;color:#8a392c}
+.mp-register button.mp-overdue-link{color:#8a392c;border-color:#cf9a8c;background:#fff8f4;white-space:nowrap}
+.ic-org-subordinates,.ic-org-subordinates ul{list-style:none;margin:0;padding:0;min-width:0}
+.ic-org-subordinates{width:100%;max-width:100%;display:grid;gap:6px;position:relative;padding:4px 0 0 12px;border-left:1px solid #b99a56;text-align:left}
+.ic-org-subordinates ul{margin:5px 0 0 12px;padding-left:12px;border-left:1px solid #b99a56;display:grid;gap:5px}
+.ic-org-subordinates li{position:relative;min-width:0}
+.ic-org-subordinates li:before{content:"";position:absolute;width:12px;height:1px;background:#b99a56;left:-12px;top:22px}
+.ic-org-context-level .ic-org-subordinates .ic-org-person{max-width:none}

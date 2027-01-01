@@ -39,7 +39,14 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
  }
  for(const [id,{pid,a,bank:isBank}] of assignments){
   const product=isBank?arr(bank.products).find(p=>p.id===a.product_id)?.name||a.product_id:a.product;
-  add('assessment',id,'assessment',{title:str(product)||'Assessment assignment',status:state(a.status),personId:pid,due:a.due_date,campaignId:a.campaign_id,observed:a.completed_at||a.result?.completed_at,route:{kind:isBank?'assessment':'person',personId:pid,assignmentId:id,tab:'Identity'}});
+  add('assessment',id,'assessment',{title:str(product)||'Assessment assignment',status:state(a.status),personId:pid,due:a.due_date,owner:a.owner_label||a.owner||a.assigned_to_label,campaignId:a.campaign_id,observed:a.completed_at||a.result?.completed_at,route:{kind:isBank?'assessment':'person',personId:pid,assignmentId:id,tab:'Relationship'}});
+ }
+ for(const p of persons.values())if(p.career?.synthetic===true&&p.career.portrait_demo?.synthetic===true){
+  for(const [i,a] of arr(p.career.portrait_demo.interventions).entries()){
+   const due=date(a.due_date);if(!due)continue;
+   const category=String(a.type||'').toLowerCase()==='project / assignment'?'contribution':'development',id='demo-'+i;
+   add('portfolio',key(p.id,id),category,{title:a.title,status:state(String(a.status||'').toLowerCase().replaceAll(' ','_')),personId:p.id,due,owner:a.owner_label||a.owner,route:{kind:'person',personId:p.id,recordId:id,tab:'Relationship'}});
+  }
  }
  const m=sources.management;
  if(m?.organisation?.id===org&&Array.isArray(m.evidence)){
@@ -57,7 +64,7 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
    const track=key(r.person_id,r.domain,r.role_ref||null,r.track_ref||r.id),prev=current.get(track);
    if(!prev||Date.parse(r.observed_at)>Date.parse(prev.observed_at)||(Date.parse(r.observed_at)===Date.parse(prev.observed_at)&&r.id>prev.id))current.set(track,r);
   }
-  for(const r of current.values())add('management',r.id,r.domain,{title:r.title,status:state(r.status),personId:r.person_id,due:r.review_date,owner:r.owner,observed:r.observed_at,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:r.domain==='contribution'?'Portfolio':'Relationship'}});
+  for(const r of current.values())add('management',r.id,r.domain,{title:r.title,status:state(r.status),personId:r.person_id,due:r.review_date,owner:r.owner,observed:r.observed_at,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Relationship'}});
  }
  const p=sources.passport;
  if(p&&Array.isArray(p.people)&&Array.isArray(p.actions)&&(!p.org_id||p.org_id===org)&&(!p.organisation?.id||p.organisation.id===org)){
@@ -99,7 +106,7 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
  return {org,today,zone,coverage,activities};
 }
 function classify(a,today){if(a.status==='awaiting_review')return 'awaiting_review';if(a.status!=='open')return a.status;if(!a.due)return 'unscheduled';return a.due<today?'overdue':a.due===today?'today':'upcoming'}
-function work(model){return model.activities.filter(a=>a.task&&['open','awaiting_review'].includes(a.status)).map(a=>({...a,bucket:classify(a,model.today)}))}
+function work(model){return model.activities.filter(a=>a.task&&['open','awaiting_review'].includes(a.status)).map(a=>{const bucket=classify(a,model.today);return {...a,bucket,overdueDays:bucket==='overdue'?(Date.parse(model.today)-Date.parse(a.due))/86400000:0}})}
 // A timed appointment is only recognised from explicit timestamped records, not deadlines.
 function appointment(a,zone){const start=a.startAt,end=a.endAt,hasZone=v=>typeof v==='string'&&/(Z|[+-]\d{2}:\d{2})$/.test(v)&&Number.isFinite(Date.parse(v));if(!hasZone(start)||!hasZone(end)||Date.parse(end)<=Date.parse(start))return null;
  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
