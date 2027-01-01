@@ -1,7 +1,7 @@
 /* R15.30 regression: isolated generated fixture, no employee data or remote writes. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..');global.window=global;
-const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary'));assert(!ui.includes('mp-detail-tile'));assert(ui.includes('id="mp-actions-register"'));assert(ui.includes('html=timelineSection+register+overview;'));assert(ui.includes('html=distinctionRegister+'));assert(ui.includes('data-recognition-id'));assert.equal((ui.match(/section\('Career direction'/g)||[]).length,1);assert(ui.includes('mp-stew-action-stack'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
+const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary'));assert(!ui.includes('mp-detail-tile'));assert(ui.includes('id="mp-actions-register"'));assert(ui.includes('html=overview+timelineSection+register;'));assert(ui.includes('html=distinctionRegister+'));assert(ui.includes('data-recognition-id'));assert.equal((ui.match(/section\('Career direction'/g)||[]).length,1);assert(ui.includes('mp-stew-action-stack'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-discovery.js'),'utf8'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8'));
 const org_id='10000000-0000-4000-8000-000000000001',pathway_id='75000000-0000-4000-8000-000000000001',version=1,asOf='2027-01-02T00:00:00Z';
