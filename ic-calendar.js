@@ -32,7 +32,7 @@ const eventType={period:'Campaign period',deadline:'Deadline',appointment:'Appoi
 const states=new Map(),unique=xs=>[...new Set(xs.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 let incomingCampaign=null;
 function focusCampaign(org,campaignId){incomingCampaign={org,campaignId}}
-function render(host,model,{onOpen,onRefresh,onSave,people=[],campaigns=[]}={}){
+function render(host,model,{onOpen,onRefresh,onSave,people=[],campaigns=[],origin=null,originMissing=false}={}){
  const org=model.org,cat=root.ICActivityModel.categories,st=states.get(org)||{mode:'week',anchor:model.today,category:'',department:'',person:'',owner:'',campaign:'',kind:'',openOnly:true,selected:''};
  states.set(org,st);const request=incomingCampaign;incomingCampaign=null;const writable=!!onSave&&['available','partial'].includes(model.coverage.appointments)&&model.zone==='Asia/Kuala_Lumpur';
  const activities=model.activities,personOptions=new Map(activities.filter(a=>a.personId).map(a=>[a.personId,a.person||a.personId])),campaignOptions=new Map(activities.filter(a=>a.campaignId).map(a=>[a.campaignId,a.source==='campaign_period'?a.title:a.source==='campaign_review'?a.title.replace(/^Review: /,''):a.campaignId]));
@@ -47,7 +47,7 @@ function render(host,model,{onOpen,onRefresh,onSave,people=[],campaigns=[]}={}){
  const missing=Object.entries(model.coverage).filter(([,v])=>v==='partial'||v==='unavailable');
  q('.uc-notice').textContent=(missing.length?'Partial data: '+missing.map(([k])=>sourceNames[k]||k).join(', ')+'. ':'')+(!writable?'Timed appointment scheduling is not connected yet.':'');
  let currentEvents=[];
- const schedule=(event=null,campaignId='')=>{if(writable)root.ICCalendarScheduling.editor(panel,{event,anchor:st.anchor,people,campaigns,categories:cat,campaignId,onSave,onDone:onRefresh,live})};
+ const schedule=(event=null,campaignId='',source=null)=>{if(writable)root.ICCalendarScheduling.editor(panel,{event,anchor:st.anchor,people,campaigns,categories:cat,campaignId,origin:source,onSave,onDone:onRefresh,live})};
  const change=(event,action)=>{if(writable)root.ICCalendarScheduling.changeStatus(panel,{event,action,onSave,onDone:onRefresh,live})};
 
  const eventButton=(a,extra='')=>'<button type="button" class="uc-event uc-'+esc(a.category)+' uc-'+esc(a.kind)+'" data-uc-event="'+esc(a.id)+'" '+extra+' title="'+esc(eventType[a.kind]+': '+a.title)+'"><span>'+esc(a.kind==='appointment'?(a.startTime||'Time not recorded'):a.kind==='period'?'Period':'Due')+'</span> '+esc(a.title)+'</button>';
@@ -83,7 +83,7 @@ function render(host,model,{onOpen,onRefresh,onSave,people=[],campaigns=[]}={}){
   if('ucMode'in d){st.mode=d.ucMode;st.selected='';draw()}else if('ucStep'in d){st.anchor=navigate(st.mode,st.anchor,Number(d.ucStep));st.selected='';draw()}else if('ucToday'in d){st.anchor=model.today;st.selected='';draw()}else if('ucDay'in d){st.anchor=d.ucDay;st.mode='day';st.selected='';draw()}else if('ucEvent'in d){st.selected=d.ucEvent;detail()}else if('ucClose'in d){st.selected='';detail()}else if('ucOpen'in d){const a=currentEvents.find(x=>x.id===d.ucOpen);if(a)onOpen?.(a)}else if('ucNew'in d){schedule()}else if('ucEdit'in d){const a=currentEvents.find(x=>x.id===d.ucEdit);if(a?.kind==='appointment')schedule(a)}else if('ucCancel'in d||'ucComplete'in d){const a=currentEvents.find(x=>x.id===(d.ucCancel||d.ucComplete));if(a?.kind==='appointment')change(a,'ucCancel'in d?'cancel':'complete')}else if('ucRefresh'in d){onRefresh?.()}else if('ucClear'in d){for(const [k] of filters){st[k]='';q('#uc-'+k).value=''}st.openOnly=true;q('#uc-open').checked=true;st.selected='';draw()}
  });
  draw();
- if(request?.org===org&&campaigns.some(c=>c.id===request.campaignId)){if(writable)schedule(null,request.campaignId);else q('.uc-notice').textContent+=' Campaign scheduling requires the appointment service.';}
+ if(origin){if(writable)schedule(null,'',origin);else q('.uc-notice').textContent+=' Source scheduling requires the appointment service.';}else if(originMissing){q('.uc-notice').textContent+=' Originating record is no longer available; no appointment was created.';}else if(request?.org===org&&campaigns.some(c=>c.id===request.campaignId)){const c=campaigns.find(x=>x.id===request.campaignId);if(writable)schedule(null,request.campaignId,{kind:'campaign',campaignId:c.id,personId:null,category:'campaign',title:'Campaign session: '+c.name});else q('.uc-notice').textContent+=' Campaign scheduling requires the appointment service.';}
 }
 const api={render,range,navigate,addDays,addMonths,monday,dayList,filter,periodLanes,eventDays,focusCampaign};root.ICCalendar=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
