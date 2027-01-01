@@ -1,7 +1,7 @@
 /* R15.30 regression: isolated generated fixture, no employee data or remote writes. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..');global.window=global;
-const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary'));assert(!ui.includes('mp-detail-tile'));assert(ui.includes('id="mp-actions-register"'));assert(ui.includes('html=timelineSection+register+overview'));assert(ui.includes('mp-stew-action-stack'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
+const ui=fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8');assert(!ui.includes('mp-record-summary'));assert(!ui.includes('mp-detail-tile'));assert(ui.includes('id="mp-actions-register"'));assert(ui.includes('html=timelineSection+register+overview;'));assert(ui.includes('html=distinctionRegister+'));assert(ui.includes('data-recognition-id'));assert.equal((ui.match(/section\('Career direction'/g)||[]).length,1);assert(ui.includes('mp-stew-action-stack'));assert(ui.includes('mp-stage" data-label="IDEAS Stage"'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-discovery.js'),'utf8'));
 vm.runInThisContext(fs.readFileSync(path.join(root,'ic-my-people.js'),'utf8'));
 const org_id='10000000-0000-4000-8000-000000000001',pathway_id='75000000-0000-4000-8000-000000000001',version=1,asOf='2027-01-02T00:00:00Z';
@@ -15,7 +15,7 @@ for(const x of sim.evidence)if(ids.has(x.id))x.validation_state='validated';
 const rows=ICDiscovery.rows(sim),counts=Array.from({length:6},(_,i)=>rows.filter(r=>ICDiscovery.currentGate(r.evaluation)===i+1).length);
 assert.deepEqual(counts,[8,12,22,15,3,0]);assert(d.evidence.every(x=>x.validation_state==='pending'));
 for(const r of rows)assert.deepEqual(ICMyPeople.model(r.p,{passport:sim}).stages,ICMyPeople.model(r.p,{passport:d}).stages);
-assert.deepEqual([0,1,2,3,4].map(ICMyPeople.ideaTab),[3,3,4,4,4]);
+assert.deepEqual([0,1,2,3,4].map(ICMyPeople.ideaTab),[4,3,4,4,4]);
 const native={id:'u',employee_ref:'X',name:'X',career:{},assignments:[{id:'apx',status:'completed',source:'native',version:'1'}]};
 const crmEvidence=[{id:'d',domain:'development',status:'open'},{id:'e',domain:'contribution',track_ref:'trm:stretch:fixture',status:'in_progress'},{id:'a',domain:'contribution',status:'completed',outcome:'Documented project outcome'}].map(x=>({...x,person_id:'u',validation_state:'validated',observed_at:'2026-12-01'}));
 const sources={distinctions:[],management:{evidence:crmEvidence}};
