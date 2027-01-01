@@ -232,3 +232,24 @@ body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header{padding:
 .mp-register:not(:has(.mp-controls)) .mp-title>div:first-child{min-width:0;flex:1 1 0}
 .mp-register:not(:has(.mp-controls)) .mp-title h1{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .mp-register:not(:has(.mp-controls)) .mp-title .mp-prevnext{flex-shrink:0}
+
+/* R15: dossier browser. The original portrait is mounted, never restyled. */
+.mp-dossier-toolbar{display:flex;align-items:center;gap:8px;flex:1 0 100%;min-width:0;flex-wrap:wrap}
+.mp-dossier-search{position:relative;flex:1 1 210px;min-width:140px}
+.mp-dossier-search input{width:100%;padding:5px 9px;border:1px solid var(--mp-line);background:white}
+.mp-dossier-results{position:absolute;z-index:20;left:0;right:0;top:100%;max-height:280px;overflow:auto;background:white;border:1px solid var(--mp-gold);box-shadow:0 5px 14px #123d4220}
+.mp-dossier-results[hidden]{display:none}
+.mp-register .mp-dossier-results button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;width:100%;padding:8px;border:0;border-bottom:1px solid var(--mp-line);border-radius:0}
+.mp-dossier-results strong{min-width:0;overflow-wrap:anywhere}.mp-dossier-results small{flex-shrink:0;color:#65716e}
+.mp-dossier-toolbar .mp-prevnext{margin-left:auto;flex-shrink:0}
+.mp-register .mp-dossier-identity{padding:0}
+.mp-portrait-host,.mp-portrait-view{min-width:0;width:100%}
+#card.dossier-portrait[open]{display:block;position:static;inset:auto;width:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;overflow:visible;padding:0}
+#card.dossier-portrait #close{display:none!important}
+#card.dossier-portrait .portrait-head .identity{min-width:0}
+#card.dossier-portrait .portrait-head .identity>div{min-width:0;overflow-wrap:anywhere}
+#card.dossier-portrait .portrait-actions button{background:#ffffff16;color:white;border-color:#ffffff44;padding:8px 14px}
+#card.dossier-portrait .portrait-actions button:hover{background:#ffffff30}
+@container(max-width:820px){#card.dossier-portrait .portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#card.dossier-portrait .portrait-head{flex-wrap:wrap}#card.dossier-portrait .portrait-next{flex-basis:100%;max-width:none;border-left:0;padding-left:0} #card.dossier-portrait .portrait-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:480px){#card.dossier-portrait .portrait-grid,#card.dossier-portrait .portrait-lower{grid-template-columns:1fr}#card.dossier-portrait .hr-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-dossier-toolbar .mp-prevnext{margin-left:0}}
+@media print{body:has(#card.dossier-portrait[open])>.shell{display:none!important}body>#card.dossier-portrait[open]{display:block!important;position:static;width:100%;max-width:none;max-height:none;overflow:visible;border:0;margin:0;box-shadow:none;background:white}}
