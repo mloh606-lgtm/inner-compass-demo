@@ -59,7 +59,7 @@ window.ICWorkspace=(()=>{
   const result=cycles.status==='fulfilled'&&cycles.value?.org_id===id&&Array.isArray(cycles.value.campaigns)?cycles.value:null;
   const campaignDetails=[];
   if(result){
-   const needed=result.campaigns.filter(c=>c?.id&&(!c.org_id||c.org_id===id)&&(c.stage==='open'||Number(c.decided||0)>0||Number(c.actions_open||0)>0));
+   const needed=result.campaigns.filter(c=>c?.id&&(!c.org_id||c.org_id===id)&&(['open','closed'].includes(c.stage)||Number(c.decided||0)>0||Number(c.actions_open||0)>0));
    for(let i=0;i<needed.length;i+=4){
     assertScope();
     const batch=await Promise.allSettled(needed.slice(i,i+4).map(async c=>{
