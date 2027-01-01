@@ -75,7 +75,7 @@ function recordData(r,sources){
  const milestones=[['Appointment',c.appointed,c.position],['Joined organisation',c.joined,c.company],['Grade effective',c.gradeSince,c.grade],['Last promotion',c.lastPromotion||c.last_promotion,c.grade]].filter(x=>x[1]).map(([type,date,title])=>({type,date,title}));
  const timeline=[...history,...milestones].sort((a,b)=>String(b.date||b.start_date||'').localeCompare(String(a.date||a.start_date||'')));
  const appraisals=arr(d?.appraisals).concat(arr(c.appraisals)).slice().sort((a,b)=>byDate(b,a));
- const portfolio=evidence.filter(x=>x.domain==='contribution').map(x=>({title:x.title,date:x.observed_at,status:x.status,outcome:x.outcome,owner:x.owner})).concat(arr(d?.interventions).filter(x=>norm(x.type)==='project / assignment'));
+ const portfolio=[...evidence,...pending].filter(x=>x.domain==='contribution').map(x=>({...x,date:x.observed_at,due_date:x.review_date,type:x.type||'Contribution'})).concat(arr(d?.interventions).filter(x=>['project / assignment','project','assignment','achievement','innovation','business improvement'].includes(norm(x.type))));
  return {c,profile,identity,evidence,pending,timeline,appraisals,portfolio};
 }
 // R15.24: relationship register, from existing authorised sources only.
@@ -121,7 +121,7 @@ function render(host,people,sources={},opts={}){
  const st=registerStates.get(org)||{f:{q:'',team:'',letter:'',stage:null,scope:'all'},page:1,size:20,checked:new Set(),groups:new Map(),views:new Map(),group:'',scroll:0};
  registerStates.set(org,st);
  const f=st.f;if(!Array.isArray(sources.distinctions)){f.distinction='';if(f.scope==='recognition')f.scope='all'}const ids=new Set(rows.map(r=>r.id));for(const id of st.checked)if(!ids.has(id))st.checked.delete(id);
- let selected=null,tab=0,selectedAction=null,fromCentre=false,returnTo='#candidates/actions',dossierAll=false;const relStates=new Map();
+ let selected=null,tab=0,selectedAction=null,fromCentre=false,returnTo='#candidates/actions',dossierAll=false;const relStates=new Map(),portfolioFilters=new Map();
  const live=()=>root.ICWorkspace?.org?.id===org&&host.querySelector('.mp-register')===panel;
  const e=esc,teamNames=[...new Set(rows.map(r=>r.team).filter(Boolean))].sort();
  const btn=(label,attrs='')=>'<button type="button" '+attrs+'>'+label+'</button>';
@@ -222,8 +222,8 @@ function render(host,people,sources={},opts={}){
   }
   if(tab===4){
    const rows=portfolio.map(x=>({...x,bucket:completed(x.status)?'Completed':['open','assigned','in_progress','in progress'].includes(norm(x.status))?'Active':'Planned'}));
-   const counts=['All','Active','Planned','Completed'].map(k=>'<div><strong>'+rows.filter(x=>k==='All'||x.bucket===k).length+'</strong><small>'+e(k)+'</small></div>').join('');
-   html='<section class="mp-stew-section mp-portfolio-register" style="grid-column:1/-1"><h3>Contribution Portfolio</h3><p class="mp-owner">Projects, assignments and achievements. Select a record to review its contribution.</p><div class="mp-rel-metrics">'+counts+'</div><div class="mp-stew-register"><table><thead><tr><th>Contribution</th><th>Role / Owner</th><th>Date</th><th>Status</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><details><summary><strong>'+e(x.title)+'</strong></summary><p>'+e(x.outcome||x.note||'Outcome not recorded')+'</p><small>'+e(x.type||'Contribution')+'</small></details></td><td>'+e(x.role||x.owner||'—')+'</td><td>'+e(x.date||'—')+'</td><td>'+e(status(x.status))+'</td></tr>').join('')+'</tbody></table>'+(!rows.length?empty('No contributions recorded.'):'')+'</div></section>';
+   const filter=portfolioFilters.get(r.id)||'All',counts=['All','Active','Planned','Completed'].map(k=>btn('<strong>'+rows.filter(x=>k==='All'||x.bucket===k).length+'</strong><small>'+e(k)+'</small>','data-mp-portfolio-filter="'+k+'" aria-pressed="'+(filter===k)+'"')).join('');
+   html='<section class="mp-stew-section mp-portfolio-register" style="grid-column:1/-1"><h3>Contribution Portfolio</h3><p class="mp-owner">Projects, assignments and achievements. Select a record to review its contribution.</p><div class="mp-rel-metrics">'+counts+'</div><div class="mp-stew-register"><table><thead><tr><th>Contribution</th><th>Role / Owner</th><th>Date</th><th>Status</th></tr></thead><tbody>'+rows.filter(x=>filter==='All'||x.bucket===filter).map(x=>'<tr><td><details><summary><strong>'+e(x.title)+'</strong></summary><p>'+e(x.outcome||x.note||'Outcome not recorded')+'</p><small>'+e(x.type||'Contribution')+'</small></details></td><td>'+e(x.role||x.owner||'—')+'</td><td>'+e(displayDate(x.date))+(x.due_date?'<small>Due '+e(displayDate(x.due_date))+'</small>':'')+'</td><td>'+e(status(x.status))+(x.validation_state?'<small>'+e(status(x.validation_state))+'</small>':'')+'</td></tr>').join('')+'</tbody></table>'+(!rows.length?empty('No contributions recorded.'):'')+'</div></section>';
   }
   if(tab===5)html='<section class="mp-passport-host"><div id="mp-native-passport"></div></section>';
   fold.innerHTML=(st.notice?'<p role="status" class="mp-quick-note">'+e(st.notice)+'</p>':'')+'<div class="'+(embedded?'mp-portrait-view':(tab===1||tab===2||tab===3)?'mp-detail-grid mp-identity-grid':'mp-detail-grid')+'" role="tabpanel" aria-label="'+e(tabs[tab])+'">'+html+'</div>';
@@ -274,7 +274,7 @@ function render(host,people,sources={},opts={}){
  function promptName(message){const v=root.prompt(message);return typeof v==='string'?v.trim().slice(0,60):''}
  panel.addEventListener('change',ev=>{if(!live())return;const x=ev.target;if(x.matches('[data-check]')){if(x.checked)st.checked.add(x.dataset.check);else st.checked.delete(x.dataset.check);selection();q('#mp-check-all').checked=pageRows().every(r=>st.checked.has(r.id))}else if(x.id==='mp-check-all'){for(const r of pageRows()){if(x.checked)st.checked.add(r.id);else st.checked.delete(r.id)}drawList(false)}});
  panel.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled||!live())return;const d=b.dataset,r=rows.find(x=>x.id===selected),find=id=>rows.find(x=>x.id===id);
- if(r&&('mpTime'in d||'mpBucket'in d)){
+ if(r&&'mpPortfolioFilter'in d){portfolioFilters.set(r.id,d.mpPortfolioFilter);drawDetail(r)}else if(r&&('mpTime'in d||'mpBucket'in d)){
  const state=relStates.get(r.id);if(!state)return;const today=todayKey(Date.now()),records=interventionRecords(r,sources,org),points=interventionPoints(records,today),win=interventionWindow(points,today,state);
  if('mpBucket'in d){const [kind,i]=d.mpBucket.split(':'),bucket=win.buckets[Number(i)];if(!bucket)return;state.filter=[...new Set(points.filter(p=>p.kind===kind&&monthNo(p.date)>=bucket.start&&monthNo(p.date)<=bucket.end).map(p=>p.i))];}
  else {const n=d.mpTime;state.filter=null;if(n==='graph')state.graph=!state.graph;else if(n==='compact'){state.compact=!state.compact;state.start=win.start;}else if(n!=='clear'){const period=points.filter(p=>p.kind==='scheduled'&&p.date>=today),target=n==='last'?points.filter(p=>p.kind==='recorded').at(-1):n==='next'?period[0]:n==='furthest'?period.at(-1):null;const span=state.compact?120:6;state.start=target?monthNo(target.date)-(state.compact?0:2):n==='back'?win.start-span:n==='forward'?win.start+span:monthNo(today)-(state.compact?0:2);}}
