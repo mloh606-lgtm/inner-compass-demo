@@ -37,7 +37,14 @@ html:has(#card.portrait[open]),body:has(#card.portrait[open]){height:auto!import
 #card.portrait[open] .portrait-panel h2{break-after:avoid}
 #card.portrait[open] .portrait-fact,#card.portrait[open] .hr-strip>div{padding:2mm!important}
 #card.portrait[open] .portrait-meta{gap:1mm 3mm!important}
-</style><dialog id="card"></dialog><dialog id="vorse-form" class="poc-form"></dialog><script id="ic-poc-client">
+</style><style media="print" id="portrait-two-page">
+#card.portrait[open] .portrait-lower{break-before:page!important;page-break-before:always!important;break-inside:auto!important;page-break-inside:auto!important}
+#card.portrait[open] .portrait-print-continuation{display:block!important;margin:0 0 4mm;padding:3mm 4mm;border-bottom:1px solid #aaa;font-size:12pt;font-weight:700;break-after:avoid}
+#card.portrait[open] .portrait-print-page{display:block!important;text-align:right;font-size:9pt;color:#555;margin:3mm 0;break-inside:avoid}
+</style><script>
+window.addEventListener('beforeprint',()=>{const c=document.querySelector('#card.portrait[open]');if(!c)return;const lower=c.querySelector('.portrait-lower'),footer=c.querySelector('.portrait-footer');if(!lower||!footer||c.querySelector('.portrait-print-continuation'))return;const make=(cls,txt)=>{const n=document.createElement('div');n.className=cls;n.style.display='none';n.textContent=txt;return n};lower.before(make('portrait-print-page','Page 1 of 2'));lower.prepend(make('portrait-print-continuation',(c.querySelector('.identity h1')?.textContent||'')+' · Development & Succession'));footer.after(make('portrait-print-page','Page 2 of 2'));});
+window.addEventListener('afterprint',()=>document.querySelectorAll('#card .portrait-print-continuation,#card .portrait-print-page').forEach(n=>n.remove()));
+</script><dialog id="card"></dialog><dialog id="vorse-form" class="poc-form"></dialog><script id="ic-poc-client">
 window.ICPOC=(()=>{async function call(op,assignment_id,payload){return ICWorkspace.rpc(op,assignment_id||null,payload||{})}
 async function read(professional=false){const d=await call(professional?'professional':'read');const people=d.snapshot?.people;if(!Array.isArray(people))throw Error('Invalid snapshot');const runs=new Map(d.runs.map(r=>[r.assignment_id,r]));const sessions=new Map(d.coaching.map(c=>[c.assignment_id,c]));for(const p of people)for(const a of p.assignments){const r=runs.get(a.id);if(r){a.status='completed';a.scores={synthetic:true,scale_max:12,wins:r.wins,questionnaire:'Q30-636e2935974f'};a.completed_at=r.completed_at;a.version='VORSE-CORE-5.0.1';a.source='Synthetic demonstration';a.session_result=true}if(sessions.has(a.id))a.coaching=sessions.get(a.id)}return {...d,people}}
 return {call,read};})();
