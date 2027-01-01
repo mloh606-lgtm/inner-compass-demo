@@ -13,7 +13,6 @@
 .ic-passport .ps-verified{background:#e6f4ec;color:#185a35;border-color:#6f9c7d}
 .ic-passport .ps-open,.ic-passport .ps-pending_validation{background:#fff4d9;color:#745414;border-color:#bba46a}
 .ic-passport .ps-expired{background:#fce8e7;color:#872a27}
-.ic-passport .ps-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .ic-passport section{padding:10px 12px!important;margin:0 0 8px!important;min-width:0}
 .ic-passport h2{font-size:15px;margin:0 0 8px}
 .ic-passport form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:end}
@@ -23,8 +22,7 @@
 .ic-passport .ps-tools input,.ic-passport .ps-tools select{width:auto}
 .ic-passport .ps-legend{font-size:11px;color:var(--muted,#646b68);margin:5px 0 8px}
 .ic-passport .ps-gates{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.ic-passport .ps-detail{max-height:min(56vh,520px);overflow:auto;overscroll-behavior:contain}
-@media(max-width:760px){.ic-passport .ps-grid,.ic-passport form{grid-template-columns:1fr}.ic-passport .ps-wide{grid-column:auto}.ic-passport .ps-scroll,.ic-passport .ps-detail{max-height:none}.ic-passport .ps-tools>*{max-width:100%}}
+@media(max-width:760px){.ic-passport form{grid-template-columns:1fr}.ic-passport .ps-wide{grid-column:auto}.ic-passport .ps-scroll{max-height:none}.ic-passport .ps-tools>*{max-width:100%}}
 }
 
 /* R15.30: compact, screen-only Passport layout and review queue. */
@@ -34,14 +32,7 @@
 .ic-passport .ps-gate-card.ps-verified{background:#e6f4ec;color:#185a35;border-color:#86ac94}
 .ic-passport .ps-gate-card.ps-open{background:#fff4d9;color:#745414;border-color:#cfbd90}
 .ic-passport .ps-gate-card:focus-visible,.ic-passport .ps-req-link:focus-visible,.ic-passport .ps-person-link:focus-visible{outline:2px solid #6745c6;outline-offset:2px}
-.ic-passport .ps-next{margin-top:8px;font-size:12px;overflow-wrap:anywhere}.ic-passport .ps-next span{color:var(--muted,#646b68)}
-.ic-passport .ps-detail{display:grid;grid-template-columns:minmax(235px,.9fr) minmax(0,1.3fr);gap:8px;max-height:none;overflow:visible;align-items:start}
-.ic-passport .ps-detail>section:last-child{grid-column:1/-1}
-.ic-passport .ps-detail .ps-scroll{max-height:min(36vh,300px)}
-.ic-passport .ps-state{display:inline-block;padding:2px 5px;border-radius:4px;font-weight:600;font-size:11px;white-space:normal}
 .ic-passport .ps-req-link,.ic-passport .ps-person-link{padding:2px 4px;border:0;background:transparent;color:#6545a9;text-align:left;font:inherit;font-weight:650;overflow-wrap:anywhere}
-.ic-passport .ps-req-link[aria-current=true]{background:#ece6fa;color:#48258b;border-radius:4px;box-shadow:inset 3px 0 #6745c6}
-.ic-passport .ps-detail td small,.ic-passport .ps-queue td small{display:block;font-size:10px;color:var(--muted,#646b68);overflow-wrap:anywhere}
 .ic-passport .ps-queue .ps-tools h2{margin:0}
 .ic-passport .ps-queue-scroll{max-height:min(62vh,570px)}
 .ic-passport .ps-queue th:first-child,.ic-passport .ps-queue td:first-child{width:48px;text-align:center}
@@ -51,11 +42,9 @@
 .ic-passport .ps-primary:disabled{opacity:.55;cursor:not-allowed}
 .ic-passport #ps-reqbody form{margin-top:8px;padding-top:8px;border-top:1px solid var(--line,#dedbd0)}
 .ic-passport #ps-status{font-size:12px;overflow-wrap:anywhere}.ic-passport #ps-status:empty{display:none}
-.ic-passport #ps-reqbody td{overflow-wrap:anywhere;word-break:break-word}
-@media(max-width:900px){.ic-passport .ps-detail{grid-template-columns:1fr}.ic-passport .ps-detail>section:last-child{grid-column:auto}}
-@media(max-width:760px){.ic-passport .ps-queue-scroll{max-height:none;overflow-x:auto}.ic-passport .ps-queue table{min-width:620px}.ic-passport .ps-gate-card{flex-basis:82px}.ic-passport .ps-detail .ps-scroll{max-height:none}}
+@media(max-width:760px){.ic-passport .ps-queue-scroll{max-height:none;overflow-x:auto}.ic-passport .ps-queue table{min-width:620px}.ic-passport .ps-gate-card{flex-basis:82px}}
 }
-@media screen {.ic-passport .ps-current,.ic-passport .ps-gate-card[aria-current=step]{outline:2px solid #6745c6;outline-offset:1px}}
+@media screen {.ic-passport .ps-current{outline:2px solid #6745c6;outline-offset:1px}}
 
 /* R15.31: single selected stage, no side-by-side requirements/evidence overflow. */
 @media screen {
