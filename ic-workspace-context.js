@@ -18,6 +18,13 @@ window.ICWorkspace=(()=>{
  async function curriculum(action,payload={}){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const {data,error}=await sb.rpc('ic_r072_curriculum',{p_org:org.id,p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
  async function passport(action,payload={}){if(!org)throw Error('Organisation required');const {data,error}=await sb.rpc('ic_r075_passport',{p_org:org.id,p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
  async function campaigns(action,payload={}){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const {data,error}=await sb.rpc('ic_r09_campaigns',{p_org:org.id,p_action:action,p_payload:payload});if(error)throw Error(error.message);return data}
+ async function submitRelationshipEvidence(id,record){
+  if(!org||org.id!==id||!org.roles.includes('hr_admin'))throw Error('HR administrator access required');
+  const envelope={schema:'ic.talent.exchange.v2',org_id:id,records:[record]};
+  const {data:preview,error:previewError}=await sb.rpc('ic_r03_management',{p_org:id,p_action:'preview',p_payload:envelope});if(previewError)throw Error(previewError.message);if(preview?.records!==1)throw Error('Server did not confirm one validated record');
+  if(org?.id!==id||!org.roles.includes('hr_admin'))throw Error('Organisation changed');
+  const {data,error}=await sb.rpc('ic_r03_management',{p_org:id,p_action:'import',p_payload:envelope});if(error)throw Error(error.message);return data;
+ }
  async function myPeopleSources(){
   if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');
   const id=org.id;
@@ -27,5 +34,6 @@ window.ICWorkspace=(()=>{
   const m=get(0),p=get(1),b=get(2);
   return {management:m?.organisation?.id===id&&Array.isArray(m.evidence)?m:null,passport:Array.isArray(p?.people)&&Array.isArray(p?.actions)?p:null,bank:b?.organisation?.id===id&&Array.isArray(b.assignments)?b:null};
  }
- return {init,rpc,curriculum,passport,campaigns,myPeopleSources,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ return {init,rpc,curriculum,passport,campaigns,submitRelationshipEvidence,myPeopleSources,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
+
