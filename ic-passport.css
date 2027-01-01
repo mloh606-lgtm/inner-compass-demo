@@ -55,3 +55,4 @@
 @media(max-width:900px){.ic-passport .ps-detail{grid-template-columns:1fr}.ic-passport .ps-detail>section:last-child{grid-column:auto}}
 @media(max-width:760px){.ic-passport .ps-queue-scroll{max-height:none;overflow-x:auto}.ic-passport .ps-queue table{min-width:620px}.ic-passport .ps-gate-card{flex-basis:82px}.ic-passport .ps-detail .ps-scroll{max-height:none}}
 }
+@media screen {.ic-passport .ps-current,.ic-passport .ps-gate-card[aria-current=step]{outline:2px solid #6745c6;outline-offset:1px}}
