@@ -89,3 +89,104 @@ body.ic-one dialog .poc-question label{background:#f7f4ec}
 body.ic-one dialog .poc-question label:has(input:checked){background:#e7efea;outline-color:#23615d}
 }
 @media screen{body.ic-one dialog::backdrop{background:#123d4277}}
+
+/* R14.8 — Inner Compass editorial identity. Screen-only; protected Talent Card is outside the shell. */
+@media screen {
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.sidebar,.ic-sidebar,.one-account-sidebar) {
+  background:#103934!important;border-right:1px solid #b79a5e!important;box-shadow:none!important;
+}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.brandmark,.ic-brand-symbol) {
+  background:transparent!important;border:1px solid #d6b36a!important;border-radius:50%!important;color:#e8c981!important;
+  font-size:24px!important;box-shadow:none!important;
+}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.brand,.ic-brand-copy) strong {
+  font:600 14px/1.15 Georgia,serif!important;letter-spacing:-.25px!important;
+}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.brand,.ic-brand-copy) small {
+  font-size:9px!important;letter-spacing:.35px!important;color:#d4dbc9!important;
+}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) .ic-one-nav>a {
+  color:#dce4da!important;border-radius:0!important;border-bottom:1px solid #ffffff0d;
+  font-weight:500!important;letter-spacing:.03px;
+}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) .ic-one-nav>a.is-active {
+  background:#214e43!important;box-shadow:inset 3px 0 #d6b36a!important;font-weight:700!important;color:#fff!important;
+}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) .ic-one-nav>a:hover {background:#214e43!important;color:#fff!important}
+html body.ic-one :is(.shell,#ic-shell,.one-account-shell) :is(.topbar,.ic-topbar,.one-account-header) {
+  background:#fbf9f2!important;border-bottom:1px solid #b79a5e!important;box-shadow:none!important;
+}
+html body.ic-one .shell>.topbar .crumb {color:#5e6b60!important;font-size:11px!important}
+html body.ic-one .shell>.topbar .crumb strong {color:#103934!important}
+html body.ic-one .shell>.topbar .org .badge {background:transparent!important;border:1px solid #c7b88f!important;border-radius:2px!important;color:#31584d!important}
+html body.ic-one .shell>main,html body.ic-one #ic-shell .ic-main-content,html body.ic-one .one-account-main {
+  background:#f5f2e9!important;
+}
+html body.ic-one .shell>main>#view :is(.pagehead,.home-intro,.mp-header,.ac-head,.uc-head) {
+  background:#fbf9f2!important;border:0!important;border-top:3px solid #103934!important;
+  border-bottom:1px solid #b79a5e!important;border-radius:0!important;box-shadow:none!important;
+}
+html body.ic-one .shell>main>#view :is(.pagehead,.home-intro,.mp-header,.ac-head,.uc-head) h1,
+html body.ic-one #ic-shell>.ic-main>.ic-topbar.top #title,
+html body.ic-one .one-account-header #title {
+  font-family:Georgia,'Times New Roman',serif!important;font-weight:500!important;font-size:25px!important;
+  line-height:1.17!important;letter-spacing:-.55px!important;color:#103934!important;
+}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-title h1 {
+  font:500 23px/1.1 Georgia,'Times New Roman',serif!important;
+}
+html body.ic-one .shell>main>#view :is(.cardtabs,.r02-tabs,.mp-tabs,.ac-nav,.uc-modes,nav[aria-label="Campaign navigation"],nav[aria-label="Assessment Bank"]) {
+  background:transparent!important;border-radius:0!important;box-shadow:none!important;
+}
+html body.ic-one .shell>main>#view :is(.cardtabs,.r02-tabs,.mp-tabs)>:is(.active,[aria-selected=true],[aria-current=page],[aria-pressed=true]) {
+  background:transparent!important;border-bottom-color:#b59552!important;
+}
+html body.ic-one .shell>main>#view :is(.workspace-grid,.dashboard-grid,.self-grid,.self-detail-grid)>section,
+html body.ic-one .shell>main>#view>section,
+html body.ic-one .shell>main>#view .r02>section,
+html body.ic-one .shell>main>#view :is(.mp-fold,.ac-scroll,.uc-layout,.uc-detail,.uc-agenda) {
+  border-radius:0!important;box-shadow:none!important;border-color:#d2cbba!important;background:#fffdf7!important;
+}
+html body.ic-one .shell>main>#view :is(.workspace-grid,.dashboard-grid,.self-grid,.self-detail-grid)>section,
+html body.ic-one .shell>main>#view .r02>section {border-top:2px solid #b79a5e!important}
+html body.ic-one .shell>main>#view :is(.metrics,.r02-metrics,.ac-metrics,.ah-metrics)>div {
+  border-radius:0!important;box-shadow:none!important;background:#fffdf7!important;
+}
+html body.ic-one .shell>main>#view :is(.metrics,.r02-metrics,.ac-metrics,.ah-metrics)>div :is(strong,b) {
+  font-variant-numeric:tabular-nums;
+}
+html body.ic-one .shell>main>#view .hero {background:#103934!important;border-radius:0!important;box-shadow:none!important;border-bottom:2px solid #c6a362!important}
+html body.ic-one .shell>main>#view :is(.tablewrap,.register-toolbar,.mp-body,.ac-table) {border-radius:0!important;box-shadow:none!important}
+html body.ic-one .shell>main>#view th {background:#e8e9de!important;color:#103934!important;border-bottom:1px solid #b79a5e!important}
+html body.ic-one .shell>main>#view :is(button,input:not([type=checkbox]):not([type=radio]),select,textarea):not(.mp-circle):not(.mp-tile):not(.mp-badge):not(.uc-day-number) {
+  border-radius:3px!important;box-shadow:none!important;
+}
+html body.ic-one .shell>main>#view :is(.mp-register,.ac-desk,.uc-calendar) {font-variant-numeric:tabular-nums}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-header {padding:8px 10px!important}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-intelligence {gap:0!important;border-top:1px solid #d2cbba;border-bottom:1px solid #d2cbba;padding:0!important}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-intelligence button {
+  border:0!important;border-right:1px solid #d2cbba!important;border-radius:0!important;background:transparent!important;
+  padding:6px 10px!important;
+}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-intelligence button[aria-pressed=true] {background:#214e43!important;color:white!important}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-intelligence button:hover:not(:disabled):not([aria-pressed=true]) {background:#e8ede3!important}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-intelligence button strong {font:600 18px/1 Georgia,serif!important}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-body {border:1px solid #c9c3b2!important;background:#fffdf7!important}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-column-head {background:#103934!important;color:#fffcf1!important;border-bottom:2px solid #b79a5e!important;min-height:29px}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-row:not(.mp-column-head) {background:#fffdf7;border-bottom:1px solid #d9d5c7!important}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-row:not(.mp-column-head):nth-child(odd) {background:#f7f6ed}
+html body.ic-one .shell>main>#view .mp-register:has(.mp-controls) .mp-row:not(.mp-column-head):hover {background:#eaf0e5}
+html body.ic-one .shell>main>#view .mp-register .mp-person strong {color:#103934;font-weight:700}
+html body.ic-one .shell>main>#view .mp-register button.mp-tile {
+  background:#fff8e7!important;border:1px solid #c6b78f!important;border-bottom:4px solid #316557!important;
+  border-radius:3px!important;box-shadow:0 1px 1px #10393422!important;color:#103934!important;
+}
+html body.ic-one .shell>main>#view .mp-register button.mp-tile.first {background:#dfc486!important;border-color:#ab8d4c!important;border-bottom-color:#103934!important}
+html body.ic-one .shell>main>#view .mp-register .mp-action-caption {color:#53635a;font-weight:600}
+html body.ic-one .shell>main>#view .mp-register .mp-record-buttons button {text-decoration:underline;text-underline-offset:3px}
+html body.ic-one #ic-shell .ic-main-content .ic7-hub :is(.ic7-top,.ic7-panel,.card) {
+  border-radius:0!important;box-shadow:none!important;border-color:#d2cbba!important;background:#fffdf7!important;
+}
+html body.ic-one #ic-shell .ic-main-content .ic7-hub .ic7-top {border-top:3px solid #103934!important;border-bottom:1px solid #b79a5e!important}
+html body.ic-one #ic-shell .ic-main-content .ic7-hub .ic7-top h2 {font:500 24px/1.2 Georgia,serif!important}
+}
