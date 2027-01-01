@@ -386,3 +386,29 @@ button.ic-org-person:hover{background:#e7efea}
 
 /* R15.25 fixed outer timeline geometry */
 .mp-stew-fixed-panel{box-sizing:border-box!important;height:270px!important;min-height:270px!important;max-height:270px!important;display:grid!important;grid-template-rows:22px 32px 154px 24px;gap:4px!important;align-content:start;overflow:hidden;overflow-anchor:none}.mp-stew-fixed-panel>h3,.mp-stew-fixed-panel>.mp-stew-nav,.mp-stew-fixed-panel>.mp-stew-legend{margin:0!important;min-height:0}.mp-stew-fixed-panel>.mp-stew-chart-scroll{height:154px!important;min-height:154px!important;max-height:154px!important;box-sizing:border-box;overflow:auto}.mp-stew-fixed-panel .mp-stew-graph{height:154px!important;max-height:154px!important}.mp-stew-fixed-panel .mp-stew-axis>span{white-space:nowrap}.mp-stew-fixed-panel>.mp-stew-legend{overflow:auto;flex-wrap:nowrap;white-space:nowrap;align-items:center}@media(max-width:650px){.mp-stew-fixed-panel{height:302px!important;min-height:302px!important;max-height:302px!important;grid-template-rows:22px 64px 154px 24px}}
+
+/* R15.29.1 — scoped contribution portfolio */
+.mp-portfolio-register .mp-pf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.mp-portfolio-register .mp-pf-head h3{margin:0}
+.mp-portfolio-register .mp-pf-head small{font-size:10px;color:#596b65}
+.mp-portfolio-register .mp-pf-summary{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;margin-bottom:12px}
+.mp-portfolio-register .mp-pf-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mp-portfolio-register .mp-pf-metrics button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:66px;padding:8px;border:1px solid #d8ddd5;border-radius:5px;background:#fff;color:#153e3a;gap:3px}
+.mp-portfolio-register .mp-pf-metrics button[aria-pressed=true]{background:#e4efeb;color:#174e48;border-color:#50847a}
+.mp-portfolio-register .mp-pf-metrics strong{font-size:23px;line-height:1}
+.mp-portfolio-register .mp-pf-metrics small{font-size:10px;color:inherit}
+.mp-portfolio-register .mp-pf-mix{display:flex;align-items:center;gap:10px;color:#153e3a;font-size:11px}
+.mp-portfolio-register .mp-pf-mix svg{width:84px;height:84px;flex:none}
+.mp-portfolio-register .mp-pf-legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:5px}
+.mp-portfolio-register .mp-pf-legend span{display:flex;align-items:center;gap:5px}
+.mp-portfolio-register .mp-pf-legend i{width:8px;height:8px;border-radius:2px;flex:none}
+.mp-portfolio-register .mp-pf-legend b{margin-left:auto}
+.mp-portfolio-register table{table-layout:fixed;width:100%}
+.mp-portfolio-register td{vertical-align:top;padding:8px 10px}
+.mp-portfolio-register td small{display:block;margin-top:3px}
+.mp-portfolio-register summary{border-left:3px solid var(--pf-type);padding-left:8px;cursor:pointer}
+.mp-portfolio-register summary small{font-weight:400;color:#596b65}
+.mp-portfolio-register .mp-pf-status{font-size:11px;font-weight:600;color:#52645d}
+.mp-portfolio-register .mp-pf-status[data-state=Active]{color:#94620e}
+.mp-portfolio-register .mp-pf-status[data-state=Completed]{color:#27634c}
+@media(max-width:850px){.mp-portfolio-register .mp-pf-summary{grid-template-columns:1fr;gap:6px}.mp-portfolio-register .mp-pf-head small{display:none}.mp-portfolio-register .mp-pf-legend{grid-template-columns:1fr 1fr}}
