@@ -24,7 +24,7 @@ window.ICCampaigns=(()=>{
   const epoch=++generation,org=ICWorkspace.org?.id,tab=viewRoute(),live=()=>epoch===generation&&host.isConnected&&ICWorkspace.org?.id===org&&location.hash.startsWith('#campaigns');
   if(!org||!ICWorkspace.has('hr_admin')){host.innerHTML='<section><h1>Campaigns</h1><p>HR administrator access required.</p></section>';return}
   if(selectedOrg!==org){selectedOrg=org;selected='';selectedPerson=''}const request=centreFocus;centreFocus=null;if(request?.org===org){selected=request.id;selectedPerson=request.personId||''}
-  host.innerHTML='<div class="r09"><div class="pagehead"><div><h1>Campaigns</h1><p>Assessment campaigns and accountable talent review cycles</p></div><a href="#assessments/organisation/pipeline">Assessment Bank →</a></div><nav class="ic-one-tabs" aria-label="Campaign navigation">'+Object.entries(tabs).map(([k,v])=>'<a href="#campaigns/'+k+'" '+(k===tab?'class="is-active" aria-current="page"':'')+'>'+esc(v)+'</a>').join('')+'</nav><div class="r09-tools"><label>Campaign <select id="r09-campaign" disabled><option>Select campaign</option></select></label><button type="button" id="r09-reload">Refresh</button><span role="status" aria-live="polite" id="r09-status">Loading authorised campaigns…</span></div><div id="r09-content"></div></div>';
+  host.innerHTML='<div class="r09"><div class="pagehead"><div><h1>Campaigns</h1><p>Assessment campaigns and accountable talent review cycles</p></div><a href="#assessments/organisation/pipeline">Assessment Bank →</a></div><nav class="ic-one-tabs" aria-label="Campaign navigation">'+Object.entries(tabs).map(([k,v])=>'<a href="#campaigns/'+k+'" '+(k===tab?'class="is-active" aria-current="page"':'')+'>'+esc(v)+'</a>').join('')+'</nav><div class="r09-tools"><label>Campaign <select id="r09-campaign" disabled><option>Select campaign</option></select></label><button type="button" id="r09-reload">Refresh</button><button type="button" id="r09-schedule" disabled>Schedule session</button><span role="status" aria-live="polite" id="r09-status">Loading authorised campaigns…</span></div><div id="r09-content"></div></div>';
   const q=s=>host.querySelector(s),content=q('#r09-content'),picker=q('#r09-campaign'),status=t=>{if(live())q('#r09-status').textContent=t},rpc=(action,payload={})=>ICWorkspace.campaigns(action,payload);
   const detailCache=new Map();
   const getDetail=id=>{if(!detailCache.has(id)){const pending=rpc('detail',{campaign_id:id}).then(d=>{if(d.org_id!==org||d.campaign_id!==id)throw Error('Campaign response mismatch');return d}).catch(e=>{if(detailCache.get(id)===pending)detailCache.delete(id);throw e});detailCache.set(id,pending)}return detailCache.get(id)};
@@ -37,7 +37,7 @@ window.ICCampaigns=(()=>{
    }catch(err){if(live()&&seq===serial){status(err.message);content.innerHTML='<section><p>Campaign service unavailable. Contact HR administration or refresh.</p><a href="#assessments/organisation/pipeline">Open existing Assessment Bank</a></section>'}}
   }
   async function loadDetail(){
-   const req=++detailReq;detail=null;content.replaceChildren();if(!live())return;
+   const req=++detailReq;detail=null;content.replaceChildren();q('#r09-schedule').disabled=!selected;if(!live())return;
    if(!selected){draw();status('');return}
    status('Loading campaign…');try{const d=await getDetail(selected);if(!live()||req!==detailReq)return;if(d.org_id!==org||d.campaign_id!==selected)throw Error('Campaign response mismatch');detail=d;draw();status('')}catch(err){if(live()&&req===detailReq)status(err.message)}
   }
@@ -154,7 +154,7 @@ window.ICCampaigns=(()=>{
     form.onsubmit=ev=>{ev.preventDefault();run('complete_action',{campaign_id:selected,person_id:m.person_id,revision:m.revision,...Object.fromEntries(new FormData(form))},form.querySelector('button'))}
    }showOutcome();if(content.querySelector('[data-close-cycle]'))content.querySelector('[data-close-cycle]').onclick=b=>{if(confirm('Close this review cycle? All decisions, follow-ups and outstanding assignments must be resolved. Decisions remain in the audit history.'))run('close',{campaign_id:selected},b.target)};
   }
-  picker.onchange=()=>selectCampaign(picker.value);q('#r09-reload').onclick=()=>load();load()
+  picker.onchange=()=>selectCampaign(picker.value);q('#r09-schedule').onclick=()=>{if(live()&&selected&&data?.campaigns.some(c=>c.id===selected)){rootCalendar();}};function rootCalendar(){if(window.ICCalendar){ICCalendar.focusCampaign(org,selected);location.hash='#calendar'}}q('#r09-reload').onclick=()=>load();load()
  }
  return Object.freeze({render,summary,pageRows,types,decisions,focusCampaign});
 })();
