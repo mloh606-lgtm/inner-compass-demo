@@ -16,7 +16,7 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
  if(!str(org)||!Array.isArray(people))throw Error('Authorised organisation and people snapshot required');
  const today=localDay(now,zone),persons=new Map(people.filter(p=>scope(p,org)&&str(p.id)).map(p=>[p.id,p]));
  const personOK=r=>scope(r,org)&&persons.has(r.person_id);
- const rows=new Map(),coverage={legacy:people.every(p=>Array.isArray(p.assignments))?'available':'partial',bank:'unavailable',management:'unavailable',passport:'unavailable',distinctions:'unavailable',campaigns:'unavailable',campaignFollowups:'unavailable',professional:'not_integrated',appointments:'unavailable'};
+ const rows=new Map(),coverage={legacy:people.every(p=>Array.isArray(p.assignments))?'available':'partial',bank:sources.bankMode==='legacy_only'?'legacy_only':'unavailable',management:'unavailable',passport:'unavailable',distinctions:'unavailable',campaigns:'unavailable',campaignFollowups:'unavailable',professional:'not_integrated',appointments:'unavailable'};
  const add=(source,id,category,fields)=>{
   if(!str(id)||!str(fields.title)||!fields.status)return;
   const subject=fields.personId?persons.get(fields.personId):null;
@@ -45,8 +45,10 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
  if(m?.organisation?.id===org&&Array.isArray(m.evidence)){
   coverage.management='available';const current=new Map();
   for(const r of m.evidence){
-   if(!personOK(r)){coverage.management='partial';continue}
+   if(!scope(r,org)){coverage.management='partial';continue}
+   // Organisation-level critical-role and other non-action evidence belongs to intelligence, not the person work register.
    if(!str(r.id)||!Object.hasOwn(categories,r.domain)||!['development','contribution','progression','risk'].includes(r.domain))continue;
+   if(!personOK(r)){coverage.management='partial';continue}
    if(r.validation_state==='pending'){
     // A validation request is work for a reviewer, not an approved talent action or completed evidence.
     add('evidence_review',r.id,r.domain,{title:'Validate: '+(str(r.title)||'Evidence'),status:'awaiting_review',personId:r.person_id,observed:r.observed_at,route:{kind:'evidence',personId:r.person_id,recordId:r.id}});continue;
