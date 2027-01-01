@@ -12,11 +12,11 @@ const key=(...v)=>JSON.stringify(v);
 const categories=Object.freeze({assessment:'Assessment',development:'Development',progression:'Career review',contribution:'Project / assignment',risk:'Retention follow-up',passport:'IDEAS Passport',campaign:'Campaign',distinction:'Recognition'});
 const names=Object.freeze({D:'Distinction',H:'High Potential',S:'Succession',R:'Ready Now',M:'Mentor',C:'Contribution'});
 const scope=(r,org)=>r&&(!r.org_id||r.org_id===org);
-function build({org,people,sources={},campaigns=null,campaignDetails=[],now=Date.now(),zone='Asia/Kuala_Lumpur'}={}){
+function build({org,people,sources={},campaigns=null,campaignDetails=[],appointments=null,now=Date.now(),zone='Asia/Kuala_Lumpur'}={}){
  if(!str(org)||!Array.isArray(people))throw Error('Authorised organisation and people snapshot required');
  const today=localDay(now,zone),persons=new Map(people.filter(p=>scope(p,org)&&str(p.id)).map(p=>[p.id,p]));
  const personOK=r=>scope(r,org)&&persons.has(r.person_id);
- const rows=new Map(),coverage={legacy:people.every(p=>Array.isArray(p.assignments))?'available':'partial',bank:'unavailable',management:'unavailable',passport:'unavailable',distinctions:'unavailable',campaigns:'unavailable',campaignFollowups:'unavailable',professional:'not_integrated',appointments:'not_integrated'};
+ const rows=new Map(),coverage={legacy:people.every(p=>Array.isArray(p.assignments))?'available':'partial',bank:'unavailable',management:'unavailable',passport:'unavailable',distinctions:'unavailable',campaigns:'unavailable',campaignFollowups:'unavailable',professional:'not_integrated',appointments:'unavailable'};
  const add=(source,id,category,fields)=>{
   if(!str(id)||!str(fields.title)||!fields.status)return;
   const subject=fields.personId?persons.get(fields.personId):null;
@@ -80,6 +80,15 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],now=Date
    for(const a of d.members){if(!personOK(a)){coverage.campaignFollowups='partial';continue}if(!['open','completed'].includes(a.action_state))continue;
     add('campaign_followup',key(c.id,a.person_id),'campaign',{title:a.action_title,status:state(a.action_state),personId:a.person_id,owner:a.action_owner,due:a.action_due,campaignId:c.id,route:{kind:'campaign',campaignId:c.id,personId:a.person_id}});
    }
+  }
+ }
+ if(appointments?.org_id===org&&Array.isArray(appointments.events)){
+  coverage.appointments='available';
+  for(const ev of appointments.events){
+   if(!ev||ev.org_id!==org||!str(ev.id)||!str(ev.title)||!Object.hasOwn(categories,ev.category)||!['scheduled','completed','cancelled'].includes(ev.status)||(!Number.isSafeInteger(ev.revision)||ev.revision<1)){coverage.appointments='partial';continue}
+   if(ev.person_id&&!persons.has(ev.person_id)){coverage.appointments='partial';continue}
+   const a={id:key(org,'appointment',ev.id),org,source:'appointment',sourceId:ev.id,category:ev.category,title:ev.title,personId:ev.person_id||null,person:persons.get(ev.person_id)?.name||null,department:persons.get(ev.person_id)?.career?.department||persons.get(ev.person_id)?.team||null,owner:ev.owner_label||null,location:ev.location_label||null,campaignId:ev.campaign_id||null,status:ev.status==='scheduled'?'open':ev.status,task:false,startAt:ev.start_at,endAt:ev.end_at,revision:ev.revision,route:ev.campaign_id?{kind:'campaign',campaignId:ev.campaign_id,personId:ev.person_id||null}:ev.person_id?{kind:'person',personId:ev.person_id,tab:'Relationship'}:null};
+   if(!appointment(a,zone)){coverage.appointments='partial';continue}rows.set(a.id,a);
   }
  }
  const activities=[...rows.values()].sort((a,b)=>(a.due||a.start||'9999').localeCompare(b.due||b.start||'9999')||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
