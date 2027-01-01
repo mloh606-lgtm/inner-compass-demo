@@ -48,6 +48,12 @@ assert.equal(ICMyPeople.actionMatches({code:'BRN',title:'B.O.R.N.'},'born'),true
 assert.deepEqual(ICMyPeople.filtered([actionModel],{q:'APX'}),[actionModel]);assert.deepEqual(ICMyPeople.filtered([actionModel],{q:'BRN'}),[actionModel]);assert.equal(actionModel.actions.find(a=>a.id==='assignment-0').code,'BRN');
 assert(ui.includes('data-mp-search-action'));assert(ui.includes('data-assessment-key'));assert(ui.includes('data-mp-record-action'));
 assert(ui.includes('data-mp-local-action'));assert(ui.includes('data-mp-intervention-review'));assert(!ui.includes('data-mp-portfolio-open'));assert(!ui.includes('View portfolio'));assert(ICMyPeople.actionInstruction({kind:'assessment'}).includes('Check assessment completion'));assert.equal(ICMyPeople.actionLabel({kind:'management',domain:'contribution'}),'Record outcome');
+// An intentionally excluded Assessment Bank is not a failed data source.
+const legacySources={...actionSources,bankMode:'legacy_only',bank:null};const legacyModel=ICMyPeople.model(actionPerson,legacySources,Date.parse(asOf));
+assert.equal(legacyModel.actionKnown,true);assert.equal(legacyModel.coverageKnown,true);assert.deepEqual(legacyModel.sourceGaps,[]);
+const bankFailure=ICMyPeople.model(actionPerson,{...legacySources,bankMode:'organisation_bank'},Date.parse(asOf));assert.deepEqual(bankFailure.sourceGaps,['Assessment Bank']);assert.equal(bankFailure.actionKnown,false);
+assert.deepEqual(ICMyPeople.interventionSelection(actionRecords,{actionView:'open',actionFilter:3}).map(x=>x.v.index),[3]);assert.equal(ICMyPeople.interventionSelection(actionRecords,{actionView:'open'}).length,12);
+assert(!ui.includes('mp-selected-action'));assert(!ui.includes('Some source records are unavailable'));
 const r=rows.find(x=>ICDiscovery.currentGate(x.evaluation)===5);
 sim.evidence.push({org_id,pathway_id,version,id:'test-management-only',person_id:r.p.id,requirement_id:requirements[8].id,source_kind:'manual',validation_state:'validated',observed_at:asOf});
 assert.equal(ICDiscovery.currentGate(ICDiscovery.rows(sim).find(x=>x.p.id===r.p.id).evaluation),6);
