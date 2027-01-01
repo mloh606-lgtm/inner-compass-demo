@@ -336,3 +336,9 @@ button.ic-org-person:hover{background:#e7efea}
 .mp-register:has(.mp-controls) .mp-row .mp-person,.mp-register:has(.mp-controls) .mp-row .mp-position{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mp-register:has(.mp-controls) .mp-row .mp-person strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mp-register:has(.mp-controls) .mp-row .mp-stat{font-variant-numeric:tabular-nums}
+
+/* R15.13: secondary zones inherit primary column boundaries. */
+.mp-register:has(.mp-controls) .mp-secondary{grid-template-columns:subgrid;gap:8px}
+.mp-register:has(.mp-controls) .mp-secondary .mp-actions{grid-column:1/5}
+.mp-register:has(.mp-controls) .mp-secondary .mp-distinction{grid-column:5/9;justify-content:flex-start}
+.mp-register:has(.mp-controls) .mp-secondary .mp-record-buttons{grid-column:9/11;justify-content:flex-end}
