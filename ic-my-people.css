@@ -115,8 +115,6 @@ body.ic-one .shell>main>#view .mp-register .mp-header>div:first-child {flex:1 1 
 .mp-register .mp-record-buttons button{padding:3px 5px}
 .mp-register .mp-tabs{border-bottom:1px solid var(--mp-gold);gap:2px}
 .mp-register .mp-tabs button{padding:6px 11px}
-.mp-record-summary{display:flex;flex:1 0 100%;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--mp-green)}
-.mp-summary-count{margin-left:auto;color:#526b63}
 .mp-register .mp-fold{padding:0;border:0;background:transparent}
 .mp-register .mp-detail-grid{gap:10px}
 .mp-register .mp-detail-grid section{padding:12px;margin:0}
@@ -155,7 +153,6 @@ body.ic-one .shell>main>#view .mp-register .mp-header>div:first-child {flex:1 1 
  .mp-register .mp-detail-grid{grid-template-columns:1fr}
  .mp-register .mp-tiles{flex-wrap:wrap}
  .mp-register .mp-title{padding-right:40px}
- .mp-summary-count{margin-left:0}
 }
 
 /* R12.3 — register density only; excludes the Talent Card and record detail. */
@@ -411,3 +408,5 @@ button.ic-org-person:hover{background:#e7efea}
 .mp-portfolio-register .mp-pf-status[data-state=Completed]{color:#27634c}
 @media(max-width:850px){.mp-portfolio-register .mp-pf-summary{grid-template-columns:1fr;gap:6px}.mp-portfolio-register .mp-pf-head small{display:none}.mp-portfolio-register .mp-pf-legend{grid-template-columns:1fr 1fr}}
 
+
+.mp-register #mp-actions-register [data-mp-action-view][aria-pressed=true]{background:#225e58;color:#fff;border-color:#225e58}.mp-register .mp-action-code{display:inline-block;font-size:10px;font-weight:700;line-height:1.2;border:1px solid #bdcbbf;border-radius:3px;background:#eef3ee;color:#225e58;padding:2px 4px}.mp-register .mp-action-code-overdue{color:#9b2928;background:#fce7e5;border-color:#d89b98}
