@@ -332,3 +332,14 @@ button.ic-org-person:hover{background:#e7efea}
 
 .mp-register:has(.mp-controls) .mp-row .mp-distinction{gap:4px;white-space:nowrap;font-size:10px;grid-column:10/12;justify-content:flex-end}
 .mp-register:has(.mp-controls) .mp-row .mp-actions{grid-column:2/10}
+
+/* R15.9: balanced register, aligned group bands and quieter hierarchy. */
+.mp-register:has(.mp-controls) .mp-row{grid-template-columns:18px 74px minmax(108px,1fr) minmax(110px,1fr) 48px 40px 61px 61px 61px 100px minmax(110px,.65fr) 90px;column-gap:8px;min-width:940px;padding-inline:9px}
+.mp-register:has(.mp-controls) .mp-column-head{row-gap:6px;padding-block:8px;min-height:52px}
+.mp-register:has(.mp-controls) .mp-column-head .mp-group-heading{text-align:left;padding:0 0 5px;border-bottom:1px solid #bba36a80;font-weight:600;font-size:11px;letter-spacing:.02em}
+.mp-register:has(.mp-controls) .mp-column-head button{padding:0!important;font-size:10px;text-align:left}
+.mp-register:has(.mp-controls) .mp-row:not(.mp-column-head){row-gap:6px;padding-block:8px}
+.mp-register:has(.mp-controls) .mp-row .mp-distinction{grid-column:9/12;justify-content:flex-end;gap:6px}
+.mp-register:has(.mp-controls) .mp-row .mp-actions{grid-column:2/9}
+.mp-register:has(.mp-controls) .mp-row .mp-record-buttons{padding-left:6px;border-left:1px solid #bba36a55}
+.mp-register:has(.mp-controls) .mp-column-head>div:nth-child(8),.mp-register:has(.mp-controls) .mp-column-head>div:nth-child(10),.mp-register:has(.mp-controls) .mp-column-head>div:nth-child(14),.mp-register:has(.mp-controls) .mp-column-head>div:nth-child(15){border-left:1px solid #ffffff26;padding-left:4px}
