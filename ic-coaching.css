@@ -95,7 +95,6 @@
 .ic-coaching-note-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(920px,94vw);height:min(700px,90vh);max-width:96vw;max-height:94vh;min-width:min(420px,90vw);min-height:min(300px,80vh);margin:auto;padding:0;overflow:hidden;resize:none;border:1px solid #b6c1b2;border-top:4px solid #205956;border-radius:6px;background:#fff;color:#173e3b;box-shadow:0 18px 65px #173b3840;font:13px/1.45 system-ui,sans-serif}
 .ic-coaching-note-dialog[open]{display:flex;flex-direction:column}
 .ic-coaching-note-dialog::backdrop{background:#173b3866}
-.ic-coaching-note-dialog.ic-note-maximised{inset:0!important;margin:auto!important;width:96vw!important;height:94vh!important}
 .ic-note-dialog-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;padding:13px 18px;background:#f8f8f3;border-bottom:1px solid var(--co-gold)}
 .ic-note-dialog-header h3{font-size:19px;margin:0}
 .ic-group-note-identity{color:var(--co-muted);font-size:12px;margin:3px 0 0}
@@ -122,7 +121,7 @@
 .ic-coaching-directory .ic-coaching-metrics small{display:inline;margin:0;font-size:11px}
 
 /* Group coaching workbench: roster and previous notes remain in one resizable window. */
-.ic-coaching-note-dialog.ic-note-workbench{width:min(1080px,94vw);height:min(720px,90vh)}
+.ic-coaching-note-dialog.ic-note-workbench{width:min(860px,90vw);height:min(580px,84vh)}
 .ic-note-workbench-split{display:grid;grid-template-columns:minmax(210px,27%) minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
 .ic-coaching-note-dialog .ic-note-workbench-roster{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;padding:15px 12px;background:#f5f6ef;border:0;border-right:1px solid var(--co-line);border-radius:0;box-shadow:none}
 .ic-note-workbench-roster h3{margin:0 0 9px;font-size:14px}
@@ -145,3 +144,5 @@
 .ic-note-workbench .ic-note-history th:first-child{width:90px}
 .ic-note-workbench .ic-note-history th:nth-child(2){width:22%}
 @media(max-width:680px){.ic-note-workbench-split{grid-template-columns:minmax(130px,35%) minmax(0,1fr)}.ic-coaching-note-dialog .ic-note-workbench-roster{padding:10px 6px}.ic-note-workbench-roster .ic-group-notes-members{margin:0 -6px 8px}.ic-note-workbench-roster .ic-note-person{padding:8px 6px}.ic-note-workbench .ic-note-dialog-body{padding:10px}.ic-note-workbench-candidate{flex-wrap:wrap}.ic-note-workbench .ic-note-history table{min-width:340px}}
+
+.ic-note-workbench .ic-note-resize-handle{cursor:nwse-resize!important;min-width:115px;white-space:nowrap;touch-action:none;user-select:none}
