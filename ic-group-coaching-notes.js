@@ -21,7 +21,7 @@ async function mount(host,{workspace,active}){
  try{
  groups=workspace.has('coach')?await workspace.groupCoachingNotes('directory'):[];
  if(workspace.has('hr_admin')){
-  const [roster,people]=await Promise.all([workspace.groups('read'),workspace.coachingPeople()]);
+  const [roster,people]=await Promise.all([workspace.groups('read'),workspace.transport?workspace.rpc('professional',null,{},org).then(d=>d?.snapshot?.people||d?.people):workspace.coachingPeople()]);
   const known=new Map(groups.map(g=>[g.id,g])),byPerson=new Map(people.map(p=>[p.id,p]));
   for(const g of roster.groups.filter(g=>String(g.category).toLowerCase()==='coaching')){
    const existing=known.get(g.id),assigned=new Set((existing?.members||[]).map(p=>p.id));
