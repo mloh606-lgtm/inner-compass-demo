@@ -82,7 +82,8 @@ window.ICWorkspace=(()=>{
  }
  async function delivery(action,payload={}){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const id=org.id;const {data,error}=await sb.rpc('ic_delivery_setup',{p_org:id,p_action:action,p_payload:payload});if(error)throw Error(error.message);if(org?.id!==id)throw Error('Organisation changed');return data}
  async function deliverySubmissions(deliveryId){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const id=org.id;const {data,error}=await sb.rpc('ic_delivery_submissions',{p_org:id,p_delivery:deliveryId});if(error)throw Error(error.message);if(org?.id!==id||!Array.isArray(data))throw Error('Invalid submission register');return data}
- return {deliverySubmissions,delivery,init,rpc,curriculum,passport,campaigns,groups,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ async function deliveryReconcile(deliveryId,attempt=null,assignment=null,reason=null){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const id=org.id;const {data,error}=await sb.rpc('ic_delivery_reconcile',{p_org:id,p_delivery:deliveryId,p_attempt:attempt,p_assignment:assignment,p_reason:reason});if(error)throw Error(error.message);if(org?.id!==id||!org.roles.includes('hr_admin')||(attempt?data?.ok!==true:!Array.isArray(data)))throw Error('Invalid reconciliation response');return data}
+ return {deliveryReconcile,deliverySubmissions,delivery,init,rpc,curriculum,passport,campaigns,groups,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
 
 
