@@ -16,9 +16,21 @@ async function mountHistory(host,workspace,person,live){
  catch(_){if(live()&&host.isConnected)host.textContent='Coaching notes unavailable. Refresh to retry.'}
 }
 async function mount(host,{workspace,active}){
- const org=workspace.org?.id,live=()=>active()&&workspace.org?.id===org&&workspace.has('coach')&&host.isConnected;
+ const org=workspace.org?.id,live=()=>active()&&workspace.org?.id===org&&(workspace.has('coach')||workspace.has('hr_admin'))&&host.isConnected;
  host.textContent='Loading coaching groups…';let groups;
- try{groups=await workspace.groupCoachingNotes('directory')}catch(_){if(live())host.textContent='Coaching groups unavailable. Refresh to retry.';return}
+ try{
+ groups=workspace.has('coach')?await workspace.groupCoachingNotes('directory'):[];
+ if(workspace.has('hr_admin')){
+  const [roster,people]=await Promise.all([workspace.groups('read'),workspace.coachingPeople()]);
+  const known=new Map(groups.map(g=>[g.id,g])),byPerson=new Map(people.map(p=>[p.id,p]));
+  for(const g of roster.groups.filter(g=>String(g.category).toLowerCase()==='coaching')){
+   const existing=known.get(g.id),assigned=new Set((existing?.members||[]).map(p=>p.id));
+   const members=roster.memberships.filter(m=>m.group_id===g.id&&!m.to_date&&byPerson.has(m.person_id)).map(m=>({...byPerson.get(m.person_id),assigned:assigned.has(m.person_id)}));
+   known.set(g.id,{id:g.id,name:g.name,closed:!!g.closed_at,members,canRead:!!existing});
+  }
+  groups=[...known.values()];
+ }
+ }catch(_){if(live())host.textContent='Coaching groups unavailable. Refresh to retry.';return}
  if(!live())return;
  const directory=el('section'),title=el('h2','Coaching groups'),search=el('input'),list=el('div'),panel=el('section');
  search.type='search';search.placeholder='Find coaching group';search.setAttribute('aria-label','Find coaching group');
@@ -38,7 +50,7 @@ async function mount(host,{workspace,active}){
  function dirty(){return !!note.value.trim()}function canLeave(){return !dirty()||confirm('Discard unsaved coaching note?')}
  function today(){const d=day();return d.year+'-'+d.month+'-'+d.day}
  function drawMembers(){members.replaceChildren();const q=find.value.trim().toLowerCase(),t=el('table'),b=el('tbody');t.style.width='100%';
- for(const p of g.members.filter(p=>[p.name,p.employee_ref].join(' ').toLowerCase().includes(q))){const row=el('tr'),cell=el('td'),btn=button(p.name,()=>{if(busy||p.id===selected?.id||!canLeave())return;select(p)});btn.setAttribute('aria-pressed',String(p.id===selected?.id));cell.append(btn,el('small',p.employee_ref||''));cell.style.cssText='display:flex;flex-direction:column;align-items:flex-start';const count=el('td',loaded?String(records.filter(n=>n.person_id===p.id).length):'—');count.title='Recorded notes';row.append(cell,count);b.append(row)}
+ for(const p of g.members.filter(p=>[p.name,p.employee_ref].join(' ').toLowerCase().includes(q))){const row=el('tr'),cell=el('td'),btn=button(p.name,()=>{if(busy||p.id===selected?.id||!canLeave())return;select(p)});btn.setAttribute('aria-pressed',String(p.id===selected?.id));btn.disabled=p.assigned===false;cell.append(btn,el('small',p.assigned===false?'Coach access not assigned':p.employee_ref||''));cell.style.cssText='display:flex;flex-direction:column;align-items:flex-start';const count=el('td',loaded?String(records.filter(n=>n.person_id===p.id).length):'—');count.title='Recorded notes';row.append(cell,count);b.append(row)}
  t.append(b);members.append(t);if(!b.children.length)members.append(el('p','No matching candidates.'))}
  function drawHistory(){historyTitle.textContent=selected?selected.name+' · Group notes':'Group coaching notes';if(loaded)history(historyHost,selected?records.filter(n=>n.person_id===selected.id):records)}
  function select(p){selected=p;pending=null;form.hidden=!p||g.closed;form.dataset.soapDirty='false';note.value='';date.value=today();date.max=today();note.disabled=date.disabled=save.disabled=false;feedback.textContent='';name.textContent=p?p.name:'Select a candidate';drawMembers();drawHistory();if(p&&!g.closed)note.focus()}
@@ -52,7 +64,7 @@ async function mount(host,{workspace,active}){
  catch(_){if(valid())feedback.textContent='Save not confirmed. Retry the same note.'}
  finally{busy=false;if(valid())save.disabled=false}
  };
- drawMembers();historyHost.textContent='Loading notes…';await reload();
+ drawMembers();if(!workspace.has('coach')||g.canRead===false){historyHost.textContent='Assign an authorised coach to the candidates before recording or viewing private coaching notes.';return}historyHost.textContent='Loading notes…';await reload();
  }
 }
 root.ICGroupCoachingNotes={mount,mountHistory,history};
