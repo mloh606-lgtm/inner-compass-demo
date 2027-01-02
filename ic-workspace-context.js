@@ -39,10 +39,10 @@ window.ICWorkspace=(()=>{
   const read=async(name,payload={})=>{const {data,error}=await sb.rpc(name,{p_org:id,p_action:'read',p_payload:payload});if(error)throw Error(error.message);return data};
   // The production bank intentionally excludes Transport Group's isolated practice records.
   const legacyOnly=id===T;
-  const result=await Promise.allSettled([read('ic_r03_management'),read('ic_r075_passport',{scope:'hr'}),legacyOnly?Promise.resolve(null):read('ic_r01_bank'),distinctions('read')]);
+  const result=await Promise.allSettled([read('ic_r03_management'),read('ic_r075_passport',{scope:'hr'}),legacyOnly?Promise.resolve(null):read('ic_r01_bank'),distinctions('read'),legacyOnly?Promise.resolve(null):sb.rpc('ic_assessment_current',{p_org:id}).then(({data,error})=>{if(error)throw Error(error.message);return data})]);
   const get=i=>result[i].status==='fulfilled'?result[i].value:null;
-  const m=get(0),p=get(1),b=get(2),d=get(3);
-  return {bankMode:legacyOnly?'legacy_only':'organisation_bank',management:m?.organisation?.id===id&&Array.isArray(m.evidence)?m:null,passport:Array.isArray(p?.people)&&Array.isArray(p?.actions)?p:null,bank:b?.organisation?.id===id&&Array.isArray(b.assignments)?b:null,distinctions:Array.isArray(d)?d.filter(x=>x.org_id===id):null};
+  const m=get(0),p=get(1),b=get(2),d=get(3),current=get(4);if(org?.id!==id||!org.roles.includes('hr_admin'))throw Error('Organisation changed');
+  return {currentAssessments:Array.isArray(current?.assignments)&&Array.isArray(current?.competencies)?current:null,bankMode:legacyOnly?'legacy_only':'organisation_bank',management:m?.organisation?.id===id&&Array.isArray(m.evidence)?m:null,passport:Array.isArray(p?.people)&&Array.isArray(p?.actions)?p:null,bank:b?.organisation?.id===id&&Array.isArray(b.assignments)?b:null,distinctions:Array.isArray(d)?d.filter(x=>x.org_id===id):null};
  }
  // R14.1: scoped read-only source loader; downstream projections never grant access.
  async function calendarEvents(action,payload={}){
