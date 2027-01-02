@@ -73,3 +73,11 @@ body.ic-one .shell>main>#view .ac-desk:not(.ah-desk)> .ac-scroll{flex:1 1 0;min-
 body.ic-one .shell>main>#view .ac-desk:not(.ah-desk) .ac-table td{padding:4px 7px!important;line-height:1.3}
 .ac-desk:not(.ah-desk) .ac-open{white-space:nowrap}
 @media(max-width:600px){body.ic-one .shell>main>#view .ac-desk:not(.ah-desk):has(> .ac-scroll){height:calc(100dvh - 80px)}}
+
+/* Compact, aligned Action Centre controls */
+.ac-desk .ac-range{display:flex;flex:1 0 100%;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0;border-top:1px solid var(--ac-line)}
+.ac-range-title{font-size:11px;font-weight:700;margin-right:4px}.ac-range label{display:flex;align-items:center;gap:5px;font-size:11px}.ac-range-spacer{flex:1}
+.ac-desk .ac-filters{align-items:end;gap:8px}.ac-desk .ac-filters label{flex:1 1 100px}.ac-desk .ac-filters .ac-search{flex:2 1 180px}
+body.ic-one .shell>main>#view .ac-desk .ac-filters input,body.ic-one .shell>main>#view .ac-desk .ac-filters select,body.ic-one .shell>main>#view .ac-desk .ac-range input,body.ic-one .shell>main>#view .ac-desk .ac-range select{box-sizing:border-box;height:30px;min-height:30px;border:1px solid #ccd8d1;border-radius:4px;background:#fff;color:#123d42;font-size:12px;padding:4px 7px}
+.ac-desk .ac-range button{height:30px;white-space:nowrap}.ac-desk .ac-range [data-ac-shift]{width:30px;font-size:19px;line-height:1;padding:0}.ac-desk .ac-range [data-ac-group-action]{background:var(--ac-mid);color:#fff}.ac-desk .ac-range [data-ac-group-action]:disabled{opacity:.5}
+.ac-desk:not(.ah-desk) .ac-table th:nth-child(5){width:17%}.ac-desk:not(.ah-desk) .ac-table th:nth-child(4){width:11%}.ac-desk:not(.ah-desk) .ac-table td{overflow-wrap:normal;word-break:normal}
