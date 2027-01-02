@@ -13,7 +13,11 @@ window.ICOne=(()=>{
  const active=['ic7_candidate','questionnaire'].includes(route)?'ic7_candidate':['ic7_reports','report','client','briefing','printcenter'].includes(route)?'ic7_reports':['ic7_hr','admin'].includes(route)?'ic7_hr':'ic7_coach';
  return ['professional',active,[['ic7_coach','Coaching',pro('ic7_coach')],['ic7_candidate','NADI assessments',pro('ic7_candidate')],['ic7_reports','Professional reports',pro('ic7_reports')],['ic7_hr','NADI records',pro('ic7_hr')]]];
  }
- return {main,pro,nav,tabs,professional};
+ function assessmentHeader(active){
+ const items=[['catalogue','Inventory','#assessments/organisation/catalogue'],['registration','Cohort registration','#campaigns/registration'],['register','Campaigns','#campaigns/register'],['followup','Tracker','#campaigns/followup'],['analysis','Analysis','#campaigns/analysis']];
+ return '<div class="pagehead ic-assessment-title"><div><h1>Assessments</h1></div></div><nav class="ic-one-tabs ic-assessment-tabs no-print" aria-label="Assessment navigation">'+items.map(([id,title,href])=>'<a href="'+href+'"'+(id===active?' class="is-active" aria-current="page"':'')+'>'+title+'</a>').join('')+'</nav>';
+ }
+ return {main,pro,nav,tabs,professional,assessmentHeader};
 })();
 
 /* R11.1: IDEAS is a live navigation guide on Talent Intelligence, not an assessment stage. */
