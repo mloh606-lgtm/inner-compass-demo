@@ -97,8 +97,26 @@ window.ICWorkspace=(()=>{
  async function coachingPeople(){if(!org||!org.roles.some(r=>['hr_admin','coach','assessor'].includes(r)))throw Error('Professional access required');const id=org.id,roles=org.roles.slice().sort().join(',');const {data,error}=await sb.rpc('ic_coaching_people',{p_org:id});if(error)throw Error(error.message);if(org?.id!==id||org.roles.slice().sort().join(',')!==roles||!Array.isArray(data))throw Error('People scope not confirmed');return data}
  async function myCoachingInterventions(){if(!org||!org.roles.includes('employee'))throw Error('Employee access required');const id=org.id;const {data,error}=await sb.rpc('ic_my_coaching_interventions',{p_org:id});if(error)throw Error(error.message);if(org?.id!==id||!org.roles.includes('employee')||!Array.isArray(data))throw Error('Intervention scope not confirmed');return data}
  async function myCoachingAppointments(){if(!org||!org.roles.includes('employee'))throw Error('Employee access required');const id=org.id;const {data,error}=await sb.rpc('ic_my_coaching_appointments',{p_org:id});if(error)throw Error(error.message);if(org?.id!==id||!org.roles.includes('employee')||!Array.isArray(data))throw Error('Appointment scope not confirmed');return data}
+ async function coachingGroupAccess(action,groupId,coachId=null,progress=()=>{}){
+  if(!org||!org.roles.includes('system_admin')||!org.roles.includes('hr_admin'))throw Error('System administrator with HR access required');
+  const scope=org.id,check=()=>{if(org?.id!==scope||!org.roles.includes('system_admin')||!org.roles.includes('hr_admin'))throw Error('Organisation or permissions changed')};
+  const call=async(name,args={})=>{check();const {data,error}=await sb.rpc(name,{p_org:scope,...args});if(error)throw Error(error.message);check();return data};
+  const [register,memberships]=await Promise.all([groups('read'),call('ic6_admin_memberships')]);check();
+  const group=register.groups.find(g=>g.id===groupId&&String(g.category).toLowerCase()==='coaching'&&!g.closed_at);
+  if(!group)throw Error('Active coaching group required');
+  const ids=[...new Set(register.memberships.filter(m=>m.group_id===groupId&&!m.to_date).map(m=>m.person_id))];
+  if(memberships?.organisation?.id!==scope||!Array.isArray(memberships.memberships))throw Error('Coach register not confirmed');
+  const coaches=scope===T?[]:memberships.memberships.filter(m=>m.role==='coach'&&m.active===true).map(m=>({id:m.user_id,label:m.email||m.user_id}));
+  if(action==='list')return {coaches,count:ids.length,restricted:scope===T};
+  if(action!=='assign'||!coaches.some(x=>x.id===coachId)||!ids.length)throw Error('Choose an active coach and non-empty group');
+  const access=await call('ic6_admin_candidate_access');if(!Array.isArray(access?.grants))throw Error('Existing coach assignment register unavailable');
+  const assigned=new Set(access.grants.filter(g=>g.user_id===coachId&&g.role==='coach').map(g=>g.person_id));let completed=ids.filter(id=>assigned.has(id)).length;
+  try{for(const person of ids){if(assigned.has(person))continue;const result=await call('ic6_set_candidate_access',{p_user:coachId,p_role:'coach',p_person:person,p_active:true});if(result!==true)throw Error('Assignment not confirmed');completed++;progress(completed,ids.length)}}
+  catch(err){throw Error(completed+' of '+ids.length+' candidate assignments confirmed. Retry to assign the remainder. '+err.message)}
+  return {count:ids.length,assigned:completed};
+ }
  async function groupCoachingNotes(action,{group=null,person=null,id=null,note=null,date=null}={}){if(!org||!org.roles.includes('coach'))throw Error('Assigned coach access required');const scope=org.id;const {data,error}=await sb.rpc('ic_group_coaching_notes',{p_org:scope,p_action:action,p_group:group,p_person:person,p_id:id,p_note:note,p_date:date});if(error)throw Error(error.message);if(org?.id!==scope||!org.roles.includes('coach')||(action==='save'?data?.ok!==true||data.id!==id:!Array.isArray(data)))throw Error('Coaching note response not confirmed');return data}
- return {groupCoachingNotes,coachingClientSnapshot,coachingPeople,myCoachingInterventions,myCoachingAppointments,coachingSessions,coachingDevelopmentRegister,legacyCoachingHistory,interventionSessions,startCoachingAction,coachingInterventions,updateCoachingIntervention,cohortAdmin,nadiReport,deliveryPublish,deliveryReconcile,deliverySubmissions,delivery,init,rpc,curriculum,passport,campaigns,groups,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ return {coachingGroupAccess,groupCoachingNotes,coachingClientSnapshot,coachingPeople,myCoachingInterventions,myCoachingAppointments,coachingSessions,coachingDevelopmentRegister,legacyCoachingHistory,interventionSessions,startCoachingAction,coachingInterventions,updateCoachingIntervention,cohortAdmin,nadiReport,deliveryPublish,deliveryReconcile,deliverySubmissions,delivery,init,rpc,curriculum,passport,campaigns,groups,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
 
 
