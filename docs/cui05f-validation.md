@@ -1,0 +1,3 @@
+# CUI-05F consolidated regression
+
+All five CUI-04B through CUI-05C migrations executed together in a transaction and rolled back. Session RLS true; anonymous session and legacy RPC execute false; authenticated session RPC execute true; authenticated direct session SELECT false. Unauthenticated read/save/legacy retrieval rejected. Separate catalog query confirmed both new tables absent and legacy session table present. Seven workspace inline scripts and context JS parsed successfully; all four coaching APIs defined and exported. Cache version cui05c confirmed. Pending: original assessment report renderer integration (05D), authenticated positive and cross-person tests, historical data shape and browser/export acceptance. No production deployment.
