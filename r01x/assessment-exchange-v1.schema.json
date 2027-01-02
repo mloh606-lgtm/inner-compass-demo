@@ -21,7 +21,7 @@
           "version": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S"},
           "completed_at": {"type": "string", "format": "date-time"},
           "native_scores": {"type": "object", "minProperties": 1, "additionalProperties": true},
-          "dimensions": {"type": "object", "additionalProperties": true},
+          "dimensions": {"type": "object", "description": "Original provider dimensions. Direct competency transfer is permitted only for an independently validated mapping to the exact assessment version and a provider dimension object containing the registered scale_version and integer level 1–5. Untagged, differently scaled or unmapped dimensions remain original result evidence without a competency level.", "additionalProperties": true},
           "strengths": {"type": "array"},
           "development": {"type": "array"}
         },

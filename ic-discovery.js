@@ -1,8 +1,8 @@
 /* R07.5: evidence maturity only; not a performance rating or promotion decision. */
 window.ICDiscovery=(()=>{
  const names=['Identify','Develop','Explore','Apply','Story'];
- const labels={missing:'Missing',pending_validation:'Review pending',expired:'Expired',verified:'Verified'};
- function evaluate({pathway,personId,requirements=[],evidence=[],asOf}){
+ const labels={missing:'Missing',pending_validation:'Review pending',available:'Current evidence available',expired:'Expired',verified:'Verified'};
+ function evaluate({pathway,personId,requirements=[],evidence=[],currentSources=[],asOf}){
   if(!pathway||pathway.status!=='approved')return {visibility:null,state:'not_configured',gates:[],nextAction:'Confirm applicable approved pathway'};
   if(!personId||!Number.isFinite(Date.parse(asOf)))throw Error('Employee and evaluation date required');
   const now=Date.parse(asOf),req=requirements.filter(r=>r.pathway_id===pathway.id&&r.version===pathway.version&&r.org_id===pathway.org_id);
@@ -11,8 +11,8 @@ window.ICDiscovery=(()=>{
     const matches=evidence.filter(x=>x.person_id===personId&&x.pathway_id===pathway.id&&x.version===pathway.version&&x.requirement_id===r.id&&x.org_id===r.org_id&&Number.isFinite(Date.parse(x.observed_at))&&Date.parse(x.observed_at)<=now).sort((a,b)=>Date.parse(b.observed_at)-Date.parse(a.observed_at));
     const valid=matches.find(x=>x.validation_state==='validated'&&(!r.validity_days||now-Date.parse(x.observed_at)<=r.validity_days*86400000));
     const expired=matches.some(x=>x.validation_state==='validated');
-    const pending=matches.some(x=>x.validation_state==='pending');
-    return {id:r.id,mandatory:r.mandatory,state:valid?'verified':pending?'pending_validation':expired?'expired':'missing',label:r.instrument_ref||r.curriculum_ref||r.evidence_type,sourceKind:valid?.source_kind};
+    const pending=matches.some(x=>x.validation_state==='pending');const available=currentSources.some(x=>x.person_id===personId&&x.pathway_id===pathway.id&&x.version===pathway.version&&x.requirement_id===r.id&&Number.isFinite(Date.parse(x.observed_at))&&Date.parse(x.observed_at)<=now&&(!r.validity_days||now-Date.parse(x.observed_at)<=r.validity_days*86400000));
+    return {id:r.id,mandatory:r.mandatory,state:valid?'verified':pending?'pending_validation':available?'available':expired?'expired':'missing',label:r.instrument_ref||r.curriculum_ref||r.evidence_type,sourceKind:valid?.source_kind};
    });
    const mandatory=items.filter(x=>x.mandatory);
    let state=!items.length?'not_configured':!mandatory.length?'not_applicable':mandatory.every(x=>x.state==='verified')?'verified':'open';
@@ -26,7 +26,7 @@ window.ICDiscovery=(()=>{
   return {visibility,state:configured?'evaluated':'not_configured',gates,nextAction:!configured?'Complete pathway configuration':item?next.name+' — '+labels[item.state]+': '+item.label:next?next.name+' — corroborate independent evidence':complete?'Maintain current evidence':'Review pathway standards'};
  }
  function rows(d){return d.people.map(p=>{const active=d.assignments.filter(a=>a.person_id===p.id).map(a=>d.pathways.find(x=>x.id===a.pathway_id&&x.version===a.version&&x.status==='approved')).filter(Boolean);
- const pathway=active.length===1?active[0]:null;const evaluation=evaluate({pathway,personId:p.id,requirements:d.requirements,evidence:d.evidence,asOf:d.asOf});
+ const pathway=active.length===1?active[0]:null;const evaluation=evaluate({pathway,personId:p.id,requirements:d.requirements,evidence:d.evidence,currentSources:d.current_sources||[],asOf:d.asOf});
  if(active.length>1){evaluation.state='conflict';evaluation.nextAction='Resolve conflicting approved pathways'}
  return {p,pathway,evaluation,actions:d.actions.filter(a=>a.person_id===p.id)};})}
  // Canonical indicators: the Passport and register share the same gate evaluation.
