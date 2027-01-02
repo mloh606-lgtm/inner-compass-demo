@@ -25,3 +25,6 @@
 
 /* R15.47 increment 2 */
 .ic-coaching-horizons{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ic-coaching-horizons button{padding:5px 10px;border:1px solid #d8ded8;border-radius:4px;background:transparent}.ic-coaching-directory details{margin:5px 0 8px}.ic-coaching-directory summary{cursor:pointer;font-size:12px;color:inherit}
+
+/* R15.47 increment 3: compact group register */
+.ic-coaching-directory .ic-coaching-group-link{border:0;background:transparent;color:#205956;font-weight:600;text-align:left;padding:3px 0;cursor:pointer;white-space:normal}.ic-coaching-group-link:hover{text-decoration:underline}.ic-coaching-group-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.ic-coaching-directory table th:not(:first-child),.ic-coaching-directory table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
