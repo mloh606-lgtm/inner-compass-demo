@@ -22,7 +22,7 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
   const subject=fields.personId?persons.get(fields.personId):null;
   if(fields.personId&&!subject)return;
   const uid=key(org,source,id);
-  rows.set(uid,{id:uid,org,source,sourceId:id,category,title:fields.title,personId:fields.personId||null,person:subject?.name||null,department:subject?.career?.department||subject?.team||null,owner:str(fields.owner)||null,campaignId:fields.campaignId||null,status:fields.status,task:fields.task!==false,due:date(fields.due),start:date(fields.start),end:date(fields.end),observed:stamp(fields.observed),route:fields.route});
+  rows.set(uid,{id:uid,org,source,sourceId:id,category,title:fields.title,personId:fields.personId||null,person:subject?.name||null,department:subject?.career?.department||subject?.team||null,owner:str(fields.owner)||null,campaignId:fields.campaignId||null,groupId:fields.groupId||null,status:fields.status,task:fields.task!==false,due:date(fields.due),start:date(fields.start),end:date(fields.end),observed:stamp(fields.observed),route:fields.route});
  };
  // A canonical bank assignment replaces the same legacy assignment; never duplicate it by campaign.
  const assignments=new Map(),conflicted=new Set();
@@ -50,7 +50,7 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
  }
  const m=sources.management;
  if(m?.organisation?.id===org&&Array.isArray(m.evidence)){
-  coverage.management='available';const current=new Map();
+  coverage.management='available';const current=new Map();const groupOf=r=>/^trm:group:([0-9a-f-]{36}):/i.exec(String(r.track_ref||''))?.[1]||null;
   for(const r of m.evidence){
    if(!scope(r,org)){coverage.management='partial';continue}
    // Organisation-level critical-role and other non-action evidence belongs to intelligence, not the person work register.
@@ -58,13 +58,13 @@ function build({org,people,sources={},campaigns=null,campaignDetails=[],appointm
    if(!personOK(r)){coverage.management='partial';continue}
    if(r.validation_state==='pending'){
     // A validation request is work for a reviewer, not an approved talent action or completed evidence.
-    add('evidence_review',r.id,r.domain,{title:'Validate: '+(str(r.title)||'Evidence'),status:'awaiting_review',personId:r.person_id,observed:r.observed_at,route:{kind:'evidence',personId:r.person_id,recordId:r.id}});continue;
+    add('evidence_review',r.id,r.domain,{title:'Validate: '+(str(r.title)||'Evidence'),status:'awaiting_review',personId:r.person_id,groupId:groupOf(r),observed:r.observed_at,route:{kind:'evidence',personId:r.person_id,recordId:r.id}});continue;
    }
    if(r.validation_state!=='validated'||!stamp(r.observed_at)||Date.parse(r.observed_at)>now)continue;
    const track=key(r.person_id,r.domain,r.role_ref||null,r.track_ref||r.id),prev=current.get(track);
    if(!prev||Date.parse(r.observed_at)>Date.parse(prev.observed_at)||(Date.parse(r.observed_at)===Date.parse(prev.observed_at)&&r.id>prev.id))current.set(track,r);
   }
-  for(const r of current.values())add('management',r.id,r.domain,{title:r.title,status:state(r.status),personId:r.person_id,due:r.review_date,owner:r.owner,observed:r.observed_at,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Relationship'}});
+  for(const r of current.values())add('management',r.id,r.domain,{title:r.title,status:state(r.status),personId:r.person_id,groupId:groupOf(r),due:r.review_date,owner:r.owner,observed:r.observed_at,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Relationship'}});
  }
  const p=sources.passport;
  if(p&&Array.isArray(p.people)&&Array.isArray(p.actions)&&(!p.org_id||p.org_id===org)&&(!p.organisation?.id||p.organisation.id===org)){
