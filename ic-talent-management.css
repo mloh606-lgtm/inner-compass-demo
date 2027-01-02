@@ -59,3 +59,60 @@
 .r02 .r08-register table{table-layout:auto}
 .r02 .r08-grid .r08-register th:nth-child(3),.r02 .r08-grid .r08-register td:nth-child(3){min-width:78px;white-space:normal;overflow-wrap:normal}
 @media(max-width:760px){.r02 .r08-register table{min-width:640px}.r02 .r08-grid .r08-register table{min-width:380px}}
+
+/* TI universal: only the Intelligence workspace, never the shared Settings/card styles. */
+.r02.r02-intelligence{--ti-ink:#123d38;--ti-green:#23615d;--ti-gold:#b79a5e;--ti-line:#d7dcd3;--ti-paper:#faf9f4;width:100%;max-width:1122px;color:var(--ti-ink)}
+.r02-intelligence .ti-heading{position:relative!important;align-items:center;justify-content:space-between}
+.r02-intelligence .ti-access:has(#r02-status:empty){display:none}
+.r02-intelligence .ti-access:not(:has(#r02-status:empty)){padding:6px 0}
+.r02-intelligence .ti-utilities{position:relative;z-index:9;margin-left:auto;flex:0 0 auto}
+.r02-intelligence .ti-utilities summary{cursor:pointer;font-weight:650;color:var(--ti-green);padding:7px 9px;border:1px solid var(--ti-line);border-radius:3px;background:#fff;white-space:nowrap}
+.r02-intelligence .ti-utilities>div{position:absolute;right:0;top:calc(100% + 4px);width:min(380px,80vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:white;border:1px solid var(--ti-line);border-top:2px solid var(--ti-gold);padding:8px;box-shadow:0 6px 20px #123d3820}
+.r02-intelligence .ti-utilities>div>a{padding:8px;color:var(--ti-green);font-weight:600;text-decoration:none}
+.r02-intelligence .ti-utilities>div>a:hover,.r02-intelligence .ti-utilities>div>a:focus-visible{background:#e9f0eb}
+.r02-intelligence .ti-utilities .r11-ideas{grid-column:1/-1;margin-top:5px}
+.r02-intelligence .ti-domains{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0 0 10px;border-block:1px solid var(--ti-line);background:#fff;overflow:visible}
+.r02-intelligence .ti-domains :is(button,a){background:transparent;color:var(--ti-ink);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 5px;font-size:13px;font-weight:600;min-width:0;white-space:normal}
+.r02-intelligence .ti-domains :is(button,a).active{background:#e9f0eb;color:var(--ti-ink);border-bottom-color:var(--ti-gold);font-weight:750}
+.r02-intelligence button:focus-visible,.r02-intelligence a:focus-visible,.r02-intelligence summary:focus-visible,.r02-intelligence select:focus-visible{outline:2px solid var(--ti-green);outline-offset:2px}
+.r02-intelligence .ti-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;min-height:32px;align-items:center;padding-bottom:9px;border-bottom:1px solid var(--ti-gold)}
+.r02-intelligence .ti-controls select{border:1px solid var(--ti-line);border-radius:3px;background:#fff;padding:6px 24px 6px 8px;min-height:32px;max-width:100%;font-size:12px}
+.r02-intelligence #r02-analytics{min-width:0}
+.r02-intelligence #r02-analytics .r02-metrics{gap:0;background:#fff;border-block:1px solid var(--ti-line);grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin:0 0 10px}
+html body.ic-one .shell>main>#view .r02-intelligence .r02-metrics>div,.r02-intelligence .r02-metrics>div{background:transparent!important;border:0!important;border-right:1px solid var(--ti-line)!important;border-radius:0!important;padding:9px 12px!important;box-shadow:none!important;min-width:0}
+html body.ic-one .shell>main>#view .r02-intelligence .r02-metrics>div:last-child,.r02-intelligence .r02-metrics>div:last-child{border-right:0!important}
+.r02-intelligence .r02-metrics strong{color:var(--ti-ink);font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.r02-intelligence .r02-metrics small{min-height:2.5em;font-size:11px;line-height:1.25}
+.r02-intelligence #r02-analytics section{background:#fff;border:1px solid var(--ti-line);border-top:2px solid var(--ti-gold);border-radius:0;box-shadow:none;padding:10px 12px;margin-bottom:9px}
+.r02-intelligence #r02-analytics section section{border:0;border-top:1px solid var(--ti-line);padding:9px 0 0;margin-bottom:6px}
+.r02-intelligence #r02-analytics section h2{font-size:14px;color:var(--ti-ink);margin:0 0 8px}
+.r02-intelligence .r02-table{max-height:300px;border:0;border-bottom:1px solid var(--ti-line);border-radius:0}
+.r02-intelligence .r02-table th,.r02-intelligence .r04-matrix th[scope=row]{background:#e8eadd;color:var(--ti-ink);border-bottom:1px solid var(--ti-gold)}
+.r02-intelligence .r02-table th,.r02-intelligence .r02-table td{padding:7px 8px;overflow-wrap:normal;line-height:1.35}
+.r02-intelligence .r02-table td{overflow-wrap:anywhere}
+.r02-intelligence .r02-table tbody tr:nth-child(even){background:#f8f9f5}
+.r02-intelligence .r08-grid{gap:10px}
+.r02-intelligence .r08-list>div{padding:5px 0;gap:10px;min-width:0}
+.r02-intelligence .r08-list>div span{min-width:0}
+.r02-intelligence .r08-bar{background:#e8ece7;height:5px}
+.r02-intelligence .r08-bar i{background:var(--ti-green)}
+.r02-intelligence .r08-attention>div{border-left:2px solid var(--ti-gold);min-width:0}
+.r02-intelligence .r08-attention strong{font-variant-numeric:tabular-nums;color:var(--ti-ink)}
+.r02-intelligence .r08-finance{border:0;border-left:2px solid var(--ti-gold);border-radius:0;background:#f3f2e9;color:#44564f}
+.r02-intelligence .r08-link,.r02-intelligence .r08-legend summary{color:var(--ti-green)}
+.r02-intelligence .r08-link:hover{text-decoration:underline}
+.r02-intelligence .r08-legend{margin:8px 0}
+@media(max-width:760px){.r02-intelligence .ti-domains{grid-template-columns:repeat(3,minmax(0,1fr))}.r02-intelligence .ti-domains :is(button,a){padding:9px 4px}.r02-intelligence .ti-controls select{flex:1 1 135px}.r02-intelligence .ti-heading{flex-wrap:wrap}.r02-intelligence .r02-metrics small{min-height:0}}
+@media print{.r02-intelligence .ti-utilities,.r02-intelligence .ti-domains,.r02-intelligence .ti-controls,.r02-intelligence .ti-access{display:none!important}.r02-intelligence .r02-table{max-height:none;overflow:visible}.r02-intelligence .r08-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r02-intelligence #r02-analytics section{break-inside:avoid}.r02-intelligence .r08-legend{display:block}}
+
+.r02-intelligence .ti-attention-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.r02-intelligence .ti-attention-links a{font-weight:650;color:var(--ti-green);text-decoration:none}
+.r02-intelligence .ti-attention-links a:hover{text-decoration:underline}
+.r02-intelligence .ti-succession-path{border-top:1px solid var(--ti-line);padding:9px 0;margin:0;overflow-wrap:anywhere}
+
+.r02-intelligence .ti-domains a{text-align:center;text-decoration:none;display:grid;place-items:center}
+html body.ic-one .shell>main>#view .r02-intelligence #ti-discovery-body>.ic-passport>.pagehead,.r02-intelligence #ti-discovery-body>.ic-passport>.pagehead{display:none!important}
+.r02-intelligence #ti-discovery-body>.ic-passport{max-width:none;margin:0}
+
+/* Win the shared shell's transparent-tab rule only within Intelligence. */
+html body.ic-one .shell>main>#view .r02-intelligence .ti-domains :is(button,a).active{background:#e9f0eb!important;color:#123d38!important;border-bottom-color:#b79a5e!important}
