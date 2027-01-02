@@ -6,7 +6,7 @@ begin
  for g in select * from (values('H','High Potential','Talent pool'),('S','Succession Pool','Succession'),('R','Ready Now','Career'),('M','Mentors','Development')) x(code,name,category) loop
   insert into inner_compass.talent_groups(org_id,name,category,description) values(oid,g.name,g.category,'Initial membership based on approved talent distinctions.') returning id into gid;
   insert into inner_compass.talent_group_memberships(org_id,group_id,person_id,from_date,admission_reason)
-  select distinct oid,gid,t.person_id,d,'Initial admission based on approved '+g.name+' distinction.' from inner_compass.talent_distinctions t where t.org_id=oid and t.code=g.code and t.state='approved';
+  select distinct oid,gid,t.person_id,d,'Initial admission based on approved '||g.name||' distinction.' from inner_compass.talent_distinctions t where t.org_id=oid and t.code=g.code and t.state='approved';
   get diagnostics n=row_count;
   if g.code='M' then
    select person_id into pid from inner_compass.talent_group_memberships where org_id=oid and group_id=gid order by person_id limit 1;
