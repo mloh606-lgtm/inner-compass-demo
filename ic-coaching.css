@@ -120,3 +120,28 @@
 @media(max-width:760px){.ic-coaching-desk .ic-coaching-directory,.ic-coaching-desk .ic-coaching-group{padding:10px}.ic-coaching-directory-head{gap:10px}.ic-coaching-desk .ic-coaching-metrics button{padding:3px 8px}.ic-coaching-desk .ic-coaching-horizons button{padding:6px 8px}.ic-coaching-filters select{max-width:100%}:is(.ic-coaching-workspace,.ic-coaching-desk) .cui-client-grid{grid-template-columns:1fr}.cui-client-grid [data-coaching-record]{border-left:0!important;padding:0!important}.coaching-client-scroll{max-height:30vh}.ic-group-coaching-heading p{margin-left:0!important}.ic-group-notes-roster-table th:nth-child(2),.ic-group-notes-roster-table td:nth-child(2){width:45px}.ic-group-notes-roster-table th:last-child,.ic-group-notes-roster-table td:last-child{width:120px}.ic-coaching-note-dialog{width:96vw;height:92vh}.ic-note-soap-fields{grid-template-columns:1fr}.ic-note-dialog-header,.ic-note-dialog-footer,.ic-note-dialog-body{padding:10px}.ic-note-dialog-header{flex-wrap:wrap}.ic-note-formats{float:none}}
 
 .ic-coaching-directory .ic-coaching-metrics small{display:inline;margin:0;font-size:11px}
+
+/* Group coaching workbench: roster and previous notes remain in one resizable window. */
+.ic-coaching-note-dialog.ic-note-workbench{width:min(1080px,94vw);height:min(720px,90vh)}
+.ic-note-workbench-split{display:grid;grid-template-columns:minmax(210px,27%) minmax(0,1fr);flex:1;min-height:0;overflow:hidden}
+.ic-coaching-note-dialog .ic-note-workbench-roster{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0;padding:15px 12px;background:#f5f6ef;border:0;border-right:1px solid var(--co-line);border-radius:0;box-shadow:none}
+.ic-note-workbench-roster h3{margin:0 0 9px;font-size:14px}
+.ic-note-workbench-roster input{width:100%;margin:0 0 10px}
+.ic-note-workbench-roster .ic-group-notes-members{flex:1;min-height:0;overflow:auto;max-height:none;margin:0 -12px 10px}
+.ic-note-workbench-roster .ic-note-person{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;border-bottom:1px solid var(--co-line);border-radius:0;padding:10px 12px;background:transparent;white-space:normal}
+.ic-note-workbench-roster .ic-note-person strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.ic-note-workbench-roster .ic-note-person small{display:block;font-size:11px;color:var(--co-muted)}
+.ic-note-workbench-roster .ic-note-person-count{font-variant-numeric:tabular-nums;flex:none}
+.ic-note-workbench-roster .ic-note-person[aria-pressed=true]{background:#e2ede6;box-shadow:inset 3px 0 #205956;border-color:var(--co-line)}
+.ic-note-workbench .ic-note-dialog-body{min-width:0;padding:15px 20px}
+.ic-note-workbench-candidate{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid var(--co-gold);padding-bottom:12px;margin-bottom:12px}
+.ic-note-workbench-candidate h3{font-size:19px;margin:0}
+.ic-coaching-note-dialog .ic-note-add-primary{background:#205956;color:white;border-color:#205956;white-space:nowrap;min-width:108px}
+.ic-coaching-note-dialog .ic-note-add-primary:hover:not(:disabled){background:#134743;color:white}
+.ic-coaching-note-dialog .ic-note-add-primary:disabled{background:#f0f2ec;color:#65736b;border-color:var(--co-line);opacity:1}
+.ic-note-workbench-status{font-size:12px;color:#205956;margin:0 0 8px}
+.ic-note-workbench-status:empty{display:none}
+.ic-note-workbench .ic-note-history table{table-layout:auto}
+.ic-note-workbench .ic-note-history th:first-child{width:90px}
+.ic-note-workbench .ic-note-history th:nth-child(2){width:22%}
+@media(max-width:680px){.ic-note-workbench-split{grid-template-columns:minmax(130px,35%) minmax(0,1fr)}.ic-coaching-note-dialog .ic-note-workbench-roster{padding:10px 6px}.ic-note-workbench-roster .ic-group-notes-members{margin:0 -6px 8px}.ic-note-workbench-roster .ic-note-person{padding:8px 6px}.ic-note-workbench .ic-note-dialog-body{padding:10px}.ic-note-workbench-candidate{flex-wrap:wrap}.ic-note-workbench .ic-note-history table{min-width:340px}}
