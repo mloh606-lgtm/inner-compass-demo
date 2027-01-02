@@ -188,3 +188,19 @@
 .ic-coaching-notes-results summary{cursor:pointer;color:var(--co-green);line-height:1.5;overflow-wrap:anywhere}
 .ic-coaching-note-full{padding:8px 0 3px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .ic-coaching-notes-results details[open] summary{font-weight:600}
+
+/* Coaching navigation has its own four equal-width labels, not Assessment widths. */
+html body.ic-one .shell>main>#view > .ic-assessment-title + .ic-assessment-tabs.ic-coaching-nav{gap:10px!important;justify-content:flex-start!important}
+html body.ic-one .shell>main>#view > .ic-assessment-title + .ic-assessment-tabs.ic-coaching-nav > a{--assessment-tab-width:116px!important;flex:0 0 116px!important;width:116px!important;min-width:116px!important;justify-content:center!important;text-align:center!important;padding-inline:12px!important}
+.ic-coaching-candidate-search{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 13px}
+.ic-coaching-candidate-search input[type=search]{flex:1;min-width:220px}
+.ic-coaching-candidate-search select{max-width:min(300px,100%)}
+.ic-coaching-candidate-search [data-coaching-selected]{color:var(--co-muted);font-size:12px}
+.ic-coaching-workspace .cui-client-grid,.ic-coaching-desk .cui-client-grid{grid-template-columns:minmax(0,48%) minmax(0,1fr)}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .cui-client-grid:has([data-coaching-record][hidden]){grid-template-columns:1fr}
+.cui-client-grid .coaching-client-scroll th:first-child{width:35%}
+.cui-client-grid .coaching-client-scroll th:nth-child(2){width:34%}
+.cui-client-grid .coaching-client-scroll td{vertical-align:top}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-coaching-client-groups button{display:block;border:0;background:transparent;color:var(--co-green);min-height:0;padding:3px 0;text-align:left;font-size:12px;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-coaching-client-groups button:hover{background:transparent;text-decoration:underline}
+@media(max-width:1000px){.ic-coaching-workspace .cui-client-grid,.ic-coaching-desk .cui-client-grid{grid-template-columns:1fr}.cui-client-grid [data-coaching-record]{border-left:0!important;padding-left:0!important}}
