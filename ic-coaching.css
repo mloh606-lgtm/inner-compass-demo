@@ -80,3 +80,33 @@
 .cui-client-grid .ic-coaching-client-ref,.cui-client-grid .ic-coaching-appointment-summary small{display:block;margin:3px 0;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:11px;color:#546761}
 .cui-client-grid .coaching-client-scroll th{white-space:normal;overflow-wrap:normal}
 @media(max-width:760px){.ic-group-notes-grid{grid-template-columns:minmax(0,1fr)}.ic-group-notes-members{max-height:24vh}.ic-group-coaching-heading p{margin-left:0}}
+
+/* Coaching notes: resizable modal; existing note and person security remains server-enforced. */
+.ic-group-notes-full-roster{padding:8px 12px;min-width:0;border:0;box-shadow:none}
+.ic-group-notes-full-roster input[type=search]{max-width:360px}
+.ic-group-notes-full-roster .ic-group-notes-roster-table th:last-child{width:72px;text-align:right}
+.ic-group-notes-full-roster .ic-group-notes-roster-table td:last-child{width:72px}
+.ic-group-notes-full-roster .ic-group-candidate-link{width:auto;min-width:180px}
+.ic-coaching-note-dialog{box-sizing:border-box;width:min(860px,92vw);height:min(730px,88vh);max-width:96vw;max-height:94vh;min-width:min(460px,90vw);min-height:min(330px,80vh);margin:auto;padding:18px;overflow:auto;resize:both;border:1px solid #b9bfb3;border-top:3px solid #205956;border-radius:7px;background:#fff;color:#173b38;box-shadow:0 16px 56px #173b3840;font:inherit;font-size:13px}
+.ic-coaching-note-dialog::backdrop{background:#173b3866}
+.ic-coaching-note-dialog.ic-note-maximised{width:96vw;height:94vh;resize:none}
+.ic-note-dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #bda35c;padding-bottom:8px;margin-bottom:12px}
+.ic-note-dialog-header h3{font-size:17px;margin:0 0 5px}
+.ic-note-dialog-header .ic-group-note-identity{margin:0}
+.ic-note-dialog-controls,.ic-note-formats,.ic-note-save-row,.ic-note-dialog-footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ic-note-dialog-controls button,.ic-note-dialog-footer button,.ic-note-formats button,.ic-note-save-row button{min-height:32px;padding:6px 12px;font:inherit;border:1px solid #d0d5cc;border-radius:4px;background:#fff;color:#205956;cursor:pointer}
+.ic-note-dialog-controls button:disabled,.ic-note-dialog-footer button:disabled,.ic-note-formats button:disabled,.ic-note-save-row button:disabled{opacity:.5;cursor:default}
+.ic-note-formats button[aria-pressed=true]{background:#e8f1ec;color:#205956;border-color:#205956}
+.ic-note-soap-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.ic-coaching-note-dialog [hidden]{display:none!important}
+.ic-coaching-note-dialog textarea{display:block;box-sizing:border-box;width:100%;min-height:78px;resize:vertical;padding:8px;border:1px solid #c8cfc5;border-radius:4px;font:inherit;line-height:1.45}
+.ic-coaching-note-dialog textarea:focus,.ic-coaching-note-dialog input:focus{outline:2px solid #205956;outline-offset:1px}
+.ic-note-save-row{margin:12px 0 10px}
+.ic-note-save-row p{margin:0;font-size:12px}
+.ic-note-history{margin-bottom:12px;max-height:250px;overflow:auto}
+.ic-note-history table{width:100%;table-layout:fixed;border-collapse:collapse}
+.ic-note-history th,.ic-note-history td{padding:7px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #e0e3da;overflow-wrap:break-word}
+.ic-note-history th:first-child{width:84px}
+.ic-note-history th:nth-child(2){width:23%}
+.ic-note-dialog-footer{justify-content:space-between;border-top:1px solid #d9ddcf;padding-top:8px}
+@media(max-width:600px){.ic-coaching-note-dialog{width:96vw;min-width:0;height:93vh;padding:12px;resize:none}.ic-note-soap-fields{grid-template-columns:1fr}.ic-note-dialog-header{flex-wrap:wrap}.ic-group-notes-full-roster .ic-group-candidate-link{min-width:0}}
