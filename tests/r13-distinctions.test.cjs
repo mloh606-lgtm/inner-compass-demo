@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {model,recognition,awarded,filtered}=require('../ic-my-people.js');
+const {model,recognition,awarded,filtered,recognitionPeriod,recognitionState}=require('../ic-my-people.js');
 const person={id:'p1',org_id:'org1',name:'Test person',assignments:[]};
 const row=(code,state,person_id='p1',org_id='org1')=>({code,state,person_id,org_id});
 const records=[row('D','approved'),row('D','approved'),row('H','pending'),row('S','rejected'),row('R','revoked'),row('C','approved','p2'),row('M','approved','p1','org2'),row('unknown','approved')];
@@ -17,3 +17,14 @@ assert.equal(filtered([model(person,{})],{distinction:'D'}).length,0);
 assert.deepEqual(r.stages,model(person,{}).stages);
 assert.deepEqual(r.actions,model(person,{}).actions);
 console.log('R13: 12 distinction model, filter and isolation checks passed');
+
+const oldH={...row('H','revoked'),id:'h1',decided_at:'2025-03-01T17:00:00Z',revoked_at:'2025-08-01T16:00:00Z',reason:'Potential demonstrated',revocation_reason:'Period completed'};
+const newH={...row('H','approved'),id:'h2',decided_at:'2026-01-01T00:00:00Z',reason:'Renewed potential'};
+assert.deepEqual(recognitionPeriod(oldH),{from:'2025-03-02',to:'2025-08-02',active:false,ended:true,reason:'Potential demonstrated',endReason:'Period completed'});
+assert.deepEqual(recognitionPeriod(newH),{from:'2026-01-01',to:null,active:true,ended:false,reason:'Renewed potential',endReason:''});
+assert.equal(recognitionPeriod(row('H','rejected')).from,null);
+assert.equal(recognitionState('revoked'),'Ended');
+assert.equal(recognition(person,[oldH,newH],'org1').length,2);
+assert.deepEqual(awarded([oldH,newH]),['H']);
+assert.deepEqual(awarded([oldH]),[]);
+console.log('R15.42: seven recognition period and history checks passed');
