@@ -43,9 +43,6 @@
 .ic-coaching-desk .ic-coaching-scroll{max-height:36vh!important;border-color:var(--coach-line)}
 .ic-coaching-desk table th{background:color-mix(in srgb,var(--coach-ink) 6%,var(--coach-surface));color:var(--coach-ink);font-size:11px;letter-spacing:.025em}
 .ic-coaching-desk table td{font-size:12px}
-.ic-coaching-desk .ic-coaching-effectiveness{margin-top:12px;border-top:1px solid var(--coach-line);padding-top:4px}
-.ic-coaching-desk .ic-coaching-effectiveness table td:last-child,.ic-coaching-desk .ic-coaching-effectiveness table th:last-child{text-align:left}
-.ic-coaching-desk .ic-coaching-effectiveness table td:nth-child(2){white-space:nowrap}
 .ic-coaching-desk .cui-client-grid:has([data-coaching-record][hidden]){grid-template-columns:minmax(0,1fr)}
 .ic-coaching-desk .cui-client-grid{grid-template-columns:minmax(240px,36%) minmax(0,1fr)}
 @media(max-width:760px){.ic-coaching-desk .ic-coaching-directory,.ic-coaching-desk .ic-coaching-group{padding:10px}.ic-coaching-desk .ic-coaching-horizons{grid-template-columns:repeat(3,minmax(0,1fr))}.ic-coaching-desk .ic-coaching-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-coaching-desk .cui-client-grid{grid-template-columns:1fr}.ic-coaching-desk .ic-coaching-filters select{max-width:100%}}
