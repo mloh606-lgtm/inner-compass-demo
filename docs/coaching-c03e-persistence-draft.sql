@@ -29,5 +29,12 @@ begin
  raise exception 'Unsupported action';
 end $$;
 revoke all on function inner_compass.coaching_session_access(uuid,uuid,text,jsonb) from public,anon,authenticated;
--- Public RPC adapter and client integration intentionally pending review.
+-- Narrow authenticated adapter; inner function independently verifies MFA and client scope.
+create function public.ic_coaching_sessions(p_org uuid,p_assignment uuid,p_action text,p_record jsonb default null)
+returns jsonb language sql security definer set search_path='' as $
+ select inner_compass.coaching_session_access(p_org,p_assignment,p_action,p_record)
+$;
+revoke all on function public.ic_coaching_sessions(uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.ic_coaching_sessions(uuid,uuid,text,jsonb) to authenticated;
+-- Client integration and authenticated regression tests pending.
 commit;
