@@ -113,3 +113,6 @@ html body.ic-one .shell>main>#view .r02-intelligence .r02-metrics>div:last-child
 .r02-intelligence .ti-domains a{text-align:center;text-decoration:none;display:grid;place-items:center}
 html body.ic-one .shell>main>#view .r02-intelligence #ti-discovery-body>.ic-passport>.pagehead,.r02-intelligence #ti-discovery-body>.ic-passport>.pagehead{display:none!important}
 .r02-intelligence #ti-discovery-body>.ic-passport{max-width:none;margin:0}
+
+/* Win the shared shell's transparent-tab rule only within Intelligence. */
+html body.ic-one .shell>main>#view .r02-intelligence .ti-domains :is(button,a).active{background:#e9f0eb!important;color:#123d38!important;border-bottom-color:#b79a5e!important}
