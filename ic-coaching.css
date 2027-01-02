@@ -1,0 +1,21 @@
+/* Coaching workspace: compact registers and stable local navigation. */
+.ic-coaching-desk {min-width:0}
+.ic-coaching-desk h2 {font-size:18px;margin:8px 0}
+.ic-coaching-desk h3 {font-size:15px;margin:8px 0}
+.ic-coaching-desk button,.ic-coaching-desk input,.ic-coaching-desk select {font:inherit;min-height:32px;max-width:100%}
+.ic-coaching-desk button {cursor:pointer}
+.ic-coaching-desk button:disabled {cursor:default;opacity:.55}
+.ic-coaching-desk button[aria-pressed="true"] {border-color:#7555a5;color:#62438d;background:#f2edf9}
+.ic-coaching-metrics {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ic-coaching-metrics button {text-align:left;padding:10px 12px;border:1px solid #ded9e8;border-radius:6px;background:transparent;font-weight:600}
+.ic-coaching-filters,.ic-coaching-range {gap:8px!important}
+.ic-coaching-filters input[type=search] {flex:1;min-width:160px}
+.ic-coaching-scroll,.ic-coaching-desk .coaching-client-scroll {border:1px solid #ded9e8;border-radius:6px;max-height:48vh!important;overflow:auto}
+.ic-coaching-desk table {border-collapse:collapse;font-size:12px;width:100%}
+.ic-coaching-desk th,.ic-coaching-desk td {padding:7px 9px;text-align:left;vertical-align:middle;border-bottom:1px solid #e6e2ec}
+.ic-coaching-desk th {position:sticky;top:0;background:#f5f3f8;color:#40374f;z-index:1}
+.ic-coaching-tabs,.ic-coaching-desk [data-client-tabs] {display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;border-bottom:1px solid #ded9e8;padding-bottom:6px}
+.ic-coaching-desk .cui-client-grid {display:grid;grid-template-columns:minmax(180px,30%) minmax(0,1fr);gap:12px;align-items:start}
+.ic-coaching-desk [data-coaching-record] {min-width:0;overflow-wrap:anywhere}
+.ic-coaching-desk textarea {width:100%;box-sizing:border-box}
+@media(max-width:760px){.ic-coaching-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-coaching-desk .cui-client-grid{grid-template-columns:1fr}.ic-coaching-desk .coaching-client-scroll{max-height:24vh!important}}
