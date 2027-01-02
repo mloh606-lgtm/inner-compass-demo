@@ -156,3 +156,16 @@
 .ic-note-assignment-tools select{min-width:180px}
 .ic-note-assignment-tools button{background:#205956;color:white;border-color:#205956}
 .ic-note-workbench .ic-note-coach-assignment p{margin:6px 0 0;font-size:12px;color:var(--co-muted)}
+
+.ic-coaching-allocation-head,.ic-coaching-allocation-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.ic-coaching-allocation-head h2{margin:0!important;flex:1}
+.ic-coaching-allocation-tools input[type=search]{flex:1;min-width:200px}
+.ic-coaching-allocation-tools input[type=date]{width:135px}
+.ic-coaching-allocation-dialog{width:min(480px,94vw);max-height:90vh;overflow:auto;border:1px solid #b6c1b2;border-top:3px solid #205956;border-radius:5px;background:#fff;color:#173e3b;padding:18px;box-shadow:0 18px 60px #173b3840}
+.ic-coaching-allocation-dialog::backdrop{background:#173b3866}
+.ic-coaching-allocation-dialog label{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:8px;margin:9px 0;font-weight:600}
+.ic-coaching-allocation-dialog label :is(input,select){width:100%;font-weight:400}
+.ic-coaching-allocation-dialog .ic-coaching-session-tools{margin-top:14px}
+.ic-coaching-directory td:last-child small{margin:2px 0 0}
+.ic-coaching-directory table th:first-child{width:32%}
+.ic-coaching-allocation-dialog output{font-variant-numeric:tabular-nums}
