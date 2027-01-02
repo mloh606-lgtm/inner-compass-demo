@@ -72,12 +72,11 @@
 .r02-intelligence .ti-utilities>div>a:hover,.r02-intelligence .ti-utilities>div>a:focus-visible{background:#e9f0eb}
 .r02-intelligence .ti-utilities .r11-ideas{grid-column:1/-1;margin-top:5px}
 .r02-intelligence .ti-domains{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0 0 10px;border-block:1px solid var(--ti-line);background:#fff;overflow:visible}
-.r02-intelligence .ti-domains button{background:transparent;color:var(--ti-ink);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 5px;font-size:13px;font-weight:600;min-width:0;white-space:normal}
-.r02-intelligence .ti-domains button.active{background:#e9f0eb;color:var(--ti-ink);border-bottom-color:var(--ti-gold);font-weight:750}
+.r02-intelligence .ti-domains :is(button,a){background:transparent;color:var(--ti-ink);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 5px;font-size:13px;font-weight:600;min-width:0;white-space:normal}
+.r02-intelligence .ti-domains :is(button,a).active{background:#e9f0eb;color:var(--ti-ink);border-bottom-color:var(--ti-gold);font-weight:750}
 .r02-intelligence button:focus-visible,.r02-intelligence a:focus-visible,.r02-intelligence summary:focus-visible,.r02-intelligence select:focus-visible{outline:2px solid var(--ti-green);outline-offset:2px}
 .r02-intelligence .ti-controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;min-height:32px;align-items:center;padding-bottom:9px;border-bottom:1px solid var(--ti-gold)}
 .r02-intelligence .ti-controls select{border:1px solid var(--ti-line);border-radius:3px;background:#fff;padding:6px 24px 6px 8px;min-height:32px;max-width:100%;font-size:12px}
-.r02-intelligence #ti-discovery-link{margin-left:auto;font-weight:650;text-decoration:none;color:var(--ti-green)}
 .r02-intelligence #r02-analytics{min-width:0}
 .r02-intelligence #r02-analytics .r02-metrics{gap:0;background:#fff;border-block:1px solid var(--ti-line);grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin:0 0 10px}
 html body.ic-one .shell>main>#view .r02-intelligence .r02-metrics>div,.r02-intelligence .r02-metrics>div{background:transparent!important;border:0!important;border-right:1px solid var(--ti-line)!important;border-radius:0!important;padding:9px 12px!important;box-shadow:none!important;min-width:0}
@@ -103,10 +102,14 @@ html body.ic-one .shell>main>#view .r02-intelligence .r02-metrics>div:last-child
 .r02-intelligence .r08-link,.r02-intelligence .r08-legend summary{color:var(--ti-green)}
 .r02-intelligence .r08-link:hover{text-decoration:underline}
 .r02-intelligence .r08-legend{margin:8px 0}
-@media(max-width:760px){.r02-intelligence .ti-domains{grid-template-columns:repeat(3,minmax(0,1fr))}.r02-intelligence .ti-domains button{padding:9px 4px}.r02-intelligence .ti-controls select{flex:1 1 135px}.r02-intelligence #ti-discovery-link{margin-left:0}.r02-intelligence .ti-heading{flex-wrap:wrap}.r02-intelligence .r02-metrics small{min-height:0}}
+@media(max-width:760px){.r02-intelligence .ti-domains{grid-template-columns:repeat(3,minmax(0,1fr))}.r02-intelligence .ti-domains :is(button,a){padding:9px 4px}.r02-intelligence .ti-controls select{flex:1 1 135px}.r02-intelligence .ti-heading{flex-wrap:wrap}.r02-intelligence .r02-metrics small{min-height:0}}
 @media print{.r02-intelligence .ti-utilities,.r02-intelligence .ti-domains,.r02-intelligence .ti-controls,.r02-intelligence .ti-access{display:none!important}.r02-intelligence .r02-table{max-height:none;overflow:visible}.r02-intelligence .r08-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r02-intelligence #r02-analytics section{break-inside:avoid}.r02-intelligence .r08-legend{display:block}}
 
 .r02-intelligence .ti-attention-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .r02-intelligence .ti-attention-links a{font-weight:650;color:var(--ti-green);text-decoration:none}
 .r02-intelligence .ti-attention-links a:hover{text-decoration:underline}
 .r02-intelligence .ti-succession-path{border-top:1px solid var(--ti-line);padding:9px 0;margin:0;overflow-wrap:anywhere}
+
+.r02-intelligence .ti-domains a{text-align:center;text-decoration:none;display:grid;place-items:center}
+html body.ic-one .shell>main>#view .r02-intelligence #ti-discovery-body>.ic-passport>.pagehead,.r02-intelligence #ti-discovery-body>.ic-passport>.pagehead{display:none!important}
+.r02-intelligence #ti-discovery-body>.ic-passport{max-width:none;margin:0}
