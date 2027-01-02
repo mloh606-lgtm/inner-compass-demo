@@ -11,7 +11,7 @@ window.ICOne=(()=>{
  if(assessments.includes(route))return ['settings',route,[['bank','Organisation Bank',main('assessments/organisation/catalogue')],['ic2_bank','Legacy catalogue',pro('ic2_bank')],['ic2_records','Legacy records',pro('ic2_records')],['ic2_exchange','Legacy exchange',pro('ic2_exchange')]]];
  if(system.includes(route))return ['settings','ic7_system',[['settings','Connections & accounts',main('settings')],['ic7_system','Professional tools',pro('ic7_system')]]];
  const active=['ic7_candidate','questionnaire'].includes(route)?'ic7_candidate':['ic7_reports','report','client','briefing','printcenter'].includes(route)?'ic7_reports':['ic7_hr','admin'].includes(route)?'ic7_hr':'ic7_coach';
- return ['professional',active,[['ic7_coach','Coaching',pro('ic7_coach')],['ic7_candidate','NADI assessments',pro('ic7_candidate')],['ic7_reports','Professional reports',pro('ic7_reports')],['ic7_hr','NADI records',pro('ic7_hr')]]];
+ return ['professional',route==='soap'||route==='notes'?'soap':route==='record'?'record':active,[['ic7_coach','Overview',pro('ic7_coach')],['record','Client record',pro('record')],['soap','Sessions',pro('soap')],['development','Development',main('reports/development')],['calendar','Calendar',main('calendar')],['ic7_candidate','NADI assessments',pro('ic7_candidate')],['ic7_reports','Reports',pro('ic7_reports')],['ic7_hr','NADI records',pro('ic7_hr')]]];
  }
  function assessmentHeader(active){
  const items=[['catalogue','Inventory','#assessments/organisation/catalogue'],['registration','Cohort registration','#campaigns/registration'],['register','Campaigns','#campaigns/register'],['followup','Tracker','#campaigns/followup'],['analysis','Analysis','#campaigns/analysis']];
