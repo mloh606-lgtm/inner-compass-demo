@@ -28,3 +28,24 @@
 
 /* R15.47 increment 3: compact group register */
 .ic-coaching-directory .ic-coaching-group-link{border:0;background:transparent;color:#205956;font-weight:600;text-align:left;padding:3px 0;cursor:pointer;white-space:normal}.ic-coaching-group-link:hover{text-decoration:underline}.ic-coaching-group-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.ic-coaching-directory table th:not(:first-child),.ic-coaching-directory table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+
+/* 7.3C — professional scheduling desk; scoped to coaching only. */
+.ic-coaching-desk{--coach-line:var(--line,#d8ded8);--coach-surface:var(--surface,#fff);--coach-ink:var(--ink,#173b38);font-size:13px}
+.ic-coaching-desk .ic-coaching-directory,.ic-coaching-desk .ic-coaching-group{background:var(--coach-surface);border:1px solid var(--coach-line);border-radius:6px;padding:12px 16px}
+.ic-coaching-desk .ic-coaching-directory>h2{font-size:15px;font-weight:600;line-height:1.4;margin:0 0 10px}
+.ic-coaching-desk .ic-coaching-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 10px!important}
+.ic-coaching-desk .ic-coaching-horizons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.ic-coaching-desk .ic-coaching-horizons button{white-space:normal;line-height:1.25;font-size:12px;padding:7px 4px}
+.ic-coaching-desk .ic-coaching-range,.ic-coaching-desk .ic-coaching-filters{display:flex;align-items:center;gap:6px!important;margin:8px 0!important}
+.ic-coaching-desk .ic-coaching-range button,.ic-coaching-desk .ic-coaching-range input,.ic-coaching-desk .ic-coaching-filters input,.ic-coaching-desk .ic-coaching-filters select{height:32px;min-height:32px;padding:4px 8px;border-radius:4px;font-size:12px}
+.ic-coaching-desk .ic-coaching-range input{width:132px}
+.ic-coaching-desk .ic-coaching-filters select{max-width:210px}
+.ic-coaching-desk .ic-coaching-scroll{max-height:36vh!important;border-color:var(--coach-line)}
+.ic-coaching-desk table th{background:color-mix(in srgb,var(--coach-ink) 6%,var(--coach-surface));color:var(--coach-ink);font-size:11px;letter-spacing:.025em}
+.ic-coaching-desk table td{font-size:12px}
+.ic-coaching-desk .ic-coaching-effectiveness{margin-top:12px;border-top:1px solid var(--coach-line);padding-top:4px}
+.ic-coaching-desk .ic-coaching-effectiveness table td:last-child,.ic-coaching-desk .ic-coaching-effectiveness table th:last-child{text-align:left}
+.ic-coaching-desk .ic-coaching-effectiveness table td:nth-child(2){white-space:nowrap}
+.ic-coaching-desk .cui-client-grid:has([data-coaching-record][hidden]){grid-template-columns:minmax(0,1fr)}
+.ic-coaching-desk .cui-client-grid{grid-template-columns:minmax(240px,36%) minmax(0,1fr)}
+@media(max-width:760px){.ic-coaching-desk .ic-coaching-directory,.ic-coaching-desk .ic-coaching-group{padding:10px}.ic-coaching-desk .ic-coaching-horizons{grid-template-columns:repeat(3,minmax(0,1fr))}.ic-coaching-desk .ic-coaching-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-coaching-desk .cui-client-grid{grid-template-columns:1fr}.ic-coaching-desk .ic-coaching-filters select{max-width:100%}}
