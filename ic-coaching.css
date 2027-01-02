@@ -172,3 +172,19 @@
 
 .ic-note-workbench .ic-note-permission{margin:0 0 12px;padding:7px 0 8px;border-bottom:1px solid var(--co-line);font-size:12px;color:#205956;line-height:1.45}
 .ic-note-workbench .ic-note-permission[data-state=blocked],.ic-note-workbench .ic-note-permission[data-state=read]{color:#745c2b}
+
+/* Notes — searchable flat register, separate from scheduling and coaching entry. */
+.ic-coaching-workspace .ic-coaching-notes-register{background:#fff;border-top:2px solid var(--co-gold);padding:14px 16px}
+.ic-coaching-notes-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 11px}
+.ic-coaching-notes-tools input[type=search]{flex:1;min-width:230px}
+.ic-coaching-notes-tools label{display:flex;align-items:center;gap:5px;color:var(--co-muted);font-size:12px}
+.ic-coaching-notes-tools input[type=date]{width:135px}
+.ic-coaching-notes-status{font-size:12px;color:var(--co-muted);margin:8px 0}
+.ic-coaching-notes-results{max-height:60vh;overflow:auto}
+.ic-coaching-notes-results td{vertical-align:top!important}
+.ic-coaching-notes-results th:first-child{width:90px}
+.ic-coaching-notes-results th:nth-child(2){width:19%}
+.ic-coaching-notes-results th:nth-child(3){width:22%}
+.ic-coaching-notes-results summary{cursor:pointer;color:var(--co-green);line-height:1.5;overflow-wrap:anywhere}
+.ic-coaching-note-full{padding:8px 0 3px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.ic-coaching-notes-results details[open] summary{font-weight:600}
