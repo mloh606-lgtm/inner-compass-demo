@@ -5,7 +5,7 @@ window.ICAssessmentBank=(()=>{
  const account='./secure.html?account=1&return=bank';
  const legacyExternal=new Set(['apx','born','leadersignature','pipo360']);
  const externalReady=(bank,id)=>{const p=bank.products?.find(x=>x.id===id);if(Array.isArray(bank.products)&&!p)return false;return p?.readiness!==undefined?p.adapter_kind==='json'&&p.readiness==='json_ready':legacyExternal.has(id)};
- const labels={catalogue:'Inventory'};
+ const labels={catalogue:'Inventory',register:'Campaigns',followup:'Tracker',analysis:'Analysis'};
  const campaignLabels={register:'Campaigns',followup:'Tracker',analysis:'Analysis'};
  const statusNames={assigned:'Assigned',in_progress:'In progress',completed:'Completed',cancelled:'Cancelled'};
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -33,7 +33,7 @@ window.ICAssessmentBank=(()=>{
   const hash=location.hash,campaign=hash==='#campaigns/receive'||hash==='#campaigns/records'||hash==='#assessments/organisation/pipeline',epoch=++generation,org=ICWorkspace.org?.id;
   const live=()=>epoch===generation&&host.isConnected&&ICWorkspace.org?.id===org&&location.hash===hash;
   const tab=campaign?(hash==='#campaigns/receive'?'receive':'records'):'catalogue';
-  host.innerHTML='<div class="pagehead"><div><h1>'+(campaign?'Campaigns':'Assessments')+'</h1></div></div><nav class="ic-one-tabs" aria-label="'+(campaign?'Campaign navigation':'Assessment navigation')+'">'+Object.entries(campaign?campaignLabels:labels).map(([id,label])=>'<a href="'+(campaign?'#campaigns/'+id:route(id))+'" '+(tab===id?'class="is-active" aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav><div hidden><select id="r01-org" disabled aria-label="Organisation"></select></div><p id="r01-status" role="status" aria-live="polite">Loading…</p><div id="r01-content"></div>';
+  host.innerHTML='<div class="pagehead"><div><h1>'+(campaign?'Campaigns':'Assessments')+'</h1></div></div><nav class="ic-one-tabs" aria-label="'+(campaign?'Campaign navigation':'Assessment navigation')+'">'+Object.entries(campaign?campaignLabels:labels).map(([id,label])=>'<a href="'+(id==='catalogue'?route(id):'#campaigns/'+id)+'" '+(tab===id?'class="is-active" aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav><div hidden><select id="r01-org" disabled aria-label="Organisation"></select></div><p id="r01-status" role="status" aria-live="polite">Loading…</p><div id="r01-content"></div>';
   const q=id=>host.querySelector('#'+id),message=t=>{if(live())q('r01-status').textContent=t};
   const selector=q('r01-org'),content=q('r01-content');
   let sb,bank,definitions=null,definitionError='',currentEvidence=null,currentEvidenceError='',loadSequence=0,locked=false,peopleFocus=tab==='records'?window.ICMyPeople?.takeFocus(window.ICWorkspace?.org?.id):null;const request=campaignRequest;campaignRequest=null;let campaignId=campaign&&request?.org===org?request.id:'',personId=campaign&&request?.org===org?request.personId:'';
