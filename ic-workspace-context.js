@@ -81,7 +81,8 @@ window.ICWorkspace=(()=>{
   assertScope();return {org:id,sources,campaigns:result,campaignDetails,appointments:calendar.status==='fulfilled'?calendar.value:null};
  }
  async function delivery(action,payload={}){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const id=org.id;const {data,error}=await sb.rpc('ic_delivery_setup',{p_org:id,p_action:action,p_payload:payload});if(error)throw Error(error.message);if(org?.id!==id)throw Error('Organisation changed');return data}
- return {delivery,init,rpc,curriculum,passport,campaigns,groups,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ async function deliverySubmissions(deliveryId){if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');const id=org.id;const {data,error}=await sb.rpc('ic_delivery_submissions',{p_org:id,p_delivery:deliveryId});if(error)throw Error(error.message);if(org?.id!==id||!Array.isArray(data))throw Error('Invalid submission register');return data}
+ return {deliverySubmissions,delivery,init,rpc,curriculum,passport,campaigns,groups,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
 
 
