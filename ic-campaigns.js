@@ -4,7 +4,7 @@ window.ICCampaigns=(()=>{
  const types={assessment:'Assessment campaign',talent_review:'Talent review',promotion:'Promotion exercise',succession:'Succession review'};
  const stages={draft:'Draft',open:'Open',closed:'Closed',pending:'Pending',calibrated:'Calibrated',decided:'Decision recorded',not_required:'Not required',completed:'Completed',assigned:'Assigned',in_progress:'In progress',cancelled:'Cancelled'};
  const decisions={no_change:'No change',development:'Development action required',recommend:'Recommend further consideration',defer:'Defer pending evidence'};
- const tabs={register:'Campaigns',cohort:'Campaign record',followup:'Tracker',analysis:'Analysis',records:'Assessment records',receive:'Receive results'};
+ const tabs={register:'Campaigns',cohort:'Campaign record',followup:'Tracker',analysis:'Analysis'};
  let generation=0,selected='',selectedPerson='',selectedOrg='',centreFocus=null,analysisSearch='';
  function focusCampaign(org,id,personId){centreFocus={org,id,personId}}
  const opts=(a,fn)=>a.map(x=>{const [v,l]=fn(x);return '<option value="'+esc(v)+'">'+esc(l)+'</option>'}).join('');
