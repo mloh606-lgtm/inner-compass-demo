@@ -126,7 +126,7 @@ async function renderActionCentre(){
  if(!ICWorkspace.has('hr_admin')){view.textContent='HR administrator access required';return}
  view.textContent='Loading authorised activities…';
  try{
-  const [d,loaded]=await Promise.all([transport?ICPOC.read():ICWorkspace.rpc('read'),ICWorkspace.activitySources()]);
+  const [d,loaded,groups]=await Promise.all([transport?ICPOC.read():ICWorkspace.rpc('read'),ICWorkspace.activitySources(),ICWorkspace.groups('read').catch(()=>null)]);
   if(!current())return;const ps=transport?d.people:d.snapshot?.people;if(!Array.isArray(ps)||loaded.org!==org)throw Error('Invalid authorised activity snapshot');
   const model=ICActivityModel.build({...loaded,people:ps});
   ICActivityDesk.render(view,model,{groups,people:ps,onRefresh:renderActionCentre,onOpen:r=>{if(current())openActivitySource(r,ps,org,'#candidates/actions')}});
