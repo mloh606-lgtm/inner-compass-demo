@@ -6,7 +6,7 @@ window.ICAssessmentBank=(()=>{
  const legacyExternal=new Set(['apx','born','leadersignature','pipo360']);
  const externalReady=(bank,id)=>{const p=bank.products?.find(x=>x.id===id);if(Array.isArray(bank.products)&&!p)return false;return p?.readiness!==undefined?p.adapter_kind==='json'&&p.readiness==='json_ready':legacyExternal.has(id)};
  const labels={catalogue:'Inventory'};
- const campaignLabels={register:'Campaign register',cohort:'Cohort & assessments',review:'Calibration & decisions',followup:'Decision register & follow-up',records:'Assessment records',receive:'Receive results'};
+ const campaignLabels={register:'Campaigns',followup:'Tracker',analysis:'Analysis'};
  const statusNames={assigned:'Assigned',in_progress:'In progress',completed:'Completed',cancelled:'Cancelled'};
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
