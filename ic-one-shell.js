@@ -1,7 +1,7 @@
 /* Inner Compass ONE R00: shared navigation, no data or scoring changes. */
 window.ICOne=(()=>{
  const main=(r)=>'./workspace.html?v=one-r111#'+r, pro=(r)=>'./professional.html?v=one-r111#'+r;
- const primary=[['reports','Talent Intelligence',main('reports')],['candidates','People',main('candidates')],['assessments','Assessments',main('overview')],['campaigns','Campaigns',main('campaigns')],['calendar','Calendar',main('calendar')],['professional','Professional',pro('ic7_coach')],['self','Self-service',main('self')],['settings','Settings',main('settings')]];
+ const primary=[['reports','Talent Intelligence',main('reports')],['candidates','People',main('candidates')],['assessments','Assessments',main('assessments/organisation/catalogue')],['campaigns','Campaigns',main('campaigns')],['calendar','Calendar',main('calendar')],['professional','Professional',pro('ic7_coach')],['self','Self-service',main('self')],['settings','Settings',main('settings')]];
  function links(host,items,active){if(!host)return;host.replaceChildren();for(const [id,title,href] of items){const a=document.createElement('a');a.href=href;a.textContent=title;if(id===active){a.classList.add('is-active');a.setAttribute('aria-current','page')}host.append(a)}}
  function nav(host,active){if(!host)return;host.className='ic-one-nav';links(host,primary,active==='overview'?'assessments':active==='home'?'reports':active)}
  function tabs(host,items,active){if(!host)return;host.className='ic-one-tabs no-print';host.setAttribute('aria-label','Section navigation');links(host,items,active)}
