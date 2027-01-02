@@ -1,132 +1,122 @@
-/* Coaching workspace: compact registers and stable local navigation. */
-.ic-coaching-desk {min-width:0}
-.ic-coaching-desk h2 {font-size:18px;margin:8px 0}
-.ic-coaching-desk h3 {font-size:15px;margin:8px 0}
-.ic-coaching-desk button,.ic-coaching-desk input,.ic-coaching-desk select {font:inherit;min-height:32px;max-width:100%}
-.ic-coaching-desk button {cursor:pointer}
-.ic-coaching-desk button:disabled {cursor:default;opacity:.55}
-.ic-coaching-desk button[aria-pressed="true"] {border-color:#7555a5;color:#62438d;background:#f2edf9}
-.ic-coaching-metrics {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ic-coaching-metrics button {text-align:left;padding:10px 12px;border:1px solid #ded9e8;border-radius:6px;background:transparent;font-weight:600}
-.ic-coaching-filters,.ic-coaching-range {gap:8px!important}
-.ic-coaching-filters input[type=search] {flex:1;min-width:160px}
-.ic-coaching-scroll,.ic-coaching-desk .coaching-client-scroll {border:1px solid #ded9e8;border-radius:6px;max-height:48vh!important;overflow:auto}
-.ic-coaching-desk table {border-collapse:collapse;font-size:12px;width:100%}
-.ic-coaching-desk th,.ic-coaching-desk td {padding:7px 9px;text-align:left;vertical-align:middle;border-bottom:1px solid #e6e2ec}
-.ic-coaching-desk th {position:sticky;top:0;background:#f5f3f8;color:#40374f;z-index:1}
-.ic-coaching-tabs,.ic-coaching-desk [data-client-tabs] {display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;border-bottom:1px solid #ded9e8;padding-bottom:6px}
-.ic-coaching-desk .cui-client-grid {display:grid;grid-template-columns:minmax(180px,30%) minmax(0,1fr);gap:12px;align-items:start}
-.ic-coaching-desk [data-coaching-record] {min-width:0;overflow-wrap:anywhere}
-.ic-coaching-desk textarea {width:100%;box-sizing:border-box}
-@media(max-width:760px){.ic-coaching-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-coaching-desk .cui-client-grid{grid-template-columns:1fr}.ic-coaching-desk .coaching-client-scroll{max-height:24vh!important}}
-
-/* R15.47 increment 1: coaching-specific compact shell */
-.ic-coaching-nav.ic-one-tabs{display:flex;justify-content:flex-start;align-items:center;gap:0;flex-wrap:wrap}.ic-coaching-nav.ic-one-tabs>a{flex:0 0 auto;width:auto;min-width:0;margin:0;padding:10px 14px;text-align:center}.ic-coaching-desk.ic-assessment-content{padding:0;background:transparent;border:0;box-shadow:none}.ic-coaching-directory>h2{margin:6px 0}.ic-coaching-desk .ic-coaching-metrics{gap:0!important;border-block:1px solid #d8ded8}.ic-coaching-desk .ic-coaching-metrics button{border:0;border-right:1px solid #d8ded8;border-radius:0;padding:7px 12px;min-height:34px}.ic-coaching-desk .ic-coaching-metrics button:last-child{border-right:0}.ic-coaching-desk .ic-coaching-filters,.ic-coaching-desk .ic-coaching-range{margin:6px 0!important}.ic-coaching-desk .ic-coaching-scroll{border-radius:0}.ic-coaching-directory>small{display:block;margin-top:5px}@media(max-width:760px){.ic-coaching-nav.ic-one-tabs>a{padding:8px 10px}.ic-coaching-desk .ic-coaching-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* R15.47 increment 2 */
-.ic-coaching-horizons{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ic-coaching-horizons button{padding:5px 10px;border:1px solid #d8ded8;border-radius:4px;background:transparent}.ic-coaching-directory details{margin:5px 0 8px}.ic-coaching-directory summary{cursor:pointer;font-size:12px;color:inherit}
-
-/* R15.47 increment 3: compact group register */
-.ic-coaching-directory .ic-coaching-group-link{border:0;background:transparent;color:#205956;font-weight:600;text-align:left;padding:3px 0;cursor:pointer;white-space:normal}.ic-coaching-group-link:hover{text-decoration:underline}.ic-coaching-group-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.ic-coaching-directory table th:not(:first-child),.ic-coaching-directory table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-
-/* 7.3C — professional scheduling desk; scoped to coaching only. */
-.ic-coaching-desk{--coach-line:var(--line,#d8ded8);--coach-surface:var(--surface,#fff);--coach-ink:var(--ink,#173b38);font-size:13px}
-.ic-coaching-desk .ic-coaching-directory,.ic-coaching-desk .ic-coaching-group{background:var(--coach-surface);border:1px solid var(--coach-line);border-radius:6px;padding:12px 16px}
-.ic-coaching-desk .ic-coaching-directory>h2{font-size:15px;font-weight:600;line-height:1.4;margin:0 0 10px}
-.ic-coaching-desk .ic-coaching-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 10px!important}
-.ic-coaching-desk .ic-coaching-horizons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
-.ic-coaching-desk .ic-coaching-horizons button{white-space:normal;line-height:1.25;font-size:12px;padding:7px 4px}
-.ic-coaching-desk .ic-coaching-range,.ic-coaching-desk .ic-coaching-filters{display:flex;align-items:center;gap:6px!important;margin:8px 0!important}
-.ic-coaching-desk .ic-coaching-range button,.ic-coaching-desk .ic-coaching-range input,.ic-coaching-desk .ic-coaching-filters input,.ic-coaching-desk .ic-coaching-filters select{height:32px;min-height:32px;padding:4px 8px;border-radius:4px;font-size:12px}
-.ic-coaching-desk .ic-coaching-range input{width:132px}
-.ic-coaching-desk .ic-coaching-filters select{max-width:210px}
-.ic-coaching-desk .ic-coaching-scroll{max-height:36vh!important;border-color:var(--coach-line)}
-.ic-coaching-desk table th{background:color-mix(in srgb,var(--coach-ink) 6%,var(--coach-surface));color:var(--coach-ink);font-size:11px;letter-spacing:.025em}
-.ic-coaching-desk table td{font-size:12px}
-.ic-coaching-desk .cui-client-grid:has([data-coaching-record][hidden]){grid-template-columns:minmax(0,1fr)}
-.ic-coaching-desk .cui-client-grid{grid-template-columns:minmax(240px,36%) minmax(0,1fr)}
-@media(max-width:760px){.ic-coaching-desk .ic-coaching-directory,.ic-coaching-desk .ic-coaching-group{padding:10px}.ic-coaching-desk .ic-coaching-horizons{grid-template-columns:repeat(3,minmax(0,1fr))}.ic-coaching-desk .ic-coaching-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-coaching-desk .cui-client-grid{grid-template-columns:1fr}.ic-coaching-desk .ic-coaching-filters select{max-width:100%}}
-
-/* 7.3D — compact group coaching workbench, no narrow multi-column candidate table. */
-.ic-coaching-desk button[aria-pressed="true"],.ic-group-notes-panel button[aria-pressed="true"]{background:#e8f1ec;color:#205956;border-color:#205956;outline-color:#205956}
-.ic-group-coaching-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.ic-group-coaching-heading h2,.ic-group-coaching-heading p{margin:0}
-.ic-group-coaching-heading p{margin-left:auto;color:#526863;font-size:12px}
-.ic-group-notes-panel{padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;min-width:0}
-.ic-group-notes-grid{display:grid;grid-template-columns:minmax(210px,30%) minmax(0,1fr);gap:14px;align-items:start;min-width:0}
-.ic-group-notes-grid>section{min-width:0;margin:0;padding:12px;border:1px solid #d9dcd2;border-radius:4px;box-shadow:none}
-.ic-group-notes-roster h3,.ic-group-notes-editor h3{font-size:14px;margin:0 0 8px}
-.ic-group-notes-roster input[type=search]{width:100%;box-sizing:border-box;margin:0 0 6px}
-.ic-group-notes-members{max-height:43vh;overflow:auto;margin-bottom:6px}
-.ic-group-notes-roster-table{width:100%;table-layout:fixed;border-collapse:collapse}
-.ic-group-notes-roster-table td{padding:5px 4px!important;vertical-align:middle}
-.ic-group-notes-roster-table td:first-child{width:auto;min-width:0}
-.ic-group-notes-roster-table td:last-child{width:38px;text-align:right;font-variant-numeric:tabular-nums}
-.ic-group-notes-roster-table small{display:block;margin:2px 3px;color:#546761}
-.ic-group-candidate-link{width:100%;text-align:left;white-space:normal;word-break:normal;overflow-wrap:break-word;padding:6px 8px!important;font-weight:600}
-.ic-group-note-identity{margin:0 0 10px;color:#546761;font-size:12px;min-height:1em}
-.ic-group-notes-field,.ic-group-notes-date{display:block;margin:6px 0;font-weight:600}
-.ic-group-notes-field textarea{margin-top:4px;resize:vertical;min-height:112px;font:inherit;line-height:1.45}
-.ic-group-notes-save{background:#205956!important;color:#fff!important;border-color:#205956!important}
-.ic-group-notes-editor form{margin:0 0 12px;border-bottom:1px solid #dedfd5;padding-bottom:8px}
-.ic-group-notes-editor form p[role=status]{display:inline-block;margin:0 0 0 8px}
-.ic-group-notes-editor table{table-layout:fixed;width:100%;font-size:12px}
-.ic-group-notes-editor table th:first-child{width:88px}
-.ic-group-notes-editor table th:nth-child(2){width:24%}
-.cui-client-grid .coaching-client-scroll table{table-layout:fixed;width:100%}
-.cui-client-grid .coaching-client-scroll th:first-child{width:55%}
-.cui-client-grid .coaching-client-scroll td{vertical-align:top;overflow-wrap:normal;word-break:normal}
-.cui-client-grid .coaching-client-scroll button[data-coaching-client]{display:block;max-width:100%;width:100%;text-align:left;white-space:normal;overflow-wrap:break-word;word-break:normal;padding:7px 6px}
-.cui-client-grid .ic-coaching-client-ref,.cui-client-grid .ic-coaching-appointment-summary small{display:block;margin:3px 0;white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:11px;color:#546761}
-.cui-client-grid .coaching-client-scroll th{white-space:normal;overflow-wrap:normal}
-@media(max-width:760px){.ic-group-notes-grid{grid-template-columns:minmax(0,1fr)}.ic-group-notes-members{max-height:24vh}.ic-group-coaching-heading p{margin-left:0}}
-
-/* Coaching notes: resizable modal; existing note and person security remains server-enforced. */
-.ic-group-notes-full-roster{padding:8px 12px;min-width:0;border:0;box-shadow:none}
-.ic-group-notes-full-roster input[type=search]{max-width:360px}
-.ic-group-notes-full-roster .ic-group-notes-roster-table th:last-child{width:72px;text-align:right}
-.ic-group-notes-full-roster .ic-group-notes-roster-table td:last-child{width:72px}
-.ic-group-notes-full-roster .ic-group-candidate-link{width:auto;min-width:180px}
-.ic-coaching-note-dialog{box-sizing:border-box;width:min(860px,92vw);height:min(730px,88vh);max-width:96vw;max-height:94vh;min-width:min(460px,90vw);min-height:min(330px,80vh);margin:auto;padding:18px;overflow:auto;resize:both;border:1px solid #b9bfb3;border-top:3px solid #205956;border-radius:7px;background:#fff;color:#173b38;box-shadow:0 16px 56px #173b3840;font:inherit;font-size:13px}
+/* Inner Compass ONE — Coaching: one design language, different working surfaces. */
+:where(.ic-coaching-workspace,.ic-coaching-desk,.ic-coaching-note-dialog){
+ --co-ink:#173e3b;--co-green:#205956;--co-gold:#b69b59;--co-muted:#65736b;--co-line:#dce0d5;--co-paper:#fff;--co-wash:#f2f5ef;
+ color:var(--co-ink);font-size:13px;line-height:1.45;min-width:0
+}
+.ic-coaching-nav.ic-one-tabs{display:flex;justify-content:flex-start;align-items:center;gap:0;flex-wrap:wrap}
+.ic-coaching-nav.ic-one-tabs>a{flex:0 0 auto;width:auto;min-width:0;margin:0;padding:10px 18px;text-align:center}
+.ic-coaching-workspace.ic-assessment-content,.ic-coaching-desk.ic-assessment-content{background:transparent;box-shadow:none;border:0;padding:0}
+.ic-coaching-workspace [hidden],.ic-coaching-desk [hidden],.ic-coaching-note-dialog [hidden]{display:none!important}
+:is(.ic-coaching-workspace,.ic-coaching-desk) section{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;min-width:0;margin:0}
+:is(.ic-coaching-workspace,.ic-coaching-desk) h2{font-size:18px;line-height:1.3;font-weight:650;margin:0 0 12px}
+:is(.ic-coaching-workspace,.ic-coaching-desk) h3{font-size:14px;margin:0 0 8px}
+:is(.ic-coaching-workspace,.ic-coaching-desk) button,:is(.ic-coaching-workspace,.ic-coaching-desk) input,:is(.ic-coaching-workspace,.ic-coaching-desk) select,.ic-coaching-note-dialog button,.ic-coaching-note-dialog input,.ic-coaching-note-dialog textarea{font:inherit;min-height:32px;box-sizing:border-box;max-width:100%;border:1px solid var(--co-line);border-radius:4px;background:white;color:var(--co-ink);padding:5px 10px}
+:is(.ic-coaching-workspace,.ic-coaching-desk) button,.ic-coaching-note-dialog button{cursor:pointer;font-weight:550}
+:is(.ic-coaching-workspace,.ic-coaching-desk) button:hover:not(:disabled),.ic-coaching-note-dialog button:hover:not(:disabled){background:var(--co-wash);border-color:#a6b7a8}
+:is(.ic-coaching-workspace,.ic-coaching-desk) button:disabled,.ic-coaching-note-dialog button:disabled{opacity:.6;cursor:not-allowed}
+:is(.ic-coaching-workspace,.ic-coaching-desk) button[aria-pressed=true],.ic-coaching-note-dialog button[aria-pressed=true]{color:var(--co-green);border-color:var(--co-green);background:#e4eee8}
+:is(.ic-coaching-workspace,.ic-coaching-desk) :is(button,input,select):focus-visible,.ic-coaching-note-dialog :is(button,input,textarea):focus-visible{outline:2px solid #398378;outline-offset:2px}
+:is(.ic-coaching-workspace,.ic-coaching-desk) table,.ic-coaching-note-dialog table{width:100%;border-collapse:collapse;font-size:12px}
+:is(.ic-coaching-workspace,.ic-coaching-desk) th,.ic-coaching-note-dialog th{color:var(--co-ink);background:#e8e9df;border-bottom:1px solid var(--co-gold);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;text-align:left;white-space:normal}
+:is(.ic-coaching-workspace,.ic-coaching-desk) td,:is(.ic-coaching-workspace,.ic-coaching-desk) th,.ic-coaching-note-dialog td,.ic-coaching-note-dialog th{padding:9px 12px;text-align:left;vertical-align:middle}
+:is(.ic-coaching-workspace,.ic-coaching-desk) td,.ic-coaching-note-dialog td{border-bottom:1px solid #e3e6dd;overflow-wrap:break-word}
+:is(.ic-coaching-workspace,.ic-coaching-desk) tbody tr:hover{background:#f0f5ef}
+:is(.ic-coaching-workspace,.ic-coaching-desk) table th{position:sticky;top:0;z-index:1}
+/* Groups: a flat management register, not a dashboard of cards. */
+.ic-coaching-desk .ic-coaching-directory{padding:12px 16px 16px;background:var(--co-paper);border-top:2px solid var(--co-gold)}
+.ic-coaching-directory-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--co-line)}
+.ic-coaching-directory-head h2{margin:0!important}
+.ic-coaching-desk .ic-coaching-metrics{display:flex!important;flex-wrap:wrap;gap:0!important;margin:0!important}
+.ic-coaching-desk .ic-coaching-metrics button{display:flex;align-items:baseline;gap:7px;justify-content:center;background:transparent;border:0;border-right:1px solid var(--co-line);border-radius:0;padding:3px 15px;white-space:nowrap}
+.ic-coaching-desk .ic-coaching-metrics button:last-child{border-right:0;padding-right:0}
+.ic-coaching-metrics strong{font-size:20px;font-weight:650;line-height:1.2;color:var(--co-green);font-variant-numeric:tabular-nums}
+.ic-coaching-metrics small{font-size:11px;color:var(--co-muted)}
+.ic-coaching-desk .ic-coaching-metrics button[aria-pressed=true]{background:var(--co-wash);box-shadow:inset 0 -2px var(--co-green)}
+.ic-coaching-desk .ic-coaching-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 4px!important}
+.ic-coaching-filters input[type=search]{flex:1;min-width:210px}
+.ic-coaching-filters select{max-width:200px}
+.ic-coaching-desk .ic-coaching-horizons{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:5px 0 12px;border-bottom:1px solid var(--co-line)}
+.ic-coaching-desk .ic-coaching-horizons button{background:transparent;border:0;border-radius:0;min-height:35px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.ic-coaching-desk .ic-coaching-horizons button[aria-pressed=true]{color:var(--co-green);background:transparent;box-shadow:inset 0 -3px var(--co-green)}
+.ic-coaching-desk .ic-coaching-horizons button[data-horizon=overdue]:not(:disabled),.ic-coaching-desk .ic-coaching-horizons button[data-horizon=unscheduled]:not(:disabled){color:#745c2b}
+.ic-coaching-date-details{margin:0 0 12px}
+.ic-coaching-date-details summary{cursor:pointer;font-weight:600;color:var(--co-green);font-size:12px;display:list-item;width:max-content}
+.ic-coaching-desk .ic-coaching-range{margin:9px 0!important;display:flex;align-items:center;gap:6px!important;flex-wrap:wrap}
+.ic-coaching-desk .ic-coaching-range input{width:135px}
+.ic-coaching-scroll,.coaching-client-scroll,.ic-group-notes-members,.ic-coaching-session-register{max-height:48vh;overflow:auto}
+.ic-coaching-directory table th:not(:first-child),.ic-coaching-directory table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.ic-coaching-directory table th:first-child{width:43%}
+.ic-coaching-directory small{font-size:11px;color:var(--co-muted);display:block;margin-top:8px}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-coaching-group-link,:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-group-candidate-link,:is(.ic-coaching-workspace,.ic-coaching-desk) button[data-coaching-client]{color:var(--co-green);border:0;background:transparent;font-weight:650;padding:3px 0;min-height:27px;text-align:left;white-space:normal;word-break:normal;overflow-wrap:break-word}
+.ic-coaching-group-link::after{content:"  ›";color:#9c844b}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-coaching-group-link:hover,:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-group-candidate-link:hover{text-decoration:underline;background:transparent}
+/* Group roster: people and the primary action, with no nested cards. */
+.ic-coaching-desk .ic-coaching-group{background:var(--co-paper);padding:16px;border-top:2px solid var(--co-gold)}
+.ic-group-coaching-heading{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.ic-group-coaching-heading h2,.ic-group-coaching-heading p{margin:0!important}
+.ic-group-coaching-heading p{margin-left:auto!important;color:var(--co-muted);font-size:12px}
+.ic-coaching-tabs,:is(.ic-coaching-workspace,.ic-coaching-desk) [data-client-tabs]{display:flex;gap:0;flex-wrap:wrap;margin:0 0 13px;border-bottom:1px solid var(--co-gold)}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-coaching-tabs button,:is(.ic-coaching-workspace,.ic-coaching-desk) [data-client-tabs] button{border:0;border-radius:0;background:transparent;padding:8px 14px}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-coaching-tabs button[aria-pressed=true],:is(.ic-coaching-workspace,.ic-coaching-desk) [data-client-tabs] button[aria-pressed=true]{background:transparent;box-shadow:inset 0 -3px var(--co-green)}
+.ic-group-notes-panel,.ic-group-notes-full-roster{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;min-width:0}
+.ic-group-notes-full-roster input[type=search]{width:min(320px,100%);margin-bottom:10px}
+.ic-group-notes-roster-table{table-layout:fixed}
+.ic-group-notes-roster-table th:nth-child(2),.ic-group-notes-roster-table td:nth-child(2){width:86px;text-align:right}
+.ic-group-notes-roster-table th:last-child,.ic-group-notes-roster-table td:last-child{width:165px;text-align:right}
+.ic-group-notes-roster-table small{font-size:11px;color:var(--co-muted)}
+.ic-group-notes-roster-table td:first-child small{display:block;margin-top:1px}
+.ic-group-notes-roster-table td:last-child small{display:block}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-note-add{background:var(--co-green);color:white;border-color:var(--co-green);min-width:105px;white-space:nowrap}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-note-add:hover:not(:disabled){background:#134743;color:white}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .ic-note-add:disabled{background:#eff1eb;color:var(--co-muted);border-color:var(--co-line);opacity:1}
+.ic-group-notes-full-roster>button{margin-top:9px}
+/* Candidates: newspaper fold — name index beside a readable dossier. */
+:is(.ic-coaching-workspace,.ic-coaching-desk) .cui-client-grid{display:grid;grid-template-columns:minmax(230px,33%) minmax(0,1fr);gap:22px;align-items:start}
+:is(.ic-coaching-workspace,.ic-coaching-desk) .cui-client-grid:has([data-coaching-record][hidden]){grid-template-columns:1fr}
+.cui-client-grid>div,.cui-client-grid [data-coaching-record]{min-width:0}
+:is(.ic-coaching-workspace,.ic-coaching-desk) [data-coaching-record]{border:0;border-left:1px solid var(--co-line);padding:0 0 0 20px;border-radius:0;box-shadow:none;overflow-wrap:break-word}
+.cui-client-grid .coaching-client-scroll table{table-layout:fixed}
+.cui-client-grid .coaching-client-scroll th:first-child{width:57%}
+.cui-client-grid .ic-coaching-client-ref,.cui-client-grid .ic-coaching-appointment-summary small{display:block;font-size:11px;color:var(--co-muted);white-space:normal}
+.cui-client-grid [data-coaching-record] h3:first-child{font-size:18px}
+.cui-client-grid [data-coaching-record] dl{margin:8px 0 18px;display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:6px 14px}
+.cui-client-grid [data-coaching-record] dd{margin:0;font-weight:550}
+.cui-client-grid [data-coaching-record] dt{color:var(--co-muted)}
+/* Sessions: one chronological-style register with actions inline. */
+.ic-coaching-session-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.ic-coaching-session-tools button:first-child{background:var(--co-green);color:white;border-color:var(--co-green)}
+.ic-coaching-session-register td:last-child button{margin:2px 3px 2px 0;white-space:nowrap}
+.ic-coaching-session-register td:nth-child(2){font-variant-numeric:tabular-nums}
+/* Outcomes: result ledger, rather than individual cards. */
+.ic-coaching-workspace[data-coaching-view=development]>section{background:white;padding:16px;border-top:2px solid var(--co-gold)}
+.ic-coaching-workspace [data-coaching-development]{margin-top:16px}
+.ic-coaching-workspace [data-coaching-development] td:nth-child(3){font-weight:600;color:var(--co-green)}
+/* Coaching notes: a writing surface with a fixed candidate navigation bar. */
+.ic-coaching-note-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(920px,94vw);height:min(700px,90vh);max-width:96vw;max-height:94vh;min-width:min(420px,90vw);min-height:min(300px,80vh);margin:auto;padding:0;overflow:hidden;resize:none;border:1px solid #b6c1b2;border-top:4px solid #205956;border-radius:6px;background:#fff;color:#173e3b;box-shadow:0 18px 65px #173b3840;font:13px/1.45 system-ui,sans-serif}
+.ic-coaching-note-dialog[open]{display:flex;flex-direction:column}
 .ic-coaching-note-dialog::backdrop{background:#173b3866}
-.ic-coaching-note-dialog.ic-note-maximised{width:96vw;height:94vh;resize:none}
-.ic-note-dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #bda35c;padding-bottom:8px;margin-bottom:12px}
-.ic-note-dialog-header h3{font-size:17px;margin:0 0 5px}
-.ic-note-dialog-header .ic-group-note-identity{margin:0}
-.ic-note-dialog-controls,.ic-note-formats,.ic-note-save-row,.ic-note-dialog-footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ic-note-dialog-controls button,.ic-note-dialog-footer button,.ic-note-formats button,.ic-note-save-row button{min-height:32px;padding:6px 12px;font:inherit;border:1px solid #d0d5cc;border-radius:4px;background:#fff;color:#205956;cursor:pointer}
-.ic-note-dialog-controls button:disabled,.ic-note-dialog-footer button:disabled,.ic-note-formats button:disabled,.ic-note-save-row button:disabled{opacity:.5;cursor:default}
-.ic-note-formats button[aria-pressed=true]{background:#e8f1ec;color:#205956;border-color:#205956}
-.ic-note-soap-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
-.ic-coaching-note-dialog [hidden]{display:none!important}
-.ic-coaching-note-dialog textarea{display:block;box-sizing:border-box;width:100%;min-height:78px;resize:vertical;padding:8px;border:1px solid #c8cfc5;border-radius:4px;font:inherit;line-height:1.45}
-.ic-coaching-note-dialog textarea:focus,.ic-coaching-note-dialog input:focus{outline:2px solid #205956;outline-offset:1px}
-.ic-note-save-row{margin:12px 0 10px}
-.ic-note-save-row p{margin:0;font-size:12px}
-.ic-note-history{margin-bottom:12px;max-height:250px;overflow:auto}
-.ic-note-history table{width:100%;table-layout:fixed;border-collapse:collapse}
-.ic-note-history th,.ic-note-history td{padding:7px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #e0e3da;overflow-wrap:break-word}
+.ic-coaching-note-dialog.ic-note-maximised{inset:0!important;margin:auto!important;width:96vw!important;height:94vh!important}
+.ic-note-dialog-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none;padding:13px 18px;background:#f8f8f3;border-bottom:1px solid var(--co-gold)}
+.ic-note-dialog-header h3{font-size:19px;margin:0}
+.ic-group-note-identity{color:var(--co-muted);font-size:12px;margin:3px 0 0}
+.ic-note-dialog-controls,.ic-note-formats,.ic-note-save-row,.ic-note-candidate-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ic-note-dialog-body{min-height:0;flex:1 1 auto;overflow:auto;padding:14px 18px}
+.ic-note-formats{float:right;margin-bottom:8px}
+.ic-note-soap-fields{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.ic-group-notes-field,.ic-group-notes-date{display:block;font-weight:600;font-size:12px;margin:0 0 10px}
+.ic-group-notes-date input{margin-left:4px}
+.ic-coaching-note-dialog textarea{display:block;width:100%;min-height:86px;margin-top:5px;resize:vertical;padding:8px;font:13px/1.5 system-ui,sans-serif}
+.ic-coaching-note-dialog .ic-group-notes-save{background:#205956;color:white;border-color:#205956}
+.ic-note-save-row{padding:8px 0 12px;border-bottom:1px solid var(--co-line);margin-bottom:13px}
+.ic-note-save-row p{margin:0;color:var(--co-muted);font-size:11px}
+.ic-note-history{overflow:auto;margin-bottom:10px}
+.ic-note-history table{table-layout:fixed}
 .ic-note-history th:first-child{width:84px}
 .ic-note-history th:nth-child(2){width:23%}
-.ic-note-dialog-footer{justify-content:space-between;border-top:1px solid #d9ddcf;padding-top:8px}
-@media(max-width:600px){.ic-coaching-note-dialog{width:96vw;min-width:0;height:93vh;padding:12px;resize:none}.ic-note-soap-fields{grid-template-columns:1fr}.ic-note-dialog-header{flex-wrap:wrap}.ic-group-notes-full-roster .ic-group-candidate-link{min-width:0}}
-
-/* Explicit roster actions and a real, visible resize handle. */
-.ic-group-notes-full-roster .ic-group-notes-roster-table th:nth-child(2),.ic-group-notes-full-roster .ic-group-notes-roster-table td:nth-child(2){width:76px;text-align:right}
-.ic-group-notes-full-roster .ic-group-notes-roster-table th:last-child,.ic-group-notes-full-roster .ic-group-notes-roster-table td:last-child{width:176px;text-align:center}
-.ic-group-notes-full-roster .ic-group-notes-roster-table td:first-child small{display:inline-block;margin-left:8px;white-space:nowrap}
-.ic-group-notes-full-roster .ic-group-candidate-link{min-width:0;width:auto;background:transparent;border:0;color:#205956;padding:5px 4px!important;line-height:1.3}
-.ic-group-notes-full-roster .ic-group-candidate-link:hover{text-decoration:underline}
-.ic-group-notes-full-roster .ic-note-add{background:#205956;color:#fff;border:1px solid #205956;border-radius:4px;min-height:30px;padding:5px 10px;font-weight:600;white-space:nowrap}
-.ic-group-notes-full-roster .ic-note-add:disabled{background:#eef0e9;color:#526761;border-color:#d6dbd2;opacity:1;cursor:not-allowed}
-.ic-group-notes-full-roster .ic-group-notes-roster-table td:last-child small{display:block;font-size:10px;line-height:1.3}
-.ic-coaching-note-dialog{position:fixed;inset:0;resize:none;overflow:hidden;min-width:min(420px,90vw);min-height:min(300px,80vh)}
-.ic-coaching-note-dialog[open]{display:flex;flex-direction:column}
-.ic-coaching-note-dialog .ic-note-dialog-header{flex:0 0 auto}
-.ic-note-dialog-body{min-height:0;flex:1 1 auto;overflow:auto;padding-right:5px}
-.ic-note-dialog-footer{flex:0 0 auto;justify-content:space-between;gap:8px;flex-wrap:nowrap}
-.ic-note-candidate-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ic-note-resize-handle{touch-action:none;user-select:none;cursor:nwse-resize!important;border:1px solid #a89a60!important;background:#f6f2e4!important;color:#205956!important;min-width:90px;white-space:nowrap}
+.ic-note-history td{vertical-align:top}
+.ic-note-dialog-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex:none;border-top:1px solid var(--co-line);background:#f8f8f3;padding:10px 18px}
+.ic-note-resize-handle{touch-action:none;user-select:none;cursor:nwse-resize!important;background:transparent!important;border-color:var(--co-gold)!important;color:var(--co-green)!important}
 .ic-note-resize-handle:disabled{cursor:default!important}
-.ic-coaching-note-dialog.ic-note-maximised{inset:0!important;margin:auto!important;width:96vw!important;height:94vh!important}
-@media(max-width:600px){.ic-group-notes-full-roster .ic-group-notes-roster-table th:last-child,.ic-group-notes-full-roster .ic-group-notes-roster-table td:last-child{width:120px}.ic-group-notes-full-roster .ic-group-notes-roster-table th:nth-child(2),.ic-group-notes-full-roster .ic-group-notes-roster-table td:nth-child(2){width:36px}.ic-group-notes-full-roster .ic-group-notes-roster-table td:first-child small{display:block;margin-left:4px}.ic-note-resize-handle{min-width:0;padding:5px!important}}
+@media(max-width:760px){.ic-coaching-desk .ic-coaching-directory,.ic-coaching-desk .ic-coaching-group{padding:10px}.ic-coaching-directory-head{gap:10px}.ic-coaching-desk .ic-coaching-metrics button{padding:3px 8px}.ic-coaching-desk .ic-coaching-horizons button{padding:6px 8px}.ic-coaching-filters select{max-width:100%}:is(.ic-coaching-workspace,.ic-coaching-desk) .cui-client-grid{grid-template-columns:1fr}.cui-client-grid [data-coaching-record]{border-left:0!important;padding:0!important}.coaching-client-scroll{max-height:30vh}.ic-group-coaching-heading p{margin-left:0!important}.ic-group-notes-roster-table th:nth-child(2),.ic-group-notes-roster-table td:nth-child(2){width:45px}.ic-group-notes-roster-table th:last-child,.ic-group-notes-roster-table td:last-child{width:120px}.ic-coaching-note-dialog{width:96vw;height:92vh}.ic-note-soap-fields{grid-template-columns:1fr}.ic-note-dialog-header,.ic-note-dialog-footer,.ic-note-dialog-body{padding:10px}.ic-note-dialog-header{flex-wrap:wrap}.ic-note-formats{float:none}}
+
+.ic-coaching-directory .ic-coaching-metrics small{display:inline;margin:0;font-size:11px}
