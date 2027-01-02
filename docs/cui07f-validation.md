@@ -1,0 +1,3 @@
+# CUI-07F performance regression
+
+At 187c798: seven inline scripts and context JS parse; coachingClientSnapshot and coachingPeople exported; shared snapshot, lazy SOAP toggle and selection revision guards present; zero legacy coaching/ SOAP launch links in workspace; cache cui07c. All nine migrations executed in one rollback transaction: anon snapshot execute false, authenticated execute true, null-org People empty true. Source-derived initial client request target 3+N to 1; self coaching 3 to 2. No measured latency or authenticated end-to-end acceptance. Production unchanged. Remaining blockers include authenticated positive/cross-person tests, report renderer parity, full development portfolio and self-service front door, visual acceptance.
