@@ -29,3 +29,12 @@ assert(sql.includes("inner_compass.r03_management(p_org,'import'"));
 assert(!/\b(?:delete from|update) inner_compass\.(?:people|results|campaign_review_members|talent_distinctions)\b/i.test(sql));
 assert(sql.includes("revoke all on inner_compass.talent_groups,inner_compass.talent_group_memberships from public,anon,authenticated"));
 console.log('R15.44: 21 group model, membership history, group provenance, campaign integration and security assertions passed.');
+
+// R15.45: Groups is a membership desk; Action Centre remains the only group-action entry point.
+const groupSource=read('ic-groups.js'),desk=read('ic-activity-desk.js');
+const groupRender=groupSource.slice(groupSource.indexOf('function render(host'),groupSource.indexOf('function renderIntelligence('));
+assert(!/data-actions|data-assign|Actions completed|Assign action/.test(groupRender));
+assert(groupRender.includes('Manage members')&&groupRender.includes('History')&&groupRender.includes('Edit membership')&&groupRender.includes('Exclude member'));
+assert(groupRender.includes("'Manage'")&&groupSource.includes('function assignDialog('));
+assert(desk.includes('data-ac-group-action')&&desk.includes('ICGroups.assignDialog'));
+console.log('R15.45: 4 group navigation and membership separation checks passed.');
