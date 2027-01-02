@@ -2,9 +2,9 @@
 (function(root){
 'use strict';
 const arr=x=>Array.isArray(x)?x:[],s=x=>typeof x==='string'?x.trim():'',scope=(r,org)=>r&&(!r.org_id||r.org_id===org);
-const eventNames={assessment_completed:'Assessment completed',evidence_observed:'Evidence recorded',evidence_reviewed:'Evidence review',passport_created:'Passport action created',passport_status:'Passport action status',campaign_enrolled:'Campaign enrolment',campaign_calibrated:'Calibration recorded',campaign_decided:'Decision recorded',campaign_followup:'Campaign follow-up completed',campaign_closed:'Campaign closed',recognition_nominated:'Nomination recorded',recognition_decided:'Distinction decision',recognition_revoked:'Distinction revoked',appointment_created:'Appointment scheduled',appointment_updated:'Appointment rescheduled / edited',appointment_completed:'Appointment completed',appointment_cancelled:'Appointment cancelled'};
+const eventNames={assessment_completed:'Assessment completed',evidence_observed:'Evidence recorded',evidence_reviewed:'Evidence review',passport_created:'Passport action created',passport_status:'Passport action status',campaign_enrolled:'Campaign enrolment',campaign_calibrated:'Calibration recorded',campaign_decided:'Decision recorded',campaign_followup:'Campaign follow-up completed',campaign_closed:'Campaign closed',recognition_nominated:'Nomination recorded',recognition_decided:'Distinction decision',recognition_revoked:'Recognition period ended',appointment_created:'Appointment scheduled',appointment_updated:'Appointment rescheduled / edited',appointment_completed:'Appointment completed',appointment_cancelled:'Appointment cancelled'};
 const names={D:'Distinction',H:'High Potential',S:'Succession',R:'Ready Now',M:'Mentor',C:'Contribution'};
-const statuses={validated:'Validated',pending:'Pending validation',rejected:'Rejected',approved:'Approved',revoked:'Revoked',completed:'Completed',closed:'Closed',cancelled:'Cancelled',scheduled:'Scheduled',open:'Open',in_progress:'In progress',planned:'Planned',assigned:'Assigned'};
+const statuses={validated:'Validated',pending:'Pending validation',rejected:'Rejected',approved:'Approved',revoked:'Ended',completed:'Completed',closed:'Closed',cancelled:'Cancelled',scheduled:'Scheduled',open:'Open',in_progress:'In progress',planned:'Planned',assigned:'Assigned'};
 function project(model,{people=[],sources={},campaigns=null,campaignDetails=[],appointments=null,now=Date.now()}={}){
  const org=model.org,persons=new Map(people.filter(p=>scope(p,org)&&s(p.id)).map(p=>[p.id,p])),events=new Map();
  const validPerson=r=>scope(r,org)&&persons.has(r.person_id);
@@ -37,7 +37,7 @@ function project(model,{people=[],sources={},campaigns=null,campaignDetails=[],a
   const fields={title:names[r.code],category:'distinction',personId:r.person_id,route:{kind:'person',personId:r.person_id,recordId:r.id,tab:'Portfolio'}};
   add('recognition_nominated',r.id,{...fields,status:'pending',at:r.nominated_at,dateMeaning:'Nomination date'});
   if(['approved','rejected','revoked'].includes(r.state))add('recognition_decided',r.id,{...fields,status:r.state==='revoked'?'approved':r.state,at:r.decided_at,dateMeaning:'Decision date'});
-  if(r.state==='revoked')add('recognition_revoked',r.id,{...fields,status:'revoked',at:r.revoked_at,dateMeaning:'Revocation date'});
+  if(r.state==='revoked')add('recognition_revoked',r.id,{...fields,status:'revoked',at:r.revoked_at,dateMeaning:'Recognition end date'});
  }
  if(campaigns?.org_id===org){
   const cs=new Map(arr(campaigns.campaigns).filter(c=>scope(c,org)&&s(c.id)).map(c=>[c.id,c]));
