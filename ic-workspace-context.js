@@ -25,6 +25,13 @@ window.ICWorkspace=(()=>{
   if(org?.id!==id||!org.roles.includes('hr_admin'))throw Error('Organisation changed');
   const {data,error}=await sb.rpc('ic_r03_management',{p_org:id,p_action:'import',p_payload:envelope});if(error)throw Error(error.message);return data;
  }
+ async function groups(action,payload={}){
+  if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');
+  const id=org.id;const {data,error}=await sb.rpc('ic_r1544_groups',{p_org:id,p_action:action,p_payload:payload});
+  if(error)throw Error(error.message);if(org?.id!==id||!org.roles.includes('hr_admin')||data?.org_id!==id)throw Error('Group organisation mismatch');
+  if(action==='read'&&(!Array.isArray(data.groups)||!Array.isArray(data.memberships)))throw Error('Invalid group register');
+  if(action!=='read'&&data.ok!==true)throw Error('Group save not confirmed');return data;
+ }
  async function distinctions(action,payload={}){
   if(!org||!org.roles.includes('hr_admin'))throw Error('HR administrator required');
   const id=org.id;
@@ -73,7 +80,7 @@ window.ICWorkspace=(()=>{
   }
   assertScope();return {org:id,sources,campaigns:result,campaignDetails,appointments:calendar.status==='fulfilled'?calendar.value:null};
  }
- return {init,rpc,curriculum,passport,campaigns,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
+ return {init,rpc,curriculum,passport,campaigns,groups,submitRelationshipEvidence,myPeopleSources,activitySources,calendarEvents,distinctions,selector,gate,switchTo,get org(){return org},get transport(){return org?.id===T&&org.roles.includes('hr_admin')},has:role=>!!org?.roles.includes(role),esc};
 })();
 
 
