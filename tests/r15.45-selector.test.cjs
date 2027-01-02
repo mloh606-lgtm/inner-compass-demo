@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {create}=require('../ic-people-selector.js');
+const people=[{id:'a',name:'Adam',team:'HR'},{id:'b',name:'Ben',team:'IT'},{id:'c',name:'Chong',team:'IT'}];
+const s=create(people,['a']);
+assert.deepEqual(s.counts(),{members:1,available:2});
+s.filter('available',{q:'Ben'});s.selectVisible('available');
+s.filter('available',{q:'Chong'});s.selectVisible('available');
+assert.deepEqual(s.selected('available'),['b','c']);
+assert.equal(s.select('available','a'),false);
+assert.deepEqual(s.move('available'),{include:['b','c'],exclude:[]});
+s.select('members','a');s.move('members');
+assert.deepEqual(s.changes(),{include:['b','c'],exclude:['a']});
+s.select('available','a');s.move('available');
+assert.deepEqual(s.changes(),{include:['b','c'],exclude:[]});
+s.reset();assert.deepEqual(s.changes(),{include:[],exclude:[]});
+assert.deepEqual(s.memberIds(),['a']);
+assert.deepEqual(create(people,[]).memberIds(),[]);
+console.log('R15.45 selector acceptance assertions passed');
