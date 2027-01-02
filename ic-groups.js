@@ -25,7 +25,7 @@ const area=(n,v='',a='')=>'<textarea name="'+n+'" '+a+'>'+e(v)+'</textarea>';
 const opt=(v,l=v,active=false)=>'<option value="'+e(v)+'" '+(active?'selected':'')+'>'+e(l)+'</option>';
 const button=(s,a='',cls='')=>'<button type="button" '+a+' class="'+cls+'">'+e(s)+'</button>';
 const nav='<nav class="ic-one-tabs ac-people-nav" aria-label="People navigation"><a href="#candidates">My People</a><a href="#candidates/groups" class="is-active" aria-current="page">Groups</a><a href="#candidates/actions">Action Centre</a><a href="#candidates/history">Activity History</a></nav>';
-const categoryNames=['Talent pool','Succession','Intake','Development','Career','Coaching','Special purpose','Custom','Assessment delivery source'];
+const categoryNames=['Talent pool','Succession','Intake','Development','Career','Coaching','Special purpose','Custom'];
 const statuses=m=>m.to_date?'Ended':'Active';
 const table=(headers,rows)=>'<div class="icg-scroll"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+(rows.length?'':'<tr><td colspan="'+headers.length+'">No matching records.</td></tr>')+'</tbody></table></div>';
 const cells=(xs)=>'<tr>'+xs.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
