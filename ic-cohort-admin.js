@@ -11,7 +11,7 @@ async function render(host){
  const n=++epoch,org=ICWorkspace.org?.id,live=()=>n===epoch&&ICWorkspace.org?.id===org&&location.hash==='#campaigns/registration'&&host.isConnected;
  if(!org||!ICWorkspace.has('hr_admin')){host.textContent='HR administrator required';return}
  if(lastOrg!==org){selection='';section='register';lastOrg=org}
- host.innerHTML='<div class="r09"><div class="pagehead"><h1>Assessments</h1></div><nav class="ic-one-tabs"><a href="#assessments/organisation/catalogue">Inventory</a><a href="#campaigns/register">Campaigns</a><a class="is-active" aria-current="page" href="#campaigns/registration">Cohort registration</a><a href="#campaigns/followup">Tracker</a><a href="#campaigns/analysis">Analysis</a></nav><section><h2>Assessment administration</h2><div class="r09-tools" data-toolbar></div><p role="status" aria-live="polite" data-status>Loading registers…</p><div data-body></div></section></div>';
+ host.innerHTML=ICOne.assessmentHeader('registration')+'<div class="r09 ic-assessment-content"><section><h2>Assessment administration</h2><div class="r09-tools" data-toolbar></div><p role="status" aria-live="polite" data-status>Loading registers…</p><div data-body></div></section></div>';
  const q=s=>host.querySelector(s),status=q('[data-status]'),body=q('[data-body]');
  try{
  const data=await rpc('master','read',{});if(!live())return;
