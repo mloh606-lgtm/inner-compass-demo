@@ -169,3 +169,6 @@
 .ic-coaching-directory td:last-child small{margin:2px 0 0}
 .ic-coaching-directory table th:first-child{width:32%}
 .ic-coaching-allocation-dialog output{font-variant-numeric:tabular-nums}
+
+.ic-note-workbench .ic-note-permission{margin:0 0 12px;padding:7px 0 8px;border-bottom:1px solid var(--co-line);font-size:12px;color:#205956;line-height:1.45}
+.ic-note-workbench .ic-note-permission[data-state=blocked],.ic-note-workbench .ic-note-permission[data-state=read]{color:#745c2b}
